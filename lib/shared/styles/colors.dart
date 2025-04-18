@@ -8,7 +8,9 @@ class AppColor{
 
   static  Color textColor1 = HexColor("#32343E"); // اللون النص الكبير
   static  Color textColor2 = HexColor("#646982"); // اللون النص الوسط
+  static  Color hintColor3 = HexColor("#A0A5BA"); // اللون النص الوسط
 
+  static  Color boxColors= HexColor("#F0F5FA"); // اللون النص الوسط
 
 
 }
