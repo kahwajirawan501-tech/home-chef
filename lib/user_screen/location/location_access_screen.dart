@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -44,39 +45,39 @@ class _LocationAccessState extends State<LocationAccess> {
 
           child: Center(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0,vertical: 150),
+              padding:  EdgeInsets.symmetric(horizontal: 24.0.w,vertical: 150.h),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    width: 200,
-                    height: 200,
+                    width: 200.w,
+                    height: 200.h,
                     decoration: BoxDecoration(
                       color: Colors.white,
                       shape: BoxShape.circle,
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.all(32.0),
+                      padding:  EdgeInsets.symmetric(horizontal: 32.0.w,vertical: 32.0.h),
                       child: Image.asset(
                         "assets/images/location.png",
-                        height: 200,
-                        width: 200,
+                        height: 200.h,
+                        width: 200.w,
                         fit: BoxFit.contain,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 40),
+                   SizedBox(height: 40.h),
 
                   SizedBox(
                     width: double.infinity,
-                    height: 50,
+                    height: 50.h,
                     child: ElevatedButton.icon(
                       onPressed: _getUserLocation,
 
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColor.primaryColor, //
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
                       ),
                       icon: Icon(Icons.location_on, color: Colors.white),
@@ -92,7 +93,7 @@ class _LocationAccessState extends State<LocationAccess> {
                     ),
                   ),
 
-                  const SizedBox(height: 16),
+                   SizedBox(height: 16.h),
 
                   Text(
                     "DFOOD WILL ACCESS YOUR LOCATION\nONLY WHILE USING THE APP",
@@ -102,7 +103,7 @@ class _LocationAccessState extends State<LocationAccess> {
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 24),
+                   SizedBox(height: 24.h),
 
                   if (locationMessage != null)
                     Text(

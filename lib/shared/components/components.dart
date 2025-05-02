@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -28,7 +29,7 @@ void showToast({
   timeInSecForIosWeb: 5,
   backgroundColor: chooseToastColor(state),
   textColor:AppColor.textColor1,
-  fontSize: 12.0,
+  fontSize: 12.0.sp,
 
 );
 
@@ -68,10 +69,10 @@ Widget button({
      backgroundColor:AppColor.primaryColor,
      shape: RoundedRectangleBorder(
 
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(12.r),
 
     ),
-padding: EdgeInsets.symmetric(vertical: 12)
+padding: EdgeInsets.symmetric(vertical: 12.h)
 
   ),child: Text(text,style: AppTextStyles.buttonTextStyle)
   ),
@@ -89,12 +90,12 @@ elevation: 0.0,
       backgroundColor:AppColor.boxColors,
       shape: RoundedRectangleBorder(
 
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
 
       ),
-      padding: EdgeInsets.symmetric(vertical: 12)
+      padding: EdgeInsets.symmetric(vertical: 12.h)
 
-  ),child: Image.asset("assets/images/google.png",height: 25,)
+  ),child: Image.asset("assets/images/google.png",height: 25.h,)
   ),
 );
 Widget defaultTextFieldLog({
@@ -122,7 +123,7 @@ Widget defaultTextFieldLog({
 
       decoration: InputDecoration(
 
-        contentPadding: EdgeInsets.symmetric(horizontal: 20.0,vertical: 20.0), // ضبط موضع النص
+        contentPadding: EdgeInsets.symmetric(horizontal: 20.0.w,vertical: 20.0.h), // ضبط موضع النص
         hintStyle:AppTextStyles.buttonTextStyle.copyWith(
             color: AppColor.hintColor3,
             fontWeight: FontWeight.normal,
@@ -142,7 +143,7 @@ Widget defaultTextFieldLog({
 
           borderSide: BorderSide.none,
 
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         //  prefixIcon: Icon(prefix,color: AppColor.orangeColor),
 //icon:Icons.email,
@@ -155,3 +156,267 @@ Widget defaultTextFieldLog({
 //icon:Icons.email,
       ),
     );
+
+
+
+Widget menuDrawer({
+  final GestureTapCallback? onTap
+
+})=>Container(
+
+  decoration: BoxDecoration(
+    color: HexColor("#ECF0F4"),
+    shape: BoxShape.circle,
+  ),
+  child: GestureDetector(
+    onTap: onTap,
+    child: Image(
+
+        image: AssetImage("assets/images/menuIcon.png",),
+
+    ),
+  )
+);
+
+Widget cart({
+  final VoidCallback? onPressed,
+  final double ? width,
+  final double ? height,
+})=>Container(
+width:width?? 40.w,
+  height: height??40.h,
+    decoration: BoxDecoration(
+      color: Colors.black,
+      shape: BoxShape.circle,
+    ),
+    child: Center(child: IconButton(onPressed: onPressed,
+        icon: Icon(Icons.card_travel_outlined,color: Colors.white,size: 20.spMin,))),
+);
+
+Widget textFieldSearch({
+  final VoidCallback? onPressed,
+  final bool? isClose,
+  final GestureTapCallback? onTap,
+  final bool? enabled
+})=>   TextField(
+  enabled: enabled,
+  onTap:onTap ,
+  decoration: InputDecoration(
+    hintText: "Search dishes, chef",
+    hintStyle: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.appBarColors,fontWeight: FontWeight.normal),
+    prefixIcon: Icon(Icons.search,color: AppColor.appBarColors,),
+    filled: true,
+    fillColor: AppColor.boxSearchColors,
+    suffixIcon: isClose == true
+    ? IconButton(
+    onPressed: onPressed,
+    icon: Icon(Icons.close),
+  )
+      : null,
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r), borderSide: BorderSide.none),
+  ),
+);
+
+Widget backIconsLeft({
+  final VoidCallback? onPressed,
+  final Color? color,
+  final Color? colorIcon,
+  final double? width,
+  final double? height
+})=>Container(
+    width: width??20.w,
+    height: height??20.h,
+    decoration: BoxDecoration(
+      color:color?? HexColor("#ECF0F4"),
+      shape: BoxShape.circle,
+    ),
+    child: Center(child: IconButton(onPressed: onPressed,
+        icon: Icon(Icons.arrow_back_ios_new_outlined,size: 14.spMin,color: colorIcon??AppColor.textColorSearch,)))
+
+);
+
+Widget backIconsRight({
+  final VoidCallback? onPressed,
+ final Color? color,
+  final Color? colorIcon,
+  final double? width,
+  final double? height
+})=>Container(
+    width:width?? 20.w,
+    height:height?? 20.h,
+    decoration: BoxDecoration(
+      color:color?? HexColor("#ECF0F4"),
+      shape: BoxShape.circle,
+    ),
+    child: Center(child: IconButton(onPressed: onPressed, icon: Icon(Icons.arrow_back_ios,size: 14.spMin.spMin,color: colorIcon??AppColor.textColorSearch,)))
+
+);
+Widget myLine()=>Padding(
+  padding:  EdgeInsets.symmetric(vertical: 8.0.h),
+  child: Container(width:double.infinity ,height: 1,color:Colors.grey,),
+);
+
+
+Widget search({
+  final VoidCallback? onPressed,
+  final double ? width,
+  final double ? height,
+})=>Container(
+  height:height?? 40.h,
+  width:width?? 40.w,
+  decoration: BoxDecoration(
+    color: Colors.black,
+    shape: BoxShape.circle,
+  ),
+  child: Center(child: IconButton(onPressed: onPressed,
+      icon: Icon(Icons.search,color: Colors.white,size: 20.spMin,))),
+);
+
+Widget filter({
+  final GestureTapCallback? onTap,
+  final double ? width,
+  final double ? height,
+})=>Container(
+    width: width??40.w,
+    height:height?? 40.h,
+    decoration: BoxDecoration(
+      color: HexColor("#ECF0F4"),
+      shape: BoxShape.circle,
+    ),
+    child: GestureDetector(
+      onTap: onTap,
+      child: Image(
+        height: 10.h,
+        width: 10.w,
+        image: AssetImage("assets/images/filter.png",),
+
+      ),
+    )
+);
+
+Widget Counter({
+
+  final GestureTapCallback? onTapMin,
+
+  final GestureTapCallback? onTapAdd,
+  final Color? color,
+  final String? text,
+final double?width,
+  final double ?height
+})=>Container(
+  height:height?? 50.h,
+  width: width??140.w,
+  decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), color:color?? Colors.black,),
+  child: Padding(
+    padding:  EdgeInsets.symmetric(horizontal: 12.0.w,vertical: 12.0.h),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        GestureDetector(
+          onTap: onTapMin,
+            child: Image.asset("assets/images/min.png")),
+        Text(text??"2",style: TextStyle(color: Colors.white),),
+        GestureDetector(
+          onTap: onTapAdd,
+            child: Image.asset("assets/images/add.png")),
+      ],
+    ),
+  ),
+
+);
+
+void showCustomModal(BuildContext context,{
+  required String title,
+  required String  description,
+  required String titleButton1,
+  required String titleButton2,
+  required VoidCallback? onPressed1 ,
+  required VoidCallback? onPressed2 ,
+
+}) {
+  showModalBottomSheet(
+    context: context,
+    builder: (BuildContext context) {
+      return Container(
+        width: double.infinity,
+        decoration:  BoxDecoration(
+            color: AppColor.boxColors, // لون خلفية القائمة
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(30.r),
+           topRight: Radius.circular(30.r),
+          ),
+        ),
+        child: Padding(
+  padding:  EdgeInsets.symmetric(horizontal: 16.w,vertical: 20.h),
+          child: Column(
+
+            mainAxisSize: MainAxisSize.min,
+            children: [
+
+              Text(
+                title,
+                style:AppTextStyles.categoriesTextStyle.copyWith(fontWeight: FontWeight.bold,fontSize: 18.sp),
+              ),
+               SizedBox(height: 8.h),
+              Text(
+                description,
+                style: AppTextStyles.searchTextStyle.copyWith(color: AppColor.textColor2,fontSize: 16.sp,)
+              ),
+               SizedBox(height:16.h),
+              buttonSheet(
+                onPressed:onPressed1,
+                text: titleButton1,
+                height: 40.h,
+                width: 200.w,
+                // fontSize: AppFontStyles.descriptionSplashScreenFontSize,
+                // fontWeight: AppFontStyles.fontWeightBold,
+                color: Colors.white,
+                colorBackground: AppColor.primaryColor,
+                function: (){},
+              ),
+               SizedBox(height: 8.h),
+              buttonSheet(
+                onPressed: onPressed2,
+                text: titleButton2,
+                height: 40.h,
+                width: 200.w,
+
+                color: Colors.white,
+                colorBackground: AppColor.primaryColor, function: (){},
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+Widget buttonSheet({
+  required VoidCallback? onPressed ,
+  required String text,
+  required double height,
+  required double width,
+
+  required Color color,
+  required Color colorBackground,
+  Function? function,
+
+})=>Container(
+  height: height,
+  width:width ,
+  decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(6.r),
+      color: colorBackground
+  ),
+  child:TextButton(
+
+    onPressed:onPressed ,
+    child:Center(child: Text(text, style: TextStyle(
+           fontSize: 12.sp,
+
+        color: color
+    ),)) ,
+  ),
+);
+
+
