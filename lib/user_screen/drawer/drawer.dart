@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/signin_login/chef_submit.dart';
+import 'package:home_chef/signin_login/login_screen.dart';
 import 'package:home_chef/user_screen/component/build_menu_section_component.dart';
 import 'package:home_chef/user_screen/drawer/address/address.dart';
 import 'package:home_chef/user_screen/drawer/notificatio/notificatio_screen.dart';
@@ -45,12 +48,12 @@ class DrawerScreen extends StatelessWidget {
                              SizedBox(height: 10.h),
 
                              Text(
-                              "Vishal Khadok",
+                              nameUser.toString(),
                               style: TextStyle(fontSize: 18.spMin, fontWeight: FontWeight.bold),
                             ),
                              SizedBox(height: 5.h),
                              Text(
-                              "I love fast food",
+                             emailUser.toString(),
                               style: TextStyle(fontSize: 14.spMin, color: Colors.grey),
                             ),
                           ],
@@ -79,7 +82,14 @@ class DrawerScreen extends StatelessWidget {
                     buildMenuItem(image: "assets/images/addresses.png",title: "Addresses", onTap: () {
                       navigateTo(context: context,widget: MyAddress(),);
                     },isSubtitle: false,isTrailing: true,subtitle: ""),
+                    buildMenuItem(image: "assets/images/user.png",title:"Submit the chef",onTap: () {
+                      navigateTo(context: context,widget: ChefSubmitScreen());
+                    },isSubtitle: false,isTrailing: true,subtitle: ""),
+                    buildMenuItem(image: "assets/images/user.png",title:"Login",onTap: () {
+                      navigateTo(context: context,widget: LoginScreen());
+                    },isSubtitle: false,isTrailing: true,subtitle: ""),
                   ]),
+
                    SizedBox(height: 16.h),
                   buildMenuSection(items: [
                     buildMenuItem(image: "assets/images/cart.png",title:"MyOrder",onTap:  () {

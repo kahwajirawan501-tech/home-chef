@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:home_chef/Model/CartMealModel.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
-import 'package:home_chef/user_screen/cart/cartModels.dart';
 
 Widget buildOrdersList({
-  required List<CartModel> ordersItem,
+  required List<CartMealModel> ordersItem,
+  required bool isEdite,
+  final GestureTapCallback? onTap
 
 }) {
   return ListView.builder(
@@ -16,7 +19,7 @@ Widget buildOrdersList({
       final order = ordersItem[index];
       return Column(
         children: [
-          _buildOrderCard(order),
+          _buildOrderCard(order,isEdite,onTap),
           SizedBox(height: 16.h),
         ],
       );
@@ -24,7 +27,7 @@ Widget buildOrdersList({
   );
 }
 
-Widget _buildOrderCard(CartModel order,
+Widget _buildOrderCard(CartMealModel order,isEdite,onTap
 
     ) {
   return Card(
@@ -38,16 +41,32 @@ Widget _buildOrderCard(CartModel order,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(borderRadius: BorderRadius.circular(16.r),
-              child: Image.asset("assets/images/Image.png",fit:BoxFit.cover ,height: 120.h,width: 110.w,),),
+              child:
+            order.photos!.isNotEmpty&&  order.photos![0].isNotEmpty ?
+                Image.network("$api${order.photos![0]}",fit:BoxFit.cover ,height: 120.h,width: 110.w):
+              Image.asset("assets/images/Image.png",fit:BoxFit.cover ,height: 120.h,width: 110.w,),
+
+            ),
             SizedBox(width: 16.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
 
                 children: [
-                  Text(order.title, style: AppTextStyles.searchTextStyle.copyWith(color: AppColor.backgroundColor)),
+                  Row(
+                    children: [
+                      Text(order.name.toString(), style: AppTextStyles.searchTextStyle.
+                      copyWith(color: AppColor.backgroundColor)),
+                      Spacer(),
+                      Visibility(
+                        visible: isEdite,
+                          child: GestureDetector(
+                            onTap: onTap,
+                              child: Icon(Icons.close,color: AppColor.primaryColor,))),
+                    ],
+                  ),
                   SizedBox(height: 4.h),
-                  Text(order.price,style: AppTextStyles.searchTextStyle.copyWith
+                  Text(order.totalPrice.toString(),style: AppTextStyles.searchTextStyle.copyWith
                     (color: AppColor.backgroundColor,fontWeight: FontWeight.bold)),
                   Row(
 
@@ -55,7 +74,14 @@ Widget _buildOrderCard(CartModel order,
                       Spacer(),
                       Counter(
                           color: AppColor.backgroundColorBlack,
-                          text: order.items
+                          text: order.quantity.toString(),
+                          onTapMin:() {
+
+                          } ,onTapAdd: () {
+
+                          },
+
+
                       )
                     ],
                   )

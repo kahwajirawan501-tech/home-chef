@@ -20,30 +20,35 @@
 List<Map<String, dynamic>> popularSearch = [
   {
     "name": "Burger ",
-    "nameChef": "Pansi ",
-    "image": "burger.png",
+    "nameChef": "Pansi Prosciutto e funghi is a pizza variety that is topped with tomato sauce. ",
+    "image": "cheff.png",
     "price":"\$49",
+    "range":"4.7",
     "status": "preorder",
   },
   {
     "name": "Burger ",
-    "nameChef": "Pansi ",
-    "image": "burger.png",
+    "nameChef": "Pansi Prosciutto e funghi is a pizza variety that is topped with tomato sauce. ",
+    "image": "cheff.png",
     "price":"\$40",
+    "range":"4.7",
     "status": "preorder and ready",
   },
   {
     "name": "Burger ",
-    "nameChef": "Pansi ",
-    "image": "burger.png",
+    "nameChef": "Pansi Prosciutto e funghi is a pizza variety that is topped with tomato sauce.",
+    "image": "cheff.png",
+    "range":"4.7",
     "price":"\$69",
+
     "status": "ready",
   },
   {
     "name": "Burger ",
-    "nameChef": "Pansi ",
-    "image": "burger.png",
+    "nameChef": "Pansi Prosciutto e funghi is a pizza variety that is topped with tomato sauce. Prosciutto e funghi is a pizza variety that is topped with tomato sauce. ",
+    "image": "cheff.png",
     "price":"\$40",
+    "range":"4.7",
     "status": "preorder",
   },
 ];

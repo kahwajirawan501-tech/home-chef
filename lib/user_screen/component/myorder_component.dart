@@ -53,6 +53,8 @@ Widget buildMyOrderCard(OrderModel order,context, {required bool isOngoing}) {
                 SizedBox(height: 8.h),
               ],
             ),
+          SizedBox(height: 8.h),
+
           Row(
             children: [
               ClipRRect(borderRadius: BorderRadius.circular(16.r),
@@ -77,12 +79,12 @@ Widget buildMyOrderCard(OrderModel order,context, {required bool isOngoing}) {
           Padding(
             padding:  EdgeInsets.symmetric(horizontal: 8.0.w),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: isOngoing
                   ? [
                 buildButton(text:'Track Order',bgColor:AppColor.primaryColor,textColor: Colors.white,onPressed: () {
                   navigateTo(context: context,widget: TrackingOrderPage());
                 },),
-                Spacer(),
                 buildButton(text: '   Cancel   ',bgColor: Colors.white,textColor:AppColor.primaryColor,onPressed: (){
 
                 }),
@@ -91,7 +93,6 @@ Widget buildMyOrderCard(OrderModel order,context, {required bool isOngoing}) {
                 buildButton(text: '   Rate   ', bgColor: Colors.white,textColor:AppColor.primaryColor,onPressed: (){
 
                 }),
-                Spacer(),
                 buildButton(text: 'Re-Order',bgColor: AppColor.primaryColor,textColor: Colors.white,onPressed:(){
 
                 }),

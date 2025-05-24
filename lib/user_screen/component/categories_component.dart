@@ -9,10 +9,10 @@ Widget category({
   final BoxBorder? border
 }){
   return Container(
-    margin:  EdgeInsets.only(
-      right: Directionality.of(context) == TextDirection.rtl ? 10.0.w : 0.0.w, // Arabic (RTL)
-      left: Directionality.of(context) == TextDirection.ltr ? 10.0 .w: 0.0.w,
-    ),
+    // margin:  EdgeInsets.only(
+    //   right: Directionality.of(context) == TextDirection.rtl ? 2.0.w : 0.0.w, // Arabic (RTL)
+    //   left: Directionality.of(context) == TextDirection.ltr ? 2.0 .w: 0.0.w,
+    // ),
     padding:  EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
     decoration: BoxDecoration(
 

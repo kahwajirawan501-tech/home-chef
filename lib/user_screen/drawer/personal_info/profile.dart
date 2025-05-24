@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
@@ -57,8 +58,8 @@ class ProfileScreen extends StatelessWidget {
         padding:  EdgeInsets.symmetric(horizontal: 24.0.w,vertical:16.h ),
         child: Column(
           children: [
-            rowImageAndText(image: 'assets/images/profile.png', title: "Vishal Khadok",
-                subTitle: "I love fast food"),
+            rowImageAndText(image: 'assets/images/profile.png', title: nameUser.toString(),
+                subTitle: bioUser.toString()),
 
             SizedBox(height: 20.h,),
             Expanded(
@@ -72,9 +73,9 @@ class ProfileScreen extends StatelessWidget {
                     buildMenuItem(
                       image: "assets/images/personalInfo.png",
                       title:"Full Name",onTap: () {},
-                      subtitle: "Vishal Khadok",isSubtitle: true,isTrailing: false),
-                    buildMenuItem(image: "assets/images/email.png",title:  "Email",onTap:  () {},subtitle: "hello@halallab.co",isSubtitle: true,isTrailing: false),
-                    buildMenuItem(image: "assets/images/phone.png",title:  "Phone Number",onTap:() {},subtitle: "408-841-0926",isSubtitle: true,isTrailing: false),
+                      subtitle: nameUser.toString(),isSubtitle: true,isTrailing: false),
+                    buildMenuItem(image: "assets/images/email.png",title:  "Email",onTap:  () {},subtitle:emailUser.toString(),isSubtitle: true,isTrailing: false),
+                    buildMenuItem(image: "assets/images/phone.png",title:  "Phone Number",onTap:() {},subtitle: phoneNumberUser??"408-841-0926",isSubtitle: true,isTrailing: false),
 
                   ]),
 

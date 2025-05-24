@@ -7,15 +7,15 @@ import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/chef_view/chef_detail.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/component/chef_colum_component.dart';
-import 'package:home_chef/user_screen/component/popular_item_search_food_component.dart';
+import 'package:home_chef/user_screen/component/chef_row_component.dart';
 import 'package:home_chef/user_screen/filter/filter_screen.dart';
 import 'package:home_chef/user_screen/food_details/foodDetails.dart';
-import 'package:home_chef/user_screen/food_details/foodDetailsReady.dart';
-import 'package:home_chef/user_screen/home/chefModel.dart';
 import 'package:home_chef/user_screen/my_orders/orderModel.dart';
 import 'package:home_chef/user_screen/search/chef_suggested_Model.dart';
 import 'package:home_chef/user_screen/search/popularSearchModel.dart';
 import 'package:home_chef/user_screen/search/recent_keywordsModel.dart';
+
+import '../component/item_food_search_component.dart' show popularItemSearchFood;
 
 class SearchScreenItemD extends StatefulWidget {
   const SearchScreenItemD({super.key});
@@ -101,34 +101,14 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
                   ],
                 ),
                 SizedBox(height: 16.h,),
-                if (orientation == Orientation.portrait)
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: popularSearch.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: screenWidth > 600.w ? 4 : 2, // إذا الشاشة واسعة يظهر 3 أعمدة
-                      mainAxisSpacing: 16.w,
-                      crossAxisSpacing: 16.h,
-                      childAspectRatio: screenWidth > 600.w ? 0.9 : 0.9,
-                    ),
-                    itemBuilder: (context, index) => popularItemSearchFood(food: popularSearch[index],context: context,orientation: orientation)
-                    ,
-                  ),
-                if (orientation == Orientation.landscape)
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: popularSearch.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount:  3, // إذا الشاشة واسعة يظهر 3 أعمدة
-                      mainAxisSpacing: 8.h,
-                      crossAxisSpacing: 32.w,
+               // if (orientation == Orientation.portrait)
+               //    ListView.separated(
+               //        shrinkWrap: true,
+               //        physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
+               //        itemBuilder: (context, index) =>SizedBox(height: 8.h,),
+               //        separatorBuilder: (context, index) =>popularItemSearchFood(food: popularSearch[index],context: context,orientation: orientation),
+               //        itemCount: popularSearch.length+1),
 
-                    ),
-                    itemBuilder: (context, index) => popularItemSearchFood(food: popularSearch[index],context: context,orientation: orientation)
-                    ,
-                  ),
 
                 SizedBox(height: 16.h,),
 
@@ -143,41 +123,19 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
 
                   ],
                 ),
-                if (orientation == Orientation.portrait)
-
-                  Column(
-                    children: [
-
-                      ListView.separated(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
-                          itemBuilder: (context, index) => SizedBox(height: 16.h,),
-                          separatorBuilder: (context, index) => chefCardColum(chef: chefsSuggested[index],context: context,onTap:  () {
-                            navigateTo(context: context,widget: ChefDetails());
-                          }),
-                          itemCount: chefs.length+1),
-                    ],
-                  ),
-                if (orientation == Orientation.landscape)
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-
-                      crossAxisCount:  2, // إذا الشاشة واسعة يظهر 3 أعمدة
-                      mainAxisSpacing: 16.h,
-                      crossAxisSpacing: 16.w,
-                      childAspectRatio:1.1,//1.4
-
-                    ),
-                    itemCount: chefs.length,
-                    itemBuilder: (context, index) =>chefCardColum(chef: chefsSuggested[index],context: context,onTap:
-                        () {
-                      navigateTo(context: context,widget: ChefDetails());
-                    }),
-
-                  ),
-
+                SizedBox(height: 8.h,),
+                // Column(
+                //   children: [
+                //     ListView.separated(
+                //         shrinkWrap: true,
+                //         physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
+                //         itemBuilder: (context, index) =>SizedBox(height: 8.h,),
+                //         separatorBuilder: (context, index) => chefCardRow(chef: chefs[index],context: context,onTap:  () {
+                //           navigateTo(widget: ChefDetails(),context: context);
+                //         }),
+                //         itemCount: chefs.length+1),
+                //   ],
+                // ),
               ],
             ),
           ),
@@ -188,4 +146,37 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
 }
 
 
-
+// if (orientation == Orientation.portrait)
+//
+//                   Column(
+//                     children: [
+//
+//                       ListView.separated(
+//                           shrinkWrap: true,
+//                           physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
+//                           itemBuilder: (context, index) => SizedBox(height: 16.h,),
+//                           separatorBuilder: (context, index) => chefCardColum(chef: chefsSuggested[index],context: context,onTap:  () {
+//                             navigateTo(context: context,widget: ChefDetails());
+//                           }),
+//                           itemCount: chefs.length+1),
+//                     ],
+//                   ),
+//                 if (orientation == Orientation.landscape)
+//                   GridView.builder(
+//                     shrinkWrap: true,
+//                     physics: const NeverScrollableScrollPhysics(),
+//                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+//
+//                       crossAxisCount:  2, // إذا الشاشة واسعة يظهر 3 أعمدة
+//                       mainAxisSpacing: 16.h,
+//                       crossAxisSpacing: 16.w,
+//                       childAspectRatio:1.1,//1.4
+//
+//                     ),
+//                     itemCount: chefs.length,
+//                     itemBuilder: (context, index) =>chefCardColum(chef: chefsSuggested[index],context: context,onTap:
+//                         () {
+//                       navigateTo(context: context,widget: ChefDetails());
+//                     }),
+//
+//                   ),

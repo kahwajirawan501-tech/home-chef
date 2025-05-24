@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "220015316120",
+    "project_id": "home-chef-fb5c2",
+    "storage_bucket": "home-chef-fb5c2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:220015316120:android:c8db400ba9f1ddebf794ed",
+        "android_client_info": {
+          "package_name": "com.example.home_chef"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD61wCgJk1jDq1qOJaRy8LldA3j-xyS36k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

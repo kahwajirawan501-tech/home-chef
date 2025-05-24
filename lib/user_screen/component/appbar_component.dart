@@ -12,7 +12,6 @@ AppBar appbar({
   required  BuildContext context,
   final Widget? childActionsLeftPortrait,
   final Widget? childActionsRightPortrait,
-
   final Widget? childActionsLeftLandscape,
   final Widget? childActionsRightLandscape,
   required bool visibleRight,
@@ -22,7 +21,7 @@ AppBar appbar({
   final Color? color,
   final double? toolbarHeight
 })=>AppBar(
-
+  surfaceTintColor:AppColor.backgroundColor,
     backgroundColor: color??AppColor.backgroundColor,
     toolbarHeight:toolbarHeight?? 80.h, // زيادة ارتفاع الشريط
     elevation: 0.0,
@@ -48,7 +47,6 @@ AppBar appbar({
         ),
  //filter
       if (orientation == Orientation.portrait)
-
         Visibility(
           visible:visibleRight ,
           child: Padding(
@@ -78,5 +76,7 @@ AppBar appbar({
           ),
         ),
     ],
+
+
 
 );

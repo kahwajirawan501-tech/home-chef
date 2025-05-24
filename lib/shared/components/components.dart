@@ -40,14 +40,14 @@ Color chooseToastColor(ToastStates state)
 {  Color color;
 switch(state){
   case ToastStates.SUCCESS:
-    color=AppColor.textColor1;
+    color=AppColor.boxColors;
 
     break;
   case ToastStates.EROOR:
-    color=  AppColor.backgroundColor;
+    color=  AppColor.boxColors;
     break;
   case ToastStates.WARNING:
-    color=  Colors.amber;
+    color=  AppColor.boxColors;
     break;
 
 }
@@ -81,21 +81,23 @@ Widget buttonGoogle({
   required VoidCallback? onPressed,
 
 })=>SizedBox(
-  width: double.infinity,
-  child: ElevatedButton(
 
-      onPressed: onPressed
-      ,style:  ElevatedButton.styleFrom(
-elevation: 0.0,
-      backgroundColor:AppColor.boxColors,
-      shape: RoundedRectangleBorder(
+  child: Center(
+    child: ElevatedButton(
 
-        borderRadius: BorderRadius.circular(12.r),
+        onPressed: onPressed
+        ,style:  ElevatedButton.styleFrom(
+    elevation: 0.0,
+        backgroundColor:AppColor.boxColors,
+        shape: RoundedRectangleBorder(
 
-      ),
-      padding: EdgeInsets.symmetric(vertical: 12.h)
+          borderRadius: BorderRadius.circular(12.r),
 
-  ),child: Image.asset("assets/images/google.png",height: 25.h,)
+        ),
+        padding: EdgeInsets.symmetric(vertical: 12.h)
+
+    ),child: Image.asset("assets/images/google.png",height: 25.h,)
+    ),
   ),
 );
 Widget defaultTextFieldLog({
@@ -110,50 +112,56 @@ Widget defaultTextFieldLog({
   IconData? prefix,
   IconData? suffix,
   Function? suffixPressed,
+  bool? enabled,
+  final GestureTapCallback? onTap
 
 }) =>
-    TextFormField(
-      controller: controller,
-      keyboardType: type,
-      obscureText: isPassword,
-      cursorColor: AppColor.hintColor3,
-      // onFieldSubmitted: onSubmit!(),
-      //onChanged: onChange!(),
-      validator: validate,
+    GestureDetector(
+      onTap: onTap,
+      child: TextFormField(
+        enabled: enabled,
+        controller: controller,
+        keyboardType: type,
+        obscureText: isPassword,
+        cursorColor: AppColor.hintColor3,
+        // onFieldSubmitted: onSubmit!(),
+        //onChanged: onChange!(),
+        validator: validate,
 
-      decoration: InputDecoration(
+        decoration: InputDecoration(
 
-        contentPadding: EdgeInsets.symmetric(horizontal: 20.0.w,vertical: 20.0.h), // ضبط موضع النص
-        hintStyle:AppTextStyles.buttonTextStyle.copyWith(
-            color: AppColor.hintColor3,
-            fontWeight: FontWeight.normal,
-          overflow: TextOverflow.fade
+          contentPadding: EdgeInsets.symmetric(horizontal: 20.0.w,vertical: 20.0.h), // ضبط موضع النص
+          hintStyle:AppTextStyles.buttonTextStyle.copyWith(
+              color: AppColor.hintColor3,
+              fontWeight: FontWeight.normal,
+            overflow: TextOverflow.fade
+          ),
+
+          //isDense: false,
+          alignLabelWithHint: false,
+          filled: true,
+
+          fillColor:AppColor.boxColors,
+          labelText: label,
+
+          hintText: hint,
+          // focusColor: P,
+          border: OutlineInputBorder(
+
+            borderSide: BorderSide.none,
+
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          //  prefixIcon: Icon(prefix,color: AppColor.orangeColor),
+      //icon:Icons.email,
+          suffixIcon: IconButton(
+            onPressed: () {
+              suffixPressed!();
+            },
+            icon: Icon(suffix,color: Colors.black,),
+          ),
+      //icon:Icons.email,
         ),
-
-        //isDense: false,
-        alignLabelWithHint: false,
-        filled: true,
-
-        fillColor:AppColor.boxColors,
-        labelText: label,
-
-        hintText: hint,
-        // focusColor: P,
-        border: OutlineInputBorder(
-
-          borderSide: BorderSide.none,
-
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        //  prefixIcon: Icon(prefix,color: AppColor.orangeColor),
-//icon:Icons.email,
-        suffixIcon: IconButton(
-          onPressed: () {
-            suffixPressed!();
-          },
-          icon: Icon(suffix,color: Colors.black,),
-        ),
-//icon:Icons.email,
       ),
     );
 
@@ -315,7 +323,7 @@ final double?width,
         GestureDetector(
           onTap: onTapMin,
             child: Image.asset("assets/images/min.png")),
-        Text(text??"2",style: TextStyle(color: Colors.white),),
+        Text(text??"0",style: TextStyle(color: Colors.white),),
         GestureDetector(
           onTap: onTapAdd,
             child: Image.asset("assets/images/add.png")),

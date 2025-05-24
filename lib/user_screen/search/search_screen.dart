@@ -105,34 +105,18 @@ class _SearchScreenState extends State<SearchScreen> {
                   Column(
                   children: [
 
-                    ListView.separated(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
-                        itemBuilder: (context, index) =>SizedBox(height: 8.h,),
-                        separatorBuilder: (context, index) => chefCardRow(chef: chefsSuggested[index],context: context,onTap:  () {
-                          navigateTo(widget: ChefDetails(),context: context);
-                        }),
-                        itemCount: chefsSuggested.length+1),
+                    // ListView.separated(
+                    //     shrinkWrap: true,
+                    //     physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
+                    //     itemBuilder: (context, index) =>SizedBox(height: 8.h,),
+                    //     separatorBuilder: (context, index) => chefCardRow(chef: chefsSuggested[index],context: context,onTap:  () {
+                    //       navigateTo(widget: ChefDetails(),context: context);
+                    //     }),
+                    //     itemCount: chefsSuggested.length+1),
                   ],
                 ),
 
-                // if (orientation == Orientation.landscape)
-                //   GridView.builder(
-                //     shrinkWrap: true,
-                //     physics: const NeverScrollableScrollPhysics(),
-                //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                //       crossAxisCount:  2, // إذا الشاشة واسعة يظهر 3 أعمدة
-                //       mainAxisSpacing: 1.h,
-                //       crossAxisSpacing: 1.4,
-                //
-                //
-                //     ),
-                //     itemCount: chefsSuggested.length,
-                //     itemBuilder: (context, index) =>chefCardRow(chef: chefsSuggested[index],context: context,onTap:  () {
-                //       navigateTo(widget: ChefDetails(),context: context);
-                //     }),
-                //
-                //   ),
+
               ],
             ),
           ),

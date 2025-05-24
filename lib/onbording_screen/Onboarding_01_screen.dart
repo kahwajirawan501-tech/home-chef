@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:home_chef/onbording_screen/onbording_data.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/signin_login/login_screen.dart';
+import 'package:home_chef/user_screen/home/homeScreen.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -31,27 +34,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               },
               itemBuilder: (context, index) {
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  padding:  EdgeInsets.symmetric(horizontal: 24.0.w),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Image.asset(
                         onboardingPages[index].image,
-                        height: 300,
+                        height: 300.h,
                       ),
-                      const SizedBox(height: 34),
+                       SizedBox(height: 34.h),
                       Text(
                         onboardingPages[index].title,
                         style:AppTextStyles.headingMediumStyle,
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 12),
+                       SizedBox(height: 12.h),
                       Text(
                         onboardingPages[index].subtitle,
                         style: AppTextStyles.bodyTextStyle,
-                        textAlign: TextAlign.center,
+                        textAlign: TextAlign.center
+                        ,
                       ),
-                      const SizedBox(height: 40),
+                       SizedBox(height: 40.h),
                       SmoothPageIndicator(
                         controller: _controller,
                         count: onboardingPages.length,
@@ -63,7 +67,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           dotWidth: 10,
                         ),
                       ),
-                      const SizedBox(height: 30),
+                       SizedBox(height: 30.h),
                       button(
                         onPressed: () {
                           if (index == onboardingPages.length - 1) {
@@ -77,10 +81,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         text: onboardingPages[index].buttonText
 
                       ),
-                      const SizedBox(height: 10),
+                       SizedBox(height: 10.h),
                       TextButton(
                         onPressed: () {
-
+                  navigateAndFinish(context: context,widget: HomeScreen1());
                         },
                         child:  Text("Skip",style: AppTextStyles.bodyTextStyle,),
                       ),
