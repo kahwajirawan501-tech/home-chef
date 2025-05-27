@@ -30,6 +30,7 @@ import 'package:home_chef/user_screen/drawer/address/address.dart';
 import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/drawer/notificatio/notificatio_screen.dart';
 import 'package:home_chef/user_screen/drawer/personal_info/edit_profile.dart';
+import 'package:home_chef/user_screen/drawer/setting/cubit/cubit.dart';
 import 'package:home_chef/user_screen/food_details/foodDetails.dart';
 import 'package:home_chef/user_screen/home/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
@@ -113,7 +114,7 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider(
 
-            create:(context) =>DrawerCubit(),
+            create:(context) =>DrawerCubit()..getNotificationForUserBYId(),
 
 
           ),
@@ -126,6 +127,12 @@ class MyApp extends StatelessWidget {
           BlocProvider(
 
             create:(context) =>CartCubit(),
+
+
+          ),
+          BlocProvider(
+
+            create:(context) =>SettingCubit(),
 
 
           ),

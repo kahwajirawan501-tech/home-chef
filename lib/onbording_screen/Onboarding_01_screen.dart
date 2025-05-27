@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:home_chef/onbording_screen/onbording_data.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/signin_login/login_screen.dart';
+import 'package:home_chef/splash_screen/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -85,6 +87,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       TextButton(
                         onPressed: () {
                   navigateAndFinish(context: context,widget: HomeScreen1());
+                  if (CacheHelper.getData(key: "accessToken")!=null){
+                    if(CacheHelper.getData(key: "role")!=null&&CacheHelper.getData(key: "id")!=null){
+                      SplashCubit.get(context).getInformationUserById(idChef: CacheHelper.getData(key: "id"), role: CacheHelper.getData(key: "role"));
+
+                    }
+                  }
                         },
                         child:  Text("Skip",style: AppTextStyles.bodyTextStyle,),
                       ),

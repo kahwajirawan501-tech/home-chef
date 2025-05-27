@@ -4,6 +4,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:home_chef/Model/addressModel.dart';
+import 'package:home_chef/Model/chefModel.dart';
+import 'package:home_chef/Model/deliveryModel.dart';
+import 'package:home_chef/Model/notificationModel.dart';
+import 'package:home_chef/Model/notification_model.dart';
+import 'package:home_chef/Model/user_Model.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
@@ -39,15 +44,17 @@ class DrawerCubit extends Cubit<DrawerStates> {
     if (image.isNotEmpty) data['profileImage'] = profileImage;
     await  DioHelper.putData(
       url: '/user',
-      token: token,
-      data: data
+        token: CacheHelper.getData(key: "accessToken"),
+        data: data
     ).then((value) {
       print("Response received");
       print("Data: ${value.data}");
-
-
+         // nameUser = value.data["fullName"] ?? '';
+         // imageProfile=value.data["profileImage"]??'';
+         // phoneNumberUser=value.data["phoneNumber"]??'';
+         // bioUser=value.data["description"]??'';
       print("PutUpdateProfileSuccessState");
-      emit(PutUpdateProfileSuccessState());
+      emit(PutUpdateProfileSuccessState(value.data));
     }).catchError((error) {
       int statusCode = error.response?.statusCode ?? -1;
       print("PutUpdateProfileErrorState");
@@ -68,25 +75,32 @@ class DrawerCubit extends Cubit<DrawerStates> {
     await  DioHelper.postDataWithFormData(
         url: '/upload/profile-image',
         data: formData,
-        token:token
+      token: CacheHelper.getData(key: "accessToken"),
     ).then((value) {
       print(value.data);
 
-      List<dynamic> responseData = value.data;
 
-      for (var fileData in responseData) {
-        String originalName = fileData['originalname'];
-        String filePath = fileData['path'];
-        image=filePath;
-      }
+      final responseData = value.data as Map<String, dynamic>;
+
+      String originalName = responseData['originalname'];
+      String filePath = responseData['path'];
+      image = filePath;
 
       print("PostFileSucssessfullStateStates");
       emit(PostFileSucssessfullStateStates());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
       print(error.toString());
       print("PostFileErrorStateStates");
-      emit(PostFileErrorStateStates(statusCode,error.response.data['message']));
+
+      int statusCode = -1;
+      String errorMessage = "خطأ غير متوقع";
+
+      if (error is DioError) {
+        statusCode = error.response?.statusCode ?? -1;
+        errorMessage = error.response?.data['message'] ?? "حدث خطأ أثناء رفع الملف";
+      }
+
+      emit(PostFileErrorStateStates(statusCode, errorMessage));
     });
   }
 
@@ -105,7 +119,7 @@ class DrawerCubit extends Cubit<DrawerStates> {
 
     await  DioHelper.putData(
         url: '/user',
-        token: token,
+        token: CacheHelper.getData(key: "accessToken"),
         data: {
           "address":address,
           "appartment":appartment,
@@ -131,7 +145,7 @@ class DrawerCubit extends Cubit<DrawerStates> {
     print("GetAddressLoadStateStates");
 
     await  DioHelper.getData(
-      url: '/user/{$idUser}',
+      url: '/user/$idUser',
     ).then((value) {
       print(value.data);
 
@@ -149,6 +163,7 @@ class DrawerCubit extends Cubit<DrawerStates> {
   }
 
   //for delete address
+
   Future<void> deleteAddress({required addressId})async {
      {
       emit(DeleteAddressLoadStateStates());
@@ -156,7 +171,7 @@ class DrawerCubit extends Cubit<DrawerStates> {
 
       await  DioHelper.deletePost(
           url: '/address',
-          token: token,
+        token: CacheHelper.getData(key: "accessToken"),
 
       ).then((value) {
 
@@ -170,4 +185,62 @@ class DrawerCubit extends Cubit<DrawerStates> {
       });
     }
   }
+
+
+
+  //for get notification by user
+  List<NotificationModelS>notification=[];
+  Future<void> getNotificationForUserBYId() async {
+    emit(GetNotificationLoadStateStates());
+    print("GetNotificationLoadStateStates");
+
+    await  DioHelper.getData(
+      url: '/notification/${CacheHelper.getData(key: "id")}',
+      token: CacheHelper.getData(key: "accessToken"),
+    ).then((value) {
+      print(value.data);
+
+      notification = List<NotificationModelS>.from(
+        value.data.map((item) => NotificationModelS.fromJson(item)),
+      );
+
+      print("GetNotificationSucssessfullStateStates");
+      emit(GetNotificationSucssessfullStateStates());
+    }).catchError((error) {
+      int statusCode = error.response?.statusCode ?? -1;
+      print("GetNotificationErrorStateStates");
+      emit(GetNotificationErrorStateStates(error));
+    });
+  }
+
+  // for get user information by id
+  // ChefModel? chefModel;
+  // UserModel? userModel;
+  // DeliveryModel? deliveryModel;
+  // Future<void> getInformationUserByIdDrawer({required String idChef,required String role}) async {
+  //   emit(UserInformationByIdLoadingState());
+  //   print("UserInformationByIdLoadingState");
+  //
+  //   await  DioHelper.getData(
+  //     url: '/user/$idChef',
+  //   ).then((value) {
+  //
+  //     print(value.data);
+  //     if (role == "chef") {
+  //       chefModel = ChefModel.fromJson(value.data);
+  //     } else if (role == "user") {
+  //       userModel = UserModel.fromJson(value.data);
+  //     } else if (role == "delivery") {
+  //       deliveryModel = DeliveryModel.fromJson(value.data);
+  //     }
+  //
+  //     print("UserInformationByIdSuccessState");
+  //     emit(UserInformationByIdSuccessState());
+  //   }).catchError((error) {
+  //     int statusCode = error.response?.statusCode ?? -1;
+  //     print("UserInformationByIdErrorState");
+  //     emit(UserInformationByIdErrorState(error));
+  //   });
+  // }
+
 }

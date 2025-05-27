@@ -9,6 +9,7 @@ import 'package:home_chef/signin_login/cubit_login/cubit.dart';
 import 'package:home_chef/signin_login/cubit_login/states.dart';
 import 'package:home_chef/signin_login/cubit_signin/cubit.dart';
 import 'package:home_chef/signin_login/cubit_signin/states.dart';
+import 'package:home_chef/splash_screen/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
 
 class Verification extends StatefulWidget {
@@ -32,24 +33,15 @@ class _VerificationState extends State<Verification> {
         if (state is SignINConformationSuccessState) //نجاح او فشل التسجيل
             {
           if (state.value == 201) {
-            CacheHelper.saveData(
-                key: 'accessToken', value: state.token)
-                .then(
-                  (value) {
-                setState(() {
-                  //   accessToken = state.token;
-                });
-              },//janakh3456
-            );
-            CacheHelper.saveData(
-                key: 'refreshToken', value: state.refreshToken)
-                .then(
-                  (value) {
-                setState(() {
-                  //   accessToken = state.token;
-                });
-              },
-            );
+
+            CacheHelper.saveData(key: 'accessToken', value: state.signInModel.accessToken);
+            CacheHelper.saveData(key: 'refreshToken', value: state.signInModel.refreshToken);
+            CacheHelper.saveData(key: 'id', value: state.signInModel.user!.id);
+            CacheHelper.saveData(key: 'role', value: state.signInModel.user!.role);
+            CacheHelper.saveData(key: 'email', value: state.signInModel.user!.email);
+            CacheHelper.saveData(key: 'fullName', value: state.signInModel.user!.fullName);
+            SplashCubit.get(context).getInformationUserById(idChef:state.signInModel.user!.id.toString(), role: state.signInModel.user!.role.toString());
+
             navigateAndFinish(
                 context: context, widget:HomeScreen1 ());
 
@@ -199,161 +191,3 @@ class _VerificationState extends State<Verification> {
     );
   }
 }
-//Scaffold(
-//             resizeToAvoidBottomInset: true, // هذا ضروري
-//
-//             backgroundColor: AppColor.textColor1,
-//             body: SafeArea(
-//               child: LayoutBuilder(
-//                 builder: (context, constraints) {
-//                   final isPortrait =
-//                       constraints.maxHeight > constraints.maxWidth;
-//                   final topHeight =
-//                       isPortrait
-//                           ? constraints.maxHeight * 0.3
-//                           : constraints.maxHeight *
-//                               0.8; // تكيف عند الوضع الأفقي
-//
-//                   return SingleChildScrollView(
-//                     child: ConstrainedBox(
-//                       constraints: BoxConstraints(
-//                         minHeight: constraints.maxHeight,
-//                       ),
-//                       child: IntrinsicHeight(
-//                         child: Column(
-//                           children: [
-//                             // الجزء العلوي
-//                             Container(
-//                               width: double.infinity,
-//                               height: topHeight,
-//                               decoration: BoxDecoration(
-//                                 color: AppColor.textColor1,
-//                                 image: DecorationImage(
-//                                   alignment: AlignmentDirectional(-1.0, -1.0),
-//                                   image: AssetImage(
-//                                     "assets/images/BG _asset_orange.png",
-//                                   ),
-//                                   fit: BoxFit.cover,
-//                                 ),
-//                               ),
-//                               child: Column(
-//                                 mainAxisAlignment: MainAxisAlignment.center,
-//                                 children: [
-//                                   Padding(
-//                                     padding: const EdgeInsets.symmetric(
-//                                       horizontal: 24.0,
-//                                     ),
-//                                     child: Row(
-//                                       mainAxisAlignment:
-//                                           MainAxisAlignment.start,
-//                                       children: [
-//                                         GestureDetector(
-//                                           onTap: () => Navigator.pop(context),
-//                                           child: Container(
-//                                             height: 40,
-//                                             width: 40,
-//                                             decoration: BoxDecoration(
-//                                               borderRadius:
-//                                                   BorderRadius.circular(50),
-//                                               color: Colors.white,
-//                                             ),
-//                                             child: Center(
-//                                               child: Icon(
-//                                                 Icons.arrow_back_ios_new,
-//                                                 color: AppColor.textColor1,
-//                                                 size: 16,
-//                                               ),
-//                                             ),
-//                                           ),
-//                                         ),
-//                                       ],
-//                                     ),
-//                                   ),
-//                                   SizedBox(height: 30),
-//                                   Text(
-//                                     "Verification",
-//                                     style: AppTextStyles.headingLargeStyle,
-//                                   ),
-//                                   SizedBox(height: 8),
-//                                   Text(
-//                                     "We have sent a code to your email",
-//                                     style: AppTextStyles.bodyTextStyle.copyWith(
-//                                       color: Colors.white,
-//                                     ),
-//                                   ),
-//                                   SizedBox(height: 4),
-//                                   Text(
-//                                     "example@gmail.com",
-//                                     style: AppTextStyles.bodyTextStyle.copyWith(
-//                                       color: Colors.white,
-//                                     ),
-//                                   ),
-//                                 ],
-//                               ),
-//                             ),
-//
-//                             // الجزء السفلي
-//                             Expanded(
-//                               child: Container(
-//                                 width: double.infinity,
-//                                 decoration: BoxDecoration(
-//                                   color: AppColor.backgroundColor,
-//                                   borderRadius: BorderRadius.only(
-//                                     topLeft: Radius.circular(20.0),
-//                                     topRight: Radius.circular(20.0),
-//                                   ),
-//                                 ),
-//                                 padding: const EdgeInsets.all(24.0),
-//                                 child: Column(
-//                                   crossAxisAlignment: CrossAxisAlignment.start,
-//                                   children: [
-//                                     Row(
-//                                       mainAxisAlignment:
-//                                           MainAxisAlignment.spaceBetween,
-//                                       children: [
-//                                         Text(
-//                                           "Code",
-//                                           style: AppTextStyles.textFieldStyle,
-//                                         ),
-//                                         GestureDetector(
-//                                           onTap: () {
-//                                             // resend
-//                                           },
-//                                           child: Text(
-//                                             "Resend",
-//                                             style: AppTextStyles.textFieldStyle,
-//                                           ),
-//                                         ),
-//                                       ],
-//                                     ),
-//                                     SizedBox(height: 16),
-//                                     defaultTextFieldLog(
-//                                       controller: codeController,
-//                                       type: TextInputType.number,
-//                                       hint: "",
-//                                       validate: (value) {
-//                                         if (value!.isEmpty)
-//                                           return "code must not be empty";
-//                                         return null;
-//                                       },
-//                                     ),
-//                                     SizedBox(height: 16),
-//                                     button(
-//                                       onPressed: () {
-//                                         // verify
-//                                       },
-//                                       text: "Verify",
-//                                     ),
-//                                   ],
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                     ),
-//                   );
-//                 },
-//               ),
-//             ),
-//           ),

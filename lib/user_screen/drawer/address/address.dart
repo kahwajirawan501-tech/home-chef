@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
@@ -29,7 +30,7 @@ class _MyAddressState extends State<MyAddress> {
     return BlocConsumer<DrawerCubit,DrawerStates>(
       listener: (context, state) {
         if(state is DeleteAddressSucssessfullStateStates){
-          DrawerCubit.get(context).getAddressForUserBYId(idUser: idUser.toString());
+          DrawerCubit.get(context).getAddressForUserBYId(idUser: CacheHelper.getData(key: "id"),);
         }
       },
       builder: (context, state) => Scaffold(

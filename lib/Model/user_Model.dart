@@ -8,13 +8,14 @@ class UserModel {
   String? createdAt;
   int? iV;
   String? refreshToken;
-  String? profileImage;
-  List<String>? categories;
-  String? phoneNumber;
+  List<Null>? categories;
   String? address;
   String? appartment;
   String? description;
+  String? phoneNumber;
+  String? profileImage;
   bool? available;
+  String? fcmToken;
 
   UserModel(
       {this.sId,
@@ -26,13 +27,14 @@ class UserModel {
         this.createdAt,
         this.iV,
         this.refreshToken,
-        this.profileImage,
         this.categories,
-        this.phoneNumber,
         this.address,
         this.appartment,
         this.description,
-        this.available});
+        this.phoneNumber,
+        this.profileImage,
+        this.available,
+        this.fcmToken});
 
   UserModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -44,33 +46,14 @@ class UserModel {
     createdAt = json['createdAt'];
     iV = json['__v'];
     refreshToken = json['refreshToken'];
-    profileImage = json['profileImage'];
-    categories = json['categories'].cast<String>();
-    phoneNumber = json['phoneNumber'];
     address = json['address'];
     appartment = json['appartment'];
     description = json['description'];
+    phoneNumber = json['phoneNumber'];
+    profileImage = json['profileImage'];
     available = json['available'];
+    fcmToken = json['fcmToken'];
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['fullName'] = this.fullName;
-    data['password'] = this.password;
-    data['email'] = this.email;
-    data['role'] = this.role;
-    data['isVerify'] = this.isVerify;
-    data['createdAt'] = this.createdAt;
-    data['__v'] = this.iV;
-    data['refreshToken'] = this.refreshToken;
-    data['profileImage'] = this.profileImage;
-    data['categories'] = this.categories;
-    data['phoneNumber'] = this.phoneNumber;
-    data['address'] = this.address;
-    data['appartment'] = this.appartment;
-    data['description'] = this.description;
-    data['available'] = this.available;
-    return data;
-  }
+
 }

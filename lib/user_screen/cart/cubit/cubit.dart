@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:home_chef/Model/CartMealModel.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
 
@@ -83,7 +84,8 @@ class CartCubit extends Cubit<CartStates> {
     print("OrderLoadingState");
     await  DioHelper.postData(
         url: '/order',
-        token: token,
+        token: CacheHelper.getData(key: "accessToken"),
+
         data: {
             "type": type,
             "date": date,
@@ -130,7 +132,7 @@ print(deliveryMethod);
 
     await  DioHelper.postData(
         url: '/order',
-        token: token,
+        token: CacheHelper.getData(key: "accessToken"),
         data: {
           "type": type,//with_delivery,without_delivery
           "address": address,

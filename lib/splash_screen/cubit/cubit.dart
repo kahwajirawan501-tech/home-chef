@@ -1,8 +1,13 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:home_chef/Model/categoriesModel.dart';
+import 'package:home_chef/Model/chefModel.dart';
 import 'package:home_chef/Model/chef_by_categories_Model.dart' show ChefByCategoriesModel;
+import 'package:home_chef/Model/deliveryModel.dart';
+import 'package:home_chef/Model/user_Model.dart';
 import 'package:home_chef/shared/components/constant.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/signin_login/cubit_chef/states.dart';
 import 'package:home_chef/signin_login/cubit_login/states.dart';
@@ -64,22 +69,53 @@ class SplashCubit extends Cubit<SplashStates> {
   }
 
   // for get user information by id
-
-  Future<void> getInformationUserById({required String idChef}) async {
+  ChefModel? chefModel;
+  UserModel? userModel;
+  DeliveryModel? deliveryModel;
+  Future<void> getInformationUserById({required String idChef,required String role}) async {
     emit(UserInformationByIdLoadingState());
     print("UserInformationByIdLoadingState");
 
     await  DioHelper.getData(
-      url: '/user/{$idChef}',
+      url: '/user/$idChef',
     ).then((value) {
+
       print(value.data);
+      if (role == "chef") {
+        chefModel = ChefModel.fromJson(value.data);
+        CacheHelper.saveData(key: "fullName", value: chefModel!.fullName);
+        imageProfile = chefModel!.profileImage ?? '';
+        phoneNumberUser = chefModel!.phoneNumber ?? '';
+        bioUser = chefModel!.description ?? '';
+      } else if (role == "user") {
+        userModel = UserModel.fromJson(value.data);
+        CacheHelper.saveData(key: "fullName", value: userModel!.fullName); // ✅ صحح هنا
+        imageProfile = userModel!.profileImage ?? '';
+        phoneNumberUser = userModel!.phoneNumber ?? '';
+        bioUser = userModel!.description ?? '';
+      } else if (role == "delivery") {
+        deliveryModel = DeliveryModel.fromJson(value.data);
+        CacheHelper.saveData(key: "fullName", value: deliveryModel!.fullName); // ✅ صحح هنا
+      }
+
+
       print("UserInformationByIdSuccessState");
       emit(UserInformationByIdSuccessState());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("UserInformationByIdErrorState");
-      emit(UserInformationByIdErrorState(error));
+      print(error.toString());
+      print("PostFileErrorStateStates");
+
+      int statusCode = -1;
+      String errorMessage = "خطأ غير متوقع";
+      print(errorMessage);
+      if (error is DioError) {
+        statusCode = error.response?.statusCode ?? -1;
+        errorMessage = error.response?.data['message'] ?? "حدث خطأ أثناء رفع الملف";
+      }
+
+      emit(UserInformationByIdErrorState(statusCode));
     });
+
   }
 
 

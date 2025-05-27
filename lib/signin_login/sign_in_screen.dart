@@ -38,15 +38,15 @@ class _SignInScreenState extends State<SignInScreen> {
           if (state is SignINErrorState) {
             if (state.error == 401) {
               showToast(
-                  text: "invalid email or password", state: ToastStates.EROOR);
+                  text: "invalid email or password", state: ToastStates.SUCCESS);
             }//Bad Request
             if (state.error == 400) {
               showToast(
-                  text: "Email already exists", state: ToastStates.EROOR);
+                  text: "Email already exists", state: ToastStates.SUCCESS);
             }//
             if (state.error == 500) {
               showToast(
-                  text: "Internal server error", state: ToastStates.EROOR);
+                  text: "Internal server error", state: ToastStates.SUCCESS);
             }//
           }
         },

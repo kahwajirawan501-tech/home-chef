@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:home_chef/Model/LoginModel.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/signin_login/cubit_login/states.dart';
@@ -29,7 +30,7 @@ class LoginCubit extends Cubit<LoginStates> {
         : Icons.visibility_off_outlined;
     emit(ChangePassWordRepVisibilityState());
   }
-
+ late LoginModel loginModel;
   Future<void> postLogin({
     required String email,
     required String password,
@@ -52,9 +53,12 @@ emit(LoginLoadingState());
     ).then((value) {
       print("data login");
       print(value.data);
-
+      loginModel=LoginModel.fromJson(value.data);
       print("LoginSuccessState");
-      emit(LoginSuccessState(value.data["accessToken"],value.data["refreshToken"],value.statusCode));
+      emit(LoginSuccessState(
+        loginModel: loginModel,
+        value: value.statusCode!,
+      ));
     }).catchError((error) {
       int statusCode = error.response?.statusCode ?? -1;
       print("LoginErrorState");

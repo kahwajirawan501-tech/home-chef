@@ -15,7 +15,8 @@ class DrawerErrorState extends DrawerStates {
 
 class PutUpdateProfileLoadingState extends DrawerStates {}
 class PutUpdateProfileSuccessState extends DrawerStates {
-
+var data;
+PutUpdateProfileSuccessState(this.data);
 }
 class PutUpdateProfileErrorState extends DrawerStates {
   var error;
@@ -67,4 +68,25 @@ class DeleteAddressSucssessfullStateStates extends DrawerStates {
 class DeleteAddressErrorStateStates extends DrawerStates {
   final int statusCode;
   DeleteAddressErrorStateStates(this.statusCode);
+}
+
+
+class GetNotificationLoadStateStates extends DrawerStates {
+
+}
+class GetNotificationSucssessfullStateStates extends DrawerStates {
+
+}
+class GetNotificationErrorStateStates extends DrawerStates {
+  final int statusCode;
+  GetNotificationErrorStateStates(this.statusCode);
+}
+class UserInformationByIdLoadingState extends DrawerStates {}
+class UserInformationByIdSuccessState extends DrawerStates {
+
+}
+class UserInformationByIdErrorState extends DrawerStates {
+  var error;
+
+  UserInformationByIdErrorState(this.error);
 }

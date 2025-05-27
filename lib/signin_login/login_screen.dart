@@ -2,7 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:home_chef/Model/LoginModel.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -10,6 +12,7 @@ import 'package:home_chef/signin_login/cubit_login/cubit.dart';
 import 'package:home_chef/signin_login/cubit_login/states.dart';
 import 'package:home_chef/signin_login/forgot_password_screen.dart';
 import 'package:home_chef/signin_login/sign_in_screen.dart';
+import 'package:home_chef/splash_screen/cubit/cubit.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -30,50 +33,43 @@ class _LoginScreenState extends State<LoginScreen> {
     Orientation orientation = MediaQuery.of(context).orientation;
 
     return BlocConsumer<LoginCubit, LoginStates>(
-      listener: (context, state) {
-        if (state is LoginSuccessState) //نجاح او فشل التسجيل
-            {
-          if (state.value == 201) {
-            CacheHelper.saveData(
-                key: 'accessToken', value: state.token)
-                .then(
-                  (value) {
-                setState(() {
-               //   accessToken = state.token;
-                });
-              },
-            );
+        listener: (context, state) {
+          if (state is LoginSuccessState) {
+            if (state.value == 201) {
+              // حفظ التوكنات
+              CacheHelper.saveData(key: 'accessToken', value: state.loginModel.accessToken);
+              CacheHelper.saveData(key: 'refreshToken', value: state.loginModel.refreshToken);
+              CacheHelper.saveData(key: 'id', value: state.loginModel.user!.id);
+              CacheHelper.saveData(key: 'role', value: state.loginModel.user!.role);
+              CacheHelper.saveData(key: 'email', value: state.loginModel.user!.email);
+              CacheHelper.saveData(key: 'fullName', value: state.loginModel.user!.fullName);
 
-            CacheHelper.saveData(
-                key: 'refreshToken', value: state.refreshToken)
-                .then(
-                  (value) {
-                setState(() {
-                  //   accessToken = state.token;
-                });
-              },
-            );
-            // navigateAndFinish(
-            //     context: context, widget: ());
-            Navigator.pop(context);
+
+              SplashCubit.get(context).getInformationUserById(idChef:state.loginModel.user!.id.toString(), role: state.loginModel.user!.role.toString());
+
+              // التنقل أو أي منطق إضافي
+              Navigator.pop(context);
+            }
           }
-        }
-        if (state is LoginErrorState) {
-          if (state.error == 401) {
-            showToast(
-                text: "invalid email or password", state: ToastStates.EROOR);
-          }//Bad Request
-          if (state.error == 400) {
-            showToast(
-                text: "Bad Request", state: ToastStates.EROOR);
-          }//
-          if (state.error == 500) {
-            showToast(
-                text: "Internal server error", state: ToastStates.EROOR);
-          }//
-        }
-      },
-      builder: (context, state) =>
+
+          if (state is LoginErrorState) {
+            switch (state.error) {
+              case 401:
+                showToast(text: "Invalid email or password", state: ToastStates.SUCCESS);
+                break;
+              case 400:
+                showToast(text: "Bad Request", state: ToastStates.SUCCESS);
+                break;
+              case 500:
+                showToast(text: "Internal server error", state: ToastStates.SUCCESS);
+                break;
+              default:
+                showToast(text: "حدث خطأ ما", state: ToastStates.SUCCESS);
+            }
+          }
+        },
+
+        builder: (context, state) =>
           Stack(
             children: [
               Scaffold(

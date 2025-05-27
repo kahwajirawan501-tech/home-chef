@@ -1,12 +1,13 @@
+import 'package:home_chef/Model/sign_in_Model.dart';
+
 abstract class SignINStates{}
 class SignINInitialStateStates extends SignINStates {}
 
 class SignINLoadingState extends SignINStates {}
 class SignINSuccessState extends SignINStates {
 
-  var value;
-
-  SignINSuccessState(this.value);
+  final int value;
+  SignINSuccessState({required this.value});
 }
 class SignINErrorState extends SignINStates {
   var error;
@@ -25,11 +26,10 @@ class ChangePassWordRepVisibilityState extends SignINStates{}
 
 class SignINConformationLoadingState extends SignINStates {}
 class SignINConformationSuccessState extends SignINStates {
-  final String token;
-  final String refreshToken;
-  var value;
+final SignInModel signInModel;
+final int value;
 
-  SignINConformationSuccessState(this.token, this.refreshToken,this.value, );
+  SignINConformationSuccessState(this.signInModel, this.value  );
 }
 class SignINConformationErrorState extends SignINStates {
   var error;

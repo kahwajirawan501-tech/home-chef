@@ -28,6 +28,7 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
   bool isSelected(String label){
     return selectedItems.contains(label);
   }
+  String fileCv="";
  //for upload cv file
   Future<void> postFile(File selectedFile ) async {
     emit(ChefSubmitPDFLoadingState());
@@ -45,7 +46,11 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
       data: formData,
     ).then((value) {
       print(value.data);
+      final responseData = value.data as Map<String, dynamic>;
 
+      String originalName = responseData['originalname'];
+      String filePath = responseData['path'];
+      fileCv = filePath;
       print("ChefSubmitPDFSuccessState");
       emit(ChefSubmitPDFSuccessState());
     }).catchError((error) {
@@ -63,26 +68,27 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
     required String address,
     required String gender,
     required String experience,
+    required String age,
     required List<String>categories,
-    final String ?cv
 
   }) async {
     emit(ChefSubmitLoadingState());
     print("ChefSubmitLoadingState");
+    Map<String, dynamic> data = {};
+    if (fullName.isNotEmpty) data['fullName'] = fullName;
+    if (phoneNumber.isNotEmpty) data['phoneNumber'] = phoneNumber;
+    if (email.isNotEmpty) data['email'] = email;
+    if (address.isNotEmpty) data['address'] = address;
+    if (gender.isNotEmpty) data['gender'] = gender;
+    if (experience.isNotEmpty) data['experience'] = experience;
+    if (categories.isNotEmpty) data['categories'] = categories;
+    data['age'] = int.parse(age);
+    if (fileCv.isNotEmpty) data['cv'] = fileCv;
+
 
     await  DioHelper.postData(
       url: '/chef/submit-app',
-      data:{
-        "fullName":fullName,
-        "email" :email,
-        "phoneNumber" : phoneNumber,
-        "address" :address,
-        "gender" : gender,
-        "experience" : experience,
-        "categories" : categories,
-         "cv" : cv
-
-      }
+      data:data
 
     ).then((value) {
       print(value.data);
@@ -92,6 +98,7 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
     }).catchError((error) {
       int statusCode = error.response?.statusCode ?? -1;
       print("ChefSubmitErrorState");
+      print(error.toString());
       emit(ChefSubmitErrorState(error));
     });
   }

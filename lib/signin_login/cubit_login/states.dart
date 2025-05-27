@@ -1,15 +1,17 @@
+import 'package:home_chef/Model/LoginModel.dart';
+
 abstract class LoginStates {}
 
 class LoginInitialStateStates extends LoginStates {}
 
 class LoginLoadingState extends LoginStates {}
 class LoginSuccessState extends LoginStates {
-  final String token;
-  final String refreshToken;
-  var value;
-  LoginSuccessState(this.token, this.refreshToken,this.value);
+  final LoginModel loginModel;
+  final int value;
 
+  LoginSuccessState({required this.loginModel, required this.value});
 }
+
 class LoginErrorState extends LoginStates {
   var error;
   int statusCode;

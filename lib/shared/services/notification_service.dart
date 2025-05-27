@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -18,7 +19,7 @@ class NotificationService {
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       print("notification");
-print(message);
+
 
       _handleForegroundNotification(message);
     });
@@ -28,7 +29,7 @@ print(message);
       // مثلاً توجه المستخدم لشاشة تفاصيل الطلب أو شاشة معينة
       String? orderId = message.data['orderId'];
       if (orderId != null) {
-        // تنقل للصفحة المناسبة مع orderId
+
        // Navigator.of(context).pushNamed('/orderDetails', arguments: orderId);
       }
     });
@@ -58,195 +59,156 @@ print(message);
 
     flutterLocalNotificationsPlugin.initialize(initializationSettings);
   }
-//   void _handleForegroundNotification(RemoteMessage message) {
-//     final data = message.data;
-//     final String? role = data['role'];
-//
-//     String title = data['title'] ?? 'إشعار جديد';
-//     String body = data['body'] ?? '';
-// print(title);
-// print(body);
-//     AndroidNotificationDetails androidDetails;
-//
-//     if (role == 'chef') {
-//       List<String> items = [];
-//       try {
-//         final List<dynamic> itemList = data['items'] != null ? List.from(data['items']) : [];
-//         items = itemList.map((e) => '${e['name']} x${e['quantity']} - ${e['note'] ?? ''}').toList();
-//       } catch (_) {}
-//
-//       title = data['userName'] != null ? 'طلب جديد من ${data['userName']}' : title;
-//       body = 'يوجد طلب يحتوي على ${items.length} ${items.length == 1 ? "وجبة" : "وجبات"}';
-//
-//       androidDetails = AndroidNotificationDetails(
-//         'default_channel',
-//         'Chef Notifications',
-//         channelDescription: 'تنبيهات الشيف حول الطلبات الجديدة',
-//         styleInformation: InboxStyleInformation(
-//           items,
-//           contentTitle: title,
-//           summaryText: '${items.length} عناصر في الطلب',
-//         ),
-//         importance: Importance.max,
-//         priority: Priority.high,
-//         icon: '@mipmap/ic_launcher',
-//       );
-//     }
-//     else if (role == 'user') {
-//       String status = data['status'] ?? '';
-//       String chefName = data['chefName'] ?? 'الشيف';
-//
-//       title = status == 'accepted' ? 'تم قبول طلبك' : 'تم رفض طلبك';
-//       body = status == 'accepted'
-//           ? '$chefName قبل طلبك بنجاح.'
-//           : '$chefName رفض طلبك، نأسف للإزعاج.';
-//
-//       androidDetails = AndroidNotificationDetails(
-//         'default_channel',
-//         'User Notifications',
-//         channelDescription: 'تنبيهات المستخدمين حول حالة الطلب',
-//         styleInformation: BigTextStyleInformation(body),
-//         importance: Importance.max,
-//         priority: Priority.high,
-//         icon: '@mipmap/ic_launcher',
-//       );
-//     }
-//     else if (role == 'delivery') {
-//       final deliveryDetails =
-//           '${data['chefName'] ?? ''} - ${data['chefAddress'] ?? ''}\n📍 إلى: ${data['userAddress'] ?? ''}\n🕒 ${data['deliveryTime'] ?? ''}';
-//
-//       title = 'طلب جديد للتوصيل';
-//       body = 'توصيل من ${data['chefName']} إلى ${data['userAddress'] ?? data['deliveryAddress'] ?? ''} في ${data['deliveryTime'] ?? ''}';
-//
-//       androidDetails = AndroidNotificationDetails(
-//         'default_channel',
-//         'Delivery Notifications',
-//         channelDescription: 'تنبيهات المندوب',
-//         styleInformation: BigTextStyleInformation(deliveryDetails),
-//         importance: Importance.max,
-//         priority: Priority.high,
-//         icon: '@mipmap/ic_launcher',
-//       );
-//     }
-//     else {
-//       androidDetails = AndroidNotificationDetails(
-//         'default_channel',
-//         'Default Notifications',
-//         channelDescription: 'القناة العامة للإشعارات',
-//         styleInformation: BigTextStyleInformation(body),
-//         importance: Importance.max,
-//         priority: Priority.high,
-//         icon: '@mipmap/ic_launcher',
-//       );
-//     }
-//
-//     flutterLocalNotificationsPlugin.show(
-//       DateTime.now().millisecondsSinceEpoch ~/ 1000,
-//       title,
-//       body,
-//       NotificationDetails(android: androidDetails),
-//     );
-//   }
-
-  // التعامل مع الإشعار في وضعForeground
   void _handleForegroundNotification(RemoteMessage message) {
- //   saveNotificationToLocal(message);
-
-    final notification = message.notification;
-    final android = message.notification?.android;
     final data = message.data;
 
-    if (notification != null && android != null) {
-      final String? role = data['role'];
+    String title = data['title'] ?? 'إشعار جديد';
+    String body = data['body'] ?? '';
+     String? role;
+    final String? userInfoJson = data['userInfo'];
+    if (userInfoJson != null) {
+      final Map<String, dynamic> userInfo = jsonDecode(userInfoJson);
+      print(userInfo['fullName']); // Nourr Na
+      print(userInfo['role']);
+       role = userInfo['role'];
+      // chef
+    }    AndroidNotificationDetails androidDetails;
 
-      // تخصيص النمط حسب الدور
-      AndroidNotificationDetails androidDetails;
+    if (role == 'chef') {
 
-      if (role == 'chef') {
-        // إشعار الشيف: تفاصيل الطلب
-        List<String> items = [];
 
-        try {
-          final List<dynamic> itemList = data['items'] != null ? List.from(data['items']) : [];
-          items = itemList.map((e) => '${e['name']} x${e['quantity']} - ${e['note'] ?? ''}').toList();
-        } catch (_) {}
-
-        androidDetails = AndroidNotificationDetails(
-          'default_channel',
-          'Chef Notifications',
-          channelDescription: 'تنبيهات الشيف حول الطلبات الجديدة',
-          styleInformation: InboxStyleInformation(
-            items,
-            contentTitle: notification.title,
-            summaryText: '${items.length} عناصر في الطلب',
-          ),
-          importance: Importance.max,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        );
-      } else if (role == 'user') {
-        // إشعار المستخدم: قبول أو رفض الطلب
-        androidDetails = AndroidNotificationDetails(
-          'default_channel',
-          'User Notifications',
-          channelDescription: 'تنبيهات المستخدمين حول حالة الطلب',
-          styleInformation: BigTextStyleInformation(notification.body ?? ''),
-          importance: Importance.max,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        );
-      }
-      else if (role == 'delivery') {
-        // إشعار الدليفري: معلومات التوصيل
-        final deliveryDetails =
-            '${data['chefName'] ?? ''} - ${data['chefAddress'] ?? ''}\n📍 إلى: ${data['userAddress'] ?? ''}\n🕒 ${data['deliveryTime'] ?? ''}';
-
-        androidDetails = AndroidNotificationDetails(
-          'default_channel',
-          'Delivery Notifications',
-          channelDescription: 'تنبيهات المندوب',
-          styleInformation: BigTextStyleInformation(deliveryDetails),
-          importance: Importance.max,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        );
-      } else {
-        // إشعار عام
-        androidDetails = AndroidNotificationDetails(
-          'default_channel',
-          'Default Notifications',
-          channelDescription: 'القناة العامة للإشعارات',
-          styleInformation: BigTextStyleInformation(notification.body ?? ''),
-          importance: Importance.max,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        );
-      }
-
-      flutterLocalNotificationsPlugin.show(
-        notification.hashCode,
-        notification.title,
-        notification.body,
-        NotificationDetails(android: androidDetails),
+      androidDetails = AndroidNotificationDetails(
+        'default_channel',
+        'Chef Notifications',
+        channelDescription: 'تنبيهات الشيف حول الطلبات الجديدة',
+        styleInformation: BigTextStyleInformation(body),
+        importance: Importance.max,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
       );
     }
+    else if (role == 'user') {
+
+
+      androidDetails = AndroidNotificationDetails(
+        'default_channel',
+        'User Notifications',
+        channelDescription: 'تنبيهات المستخدمين حول حالة الطلب',
+        styleInformation: BigTextStyleInformation(body),
+        importance: Importance.max,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+      );
+    }
+    else if (role == 'delivery') {
+
+      androidDetails = AndroidNotificationDetails(
+        'default_channel',
+        'Delivery Notifications',
+        channelDescription: 'تنبيهات المندوب',
+        styleInformation: BigTextStyleInformation(body),
+        importance: Importance.max,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+      );
+    }
+    else {
+      androidDetails = AndroidNotificationDetails(
+        'default_channel',
+        'Default Notifications',
+        channelDescription: 'القناة العامة للإشعارات',
+        styleInformation: BigTextStyleInformation(body),
+        importance: Importance.max,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+      );
+    }
+
+    flutterLocalNotificationsPlugin.show(
+      DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      title,
+      body,
+      NotificationDetails(android: androidDetails),
+    );
   }
 
-
+  // التعامل مع الإشعار في وضعForeground
+  // void _handleForegroundNotification(RemoteMessage message) {
+  //   final data = message.notification;
+  //   if (data!.isNotEmpty) {
+  //     final String? title = data['title'];
+  //     final String? body = data['body'];
+  //     final String? role = data['role'];
   //
-  // void saveNotificationToLocal(RemoteMessage message) {
-  //   final box = Hive.box<NotificationModel>('notificationsBox');
+  //     AndroidNotificationDetails androidDetails;
   //
-  //   final model = NotificationModel(
-  //     title: message.notification?.title ?? 'بدون عنوان',
-  //     body: message.notification?.body ?? 'بدون محتوى',
-  //     role: message.data['role'] ?? 'unknown',
-  //     timestamp: DateTime.now().toIso8601String(),
-  //     data: Map<String, dynamic>.from(message.data),
-  //   );
+  //     if (role == 'chef') {
+  //       androidDetails = AndroidNotificationDetails(
+  //         'default_channel',
+  //         'Chef Notifications',
+  //         channelDescription: 'تنبيهات الشيف حول الطلبات الجديدة',
+  //         styleInformation: BigTextStyleInformation(body ?? ''),
+  //         importance: Importance.max,
+  //         priority: Priority.high,
+  //         icon: '@mipmap/ic_launcher',
+  //       );
+  //     } else if (role == 'user') {
+  //       androidDetails = AndroidNotificationDetails(
+  //         'default_channel',
+  //         'User Notifications',
+  //         channelDescription: 'تنبيهات المستخدمين حول حالة الطلب',
+  //         styleInformation: BigTextStyleInformation(body ?? ''),
+  //         importance: Importance.max,
+  //         priority: Priority.high,
+  //         icon: '@mipmap/ic_launcher',
+  //       );
+  //     } else if (role == 'delivery') {
+  //       androidDetails = AndroidNotificationDetails(
+  //         'default_channel',
+  //         'Delivery Notifications',
+  //         channelDescription: 'تنبيهات المندوب',
+  //         styleInformation: BigTextStyleInformation(body ?? ''),
+  //         importance: Importance.max,
+  //         priority: Priority.high,
+  //         icon: '@mipmap/ic_launcher',
+  //       );
+  //     } else {
+  //       androidDetails = AndroidNotificationDetails(
+  //         'default_channel',
+  //         'Default Notifications',
+  //         channelDescription: 'القناة العامة للإشعارات',
+  //         styleInformation: BigTextStyleInformation(body ?? ''),
+  //         importance: Importance.max,
+  //         priority: Priority.high,
+  //         icon: '@mipmap/ic_launcher',
+  //       );
+  //     }
   //
-  //   box.add(model);
+  //     flutterLocalNotificationsPlugin.show(
+  //       message.hashCode,
+  //       title,
+  //       body,
+  //       NotificationDetails(android: androidDetails),
+  //     );
+  //   }
   // }
+  //
+
+
+
+  void saveNotificationToLocal(RemoteMessage message) {
+    final box = Hive.box<NotificationModel>('notificationsBox');
+
+    final model = NotificationModel(
+      title: message.notification?.title ?? 'بدون عنوان',
+      body: message.notification?.body ?? 'بدون محتوى',
+      role: message.data['role'] ?? 'unknown',
+      timestamp: DateTime.now().toIso8601String(),
+      data: Map<String, dynamic>.from(message.data),
+    );
+
+    box.add(model);
+  }
 
 
 

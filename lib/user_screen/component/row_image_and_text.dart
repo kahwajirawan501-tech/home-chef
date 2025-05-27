@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:home_chef/shared/components/constant.dart';
 
 Widget rowImageAndText({
   final double? radius,
@@ -14,7 +15,7 @@ Widget rowImageAndText({
   children: [
     CircleAvatar(
       radius:radius?? 40.r,
-      backgroundImage: AssetImage(image), // صورتك هنا
+      backgroundImage: imageProfile!=null?NetworkImage(api+imageProfile!):AssetImage(imageCopy), // صورتك هنا
     ),
     SizedBox(width: 16.w),
     Expanded(

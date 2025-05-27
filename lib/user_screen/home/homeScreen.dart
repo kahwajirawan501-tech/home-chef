@@ -35,9 +35,12 @@ class _HomeScreen1State extends State<HomeScreen1> {
   void initState() {
     super.initState();
 
- idCategories = SplashCubit.get(context).categoriesList[0].sId.toString();
-
- SplashCubit.get(context).getChefsByCategories(idCategories: idCategories);
+    // تأكد من أن القائمة ليست فارغة قبل الوصول للعنصر الأول
+    final categories = SplashCubit.get(context).categoriesList;
+    if (categories.isNotEmpty) {
+      idCategories = categories[0].sId.toString();
+      SplashCubit.get(context).getChefsByCategories(idCategories: idCategories);
+    }
   }
 
   @override
@@ -46,7 +49,12 @@ class _HomeScreen1State extends State<HomeScreen1> {
 
     return BlocConsumer<SplashCubit,SplashStates>(
       listener: (context, state) {
-
+        // if (state is GetCategoriesSuccessState) {
+        //   if (SplashCubit.get(context).categoriesList.isNotEmpty) {
+        //     idCategories = SplashCubit.get(context).categoriesList[0].sId!;
+        //     SplashCubit.get(context).getChefsByCategories(idCategories: idCategories);
+        //   }
+        // }
       },
       builder: (context, state) =>  Scaffold(
           backgroundColor: AppColor.backgroundColor,

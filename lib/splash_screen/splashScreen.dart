@@ -35,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
     });
 
     // تأخير لثانيتين ثم التحقق من حالة المستخدم
-    Future.delayed(Duration(seconds: 2), () {
+    Future.delayed(Duration(seconds:3), () {
       bool onBoardingDone =CacheHelper.getData(key: 'onBoardingDone') ?? false; //CacheHelper.getData(key: 'onBoardingDone') ?? false;
 
       if (!onBoardingDone) {
@@ -46,6 +46,11 @@ class _SplashScreenState extends State<SplashScreen> {
           MaterialPageRoute(builder: (context) => OnboardingScreen()),
         );
       } else {
+        if (CacheHelper.getData(key: "accessToken")!=null){
+          if(CacheHelper.getData(key: "role")!=null&&CacheHelper.getData(key: "id")!=null){
+            SplashCubit.get(context).getInformationUserById(idChef: CacheHelper.getData(key: "id"), role: CacheHelper.getData(key: "role"));
+          }
+        }
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => HomeScreen1()),

@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/splash_screen/cubit/cubit.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/drawer/cubit/states.dart';
@@ -33,7 +35,7 @@ class _EditeProfileState extends State<EditeProfile> {
     super.initState();
     Future.delayed(Duration.zero, () {
       setState(() {
-        fullName.text = nameUser ?? "";
+        fullName.text = CacheHelper.getData(key: "fullName") ?? "";
         number.text=phoneNumberUser??"";
         bio.text=bioUser??"";
       });
@@ -59,6 +61,9 @@ class _EditeProfileState extends State<EditeProfile> {
         }
         if(state is PutUpdateProfileSuccessState){
           showToast(text:"PutUpdateProfileSuccessState ", state: ToastStates.SUCCESS);
+          SplashCubit.get(context).getInformationUserById(idChef:CacheHelper.getData(key: "id"), role: CacheHelper.getData(key: "role"));
+
+
           Navigator.pop(context);
 
 
@@ -112,7 +117,7 @@ class _EditeProfileState extends State<EditeProfile> {
                                 radius: 50.r,
                                 backgroundImage: image != null
                                     ? FileImage(image!) as ImageProvider
-                                    : AssetImage('assets/images/Image.png'),
+                                    :imageProfile!=null?NetworkImage(api+imageProfile!) :AssetImage(imageCopy),
                               ),
                               GestureDetector(
                                   onTap: () {
@@ -156,9 +161,7 @@ class _EditeProfileState extends State<EditeProfile> {
                         if (value!.isEmpty) {
                           return "number must not be empty";
                         }
-                        if (!value.endsWith('@gmail.com')) {
-                          return "number must end with @gmail.com";
-                        }
+
                         return null;
                       },
                     ),
@@ -176,9 +179,7 @@ class _EditeProfileState extends State<EditeProfile> {
                         if (value!.isEmpty) {
                           return "Bio must not be empty";
                         }
-                        if (!value.endsWith('@gmail.com')) {
-                          return "Bio must end with @gmail.com";
-                        }
+
                         return null;
                       },
                     ),
@@ -274,3 +275,20 @@ class _EditeProfileState extends State<EditeProfile> {
     }
   }
 }
+// DrawerCubit.get(context).getInformationUserByIdDrawer(idChef: idUser.toString(), role: roleUser.toString());
+// if (roleUser == "chef") {
+//   nameUser = DrawerCubit.get(context).chefModel!.fullName ?? '';
+//   imageProfile=DrawerCubit.get(context).chefModel!.profileImage??'';
+//   phoneNumberUser=DrawerCubit.get(context).chefModel!.phoneNumber??'';
+//   bioUser=DrawerCubit.get(context).chefModel!.description??'';
+// } else if (roleUser == "user") {
+//   nameUser = DrawerCubit.get(context).userModel!.fullName ?? '';
+//   imageProfile=DrawerCubit.get(context).userModel!.profileImage??'';
+//   phoneNumberUser=DrawerCubit.get(context).userModel!.phoneNumber??'';
+//   bioUser=DrawerCubit.get(context).userModel!.description??'';
+// } else if (roleUser == "delivery") {
+//   nameUser = DrawerCubit.get(context).deliveryModel!.fullName ?? '';
+//   // imageProfile=DrawerCubit.get(context).deliveryModel!.??'';
+//   // phoneNumberUser=DrawerCubit.get(context).deliveryModel!.phoneNumber??'';
+//   bioUser=DrawerCubit.get(context).chefModel!.description??'';
+// }

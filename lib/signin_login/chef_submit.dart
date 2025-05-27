@@ -29,6 +29,8 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
   final TextEditingController phoneNumberController = TextEditingController();
   final TextEditingController addressController = TextEditingController();
   final TextEditingController genderController = TextEditingController();
+  final TextEditingController ageController = TextEditingController();
+
   final TextEditingController experienceController = TextEditingController();
 
   File? selectedFile;
@@ -40,6 +42,28 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
 
     return BlocConsumer<ChefCubit, ChefSubmitStates>(
         listener: (context, state) {
+          if(state is ChefSubmitPDFSuccessState){
+            if(selectedFile!=null){
+
+                ChefCubit.get(context).postSubmitChef(
+                  fullName: nameController.text,
+                  email: emailController.text,
+                  phoneNumber: phoneNumberController.text,
+                  address: addressController.text,
+                  gender: gender.toString(),
+                  experience: experienceController.text,
+                  categories:ChefCubit.get(context).selectedItems,
+                  age: ageController.text ,
+
+                );
+
+            }
+
+          }
+          else if(state is ChefSubmitPDFErrorState){
+            showToast(text: "error when cv upload", state: ToastStates.EROOR);
+
+          }
           if (state is ChefSubmitSuccessState) {
             showToast(
                 text: "Your request to join as a chef has been sent, awaiting management review.", state: ToastStates.SUCCESS);
@@ -51,6 +75,8 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
              experienceController .clear();
              ChefCubit.get(context).selectedItems.clear();
              selectedFile=null;
+             ageController.clear();
+             Navigator.pop(context);
           }
           if (state is ChefSubmitErrorState) {
             if (state.error == 401) {
@@ -189,6 +215,22 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
 
                                   ),
                                    SizedBox(height: 16.h),
+                                  SizedBox(height: 16.h),
+                                  Text("Age",
+                                      style: AppTextStyles.textFieldStyle),
+                                  SizedBox(height: 8.h),
+                                  defaultTextFieldLog(
+                                    controller: ageController,
+                                    hint: "**********",
+
+                                    validate: (value) =>
+                                    value!.isEmpty
+                                        ? "age must not be empty"
+                                        : null,
+                                    type: TextInputType.number,
+
+                                  ),
+                                  SizedBox(height: 16.h),
                                   Text("Gender",
                                       style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
@@ -260,19 +302,27 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                                    SizedBox(height: 50.h),
                                   button(
                                     onPressed: () {
+    if(formKey.currentState!.validate()){
+      if(formKey.currentState!.validate()){
+                                   if(selectedFile==null){
+                                       ChefCubit.get(context).postSubmitChef(
+                                         fullName: nameController.text,
+                                         email: emailController.text,
+                                         phoneNumber: phoneNumberController.text,
+                                         address: addressController.text,
+                                         gender: gender.toString(),
+                                         experience: experienceController.text,
+    age: ageController .text,
+    categories:ChefCubit.get(context).selectedItems,
+                                       );
 
-                                      if(formKey.currentState!.validate()){
-                                  ChefCubit.get(context).postSubmitChef(
-                                      fullName: nameController.text,
-                                      email: emailController.text,
-                                      phoneNumber: phoneNumberController.text,
-                                      address: addressController.text,
-                                      gender: gender.toString(),
-                                      experience: experienceController.text,
-                                      categories:ChefCubit.get(context).selectedItems,
-                                      );
-                                      }
-                                    },
+                                   }
+                                   else{
+    ChefCubit.get(context).postFile(selectedFile!);
+
+    }}   }
+    }
+                                    ,
                                     text: "Sign Up",
                                   ),
                                 ],
