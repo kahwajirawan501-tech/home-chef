@@ -90,7 +90,7 @@ class CartCubit extends Cubit<CartStates> {
             "type": type,
             "date": date,
             "time": time,
-            "address": address,
+            "addressId": address,
             "deliveryMethod": deliveryMethod,
             "items": items,
 
@@ -135,7 +135,7 @@ print(deliveryMethod);
         token: CacheHelper.getData(key: "accessToken"),
         data: {
           "type": type,//with_delivery,without_delivery
-          "address": address,
+          "addressId": address,
 
           "deliveryMethod": deliveryMethod,
          "items":items

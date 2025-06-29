@@ -10,14 +10,14 @@ import '../../Model/addressModel.dart' show AddressModel;
 Widget buildMenuItemAddress({ required AddressModel address,required context
   }) {
   String image;
-  if(address.labelAs=="Home"){
+  if(address.labelAs=="home"){
     image="assets/images/home.png";
   }
-  else if(address.labelAs=="Work"){
+  else if(address.labelAs=="work"){
     image="assets/images/work.png";
   }
   else{
-    image="assets/images/home.png";
+    image="assets/images/addresses.png";
   }
   return ListTile(
     leading: Image(image:AssetImage(image)),
@@ -29,8 +29,9 @@ Widget buildMenuItemAddress({ required AddressModel address,required context
         GestureDetector(//editicon.png
           onTap: () {
             navigateTo(widget:
-            EditAddress(address: address.address,appartment:address.appartment,labelAs: address.labelAs,)
+            EditAddress(idAddress:address.id.toString(),address:"${address.lat}, ${address.lng}",appartment:address.appartment,labelAs: address.labelAs)
                 ,context: context);
+            print(address.id.toString());
           },
             child: Image.asset("assets/images/editicon.png",)),
         SizedBox(width: 10,),
@@ -43,7 +44,7 @@ Widget buildMenuItemAddress({ required AddressModel address,required context
 
       ],
     ),
-    subtitle: Text(address.address.toString(), style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorProfile,fontWeight: FontWeight.normal)),
+    subtitle: Text(address.appartment.toString(), style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorProfile,fontWeight: FontWeight.normal)),
 
 
 

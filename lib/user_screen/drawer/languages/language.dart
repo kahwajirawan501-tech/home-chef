@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:skilled_handyworkers_marketpleace/profileScreens/Box.dart';
-import 'package:skilled_handyworkers_marketpleace/profileScreens/profileScreen.dart';
-import 'package:skilled_handyworkers_marketpleace/shared/components/components.dart';
-import 'package:skilled_handyworkers_marketpleace/shared/network/local/local_controller.dart';
-import 'package:skilled_handyworkers_marketpleace/shared/styles/colors.dart';
-import 'package:skilled_handyworkers_marketpleace/shared/styles/styles.dart';
+import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/network/local/local_controller.dart';
+import 'package:home_chef/shared/styles/colors.dart';
+import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/user_screen/component/appbar_component.dart';
+import 'package:home_chef/user_screen/component/box.dart';
+
 
 class Language extends StatefulWidget {
   const Language({Key? key}) : super(key: key);
@@ -19,22 +20,25 @@ class _LanguageState extends State<Language> {
 
   @override
   Widget build(BuildContext context) {
-  MyLocalController controllerLang =Get.find();
+    Orientation orientation = MediaQuery.of(context).orientation;
+
+    MyLocalController controllerLang =Get.find();
     return Scaffold(
-      appBar: AppBar(
-        surfaceTintColor:  AppColor.backgroundColor,
-
-        leading:IconButton(
-          icon:Icon( Icons.arrow_back,color: AppColor.arrowBackColor,),
-          onPressed: () {
-            Navigator.pop(context);
-
-            // navigateAndFinish(widget:const ProfileScreen() ,context: context);
-          },
-
+      appBar: appbar(
+        orientation: orientation,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Languages', style: AppTextStyles.searchTextStyle),
+          ],
         ),
-        elevation: 0.0,
-        backgroundColor: AppColor.backgroundColor,
+        context: context,
+        leadingWidget: Builder(
+          builder: (context) => Directionality.of(context) == TextDirection.rtl
+              ? backIconsRight(onPressed: () => Navigator.pop(context))
+              : backIconsLeft(onPressed: () => Navigator.pop(context)),
+        ),
+        visibleRight: false,
       ),
       body:Stack(
 
@@ -46,34 +50,31 @@ class _LanguageState extends State<Language> {
             child:  SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Padding(
-                padding: const EdgeInsets.all(AppFontStyles.padding),
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text("133".tr,style: TextStyle(
-                        fontSize:AppFontStyles.aboutMe,
-                        fontWeight:   AppFontStyles.fontWeightSemiBold,
-                        color: AppColor.bluColor
+
                     ),),
-                    const SizedBox(height: AppFontStyles.sizeBetweenTitleAndSubTitle,),
+                    const SizedBox(height:12,),
                     Box(
-                      borderRadius: BorderRadius.circular(AppFontStyles.borderRadiusTextField),
+                      borderRadius: BorderRadius.circular(12),
                       height: 80,
                       widget:Padding(
-                        padding: const EdgeInsets.only(left: AppFontStyles.padding-10,top: AppFontStyles.padding,bottom:AppFontStyles.padding ),
+                        padding: const EdgeInsets.only(left: 12,top:12,bottom:12 ),
                         child: Row(
                           children: [
                             Image.asset("assets/images/Arabic.png"),
                             const SizedBox(width: 12,),
                             Text("200".tr,style: TextStyle(
-                              fontSize: AppFontStyles.descriptionLoginFontSize,
-                              color:AppColor.navyBlueColor
+
                             ),),
                             Spacer(),
 
                             Radio(
-                              activeColor: AppColor.orangeColor,
+                              activeColor: AppColor.primaryColor,
                               value: 1,
                               groupValue: _value,
                               onChanged: (value) {
@@ -89,21 +90,20 @@ class _LanguageState extends State<Language> {
                       ),),
                     const SizedBox(height: 12,),
                     Box(
-                      borderRadius: BorderRadius.circular(AppFontStyles.borderRadiusTextField),
+                      borderRadius: BorderRadius.circular(12),
                       height: 80,
                       widget:Padding(
-                        padding: const EdgeInsets.only(left: AppFontStyles.padding-10,top: AppFontStyles.padding,bottom:AppFontStyles.padding ),
+                        padding: const EdgeInsets.only(left: 12,top: 12,bottom:12 ),
                         child: Row(
                           children: [
                             Image.asset("assets/images/English.png"),
                             const SizedBox(width: 12,),
                             Text("201".tr,style: TextStyle(
-                                fontSize: AppFontStyles.descriptionLoginFontSize,
-                                color:AppColor.navyBlueColor
+
                             ),),
                             Spacer(),
                             Radio(
-                              activeColor: AppColor.orangeColor,
+                              activeColor: AppColor.primaryColor,
                               value: 2,
                               groupValue: _value,
                               onChanged: (value) {
@@ -125,27 +125,18 @@ class _LanguageState extends State<Language> {
               ),
             ),
           ),
-          Positioned(
-              top: 600,
-              left: MediaQuery.of(context).size.width / 2 - 106.5, // محور الأفقي (العرض) لتوسيط العنصر
-
-              child:  button(
-                  colorBackground: AppColor.navyBlueColor,
-                  onPressed:(){
-                  setState(() {
-                    if (_value == 1) {
-                      controllerLang.changeLang("ar");
-                    } else {
-                      controllerLang.changeLang("en");
-                    }
-                  });
-                  },
-                  text:"132".tr,
-                  height: 50,
-                  width: 213,
-                  fontSize: AppFontStyles.descriptionSplashScreenFontSize,
-                  fontWeight: AppFontStyles.fontWeightBold,
-                  color:Colors.white), )
+          button(
+              onPressed:(){
+              setState(() {
+                if (_value == 1) {
+                  controllerLang.changeLang("ar");
+                } else {
+                  controllerLang.changeLang("en");
+                }
+              });
+              },
+              text:"132".tr,
+              )
         ],
       ) ,
     );

@@ -9,7 +9,10 @@ import 'package:hive_flutter/adapters.dart';
 import 'package:home_chef/Model/notification_model.dart';
 import 'package:home_chef/map.dart';
 import 'package:home_chef/onbording_screen/Onboarding_01_screen.dart';
+import 'package:home_chef/shared/network/connectivity_cubit/cubit.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
+import 'package:home_chef/shared/network/local/local.dart';
+import 'package:home_chef/shared/network/local/local_controller.dart' show MyLocalController;
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/shared/services/notification_service.dart' show NotificationService;
 import 'package:home_chef/signin_login/cubit_chef/cubit.dart';
@@ -34,11 +37,13 @@ import 'package:home_chef/user_screen/drawer/setting/cubit/cubit.dart';
 import 'package:home_chef/user_screen/food_details/foodDetails.dart';
 import 'package:home_chef/user_screen/home/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
-import 'package:home_chef/user_screen/location/location_access_screen.dart';
+import 'package:home_chef/user_screen/location/location_access.dart';
 import 'package:home_chef/user_screen/my_orders/my_order.dart';
 import 'package:home_chef/user_screen/search/searchItemD.dart';
 import 'package:home_chef/user_screen/search/search_screen.dart';
+import 'package:home_chef/user_screen/tracking_order/cubit/cubit.dart';
 import 'package:home_chef/user_screen/tracking_order/tracking.dart';
+import 'package:intl/date_symbol_data_http_request.dart';
 
 /// لمعالجة الرسائل في الخلفية (عندما يكون التطبيق بالخلفية أو مغلق)
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -62,7 +67,9 @@ void main() async {
   NotificationService().setupFlutterNotifications(); // 👈 تهيئة قناة الإشعار
   await NotificationService().initNotifications();   // 👈 تهيئة FCM
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-
+//languges
+  await initializeDateFormatting('en_US', null.toString());
+  Get.lazyPut<MyLocalController>(() => MyLocalController());
 
   runApp(const MyApp());
 }
@@ -75,11 +82,15 @@ class MyApp extends StatelessWidget {
 
   Widget build(BuildContext context) {
 
+    //languges
+    MyLocalController controller = MyLocalController();
+
     return ScreenUtilInit(
         designSize: Size(400, 812),
       minTextAdapt: true,
       splitScreenMode: true,
     builder: (context, child) {
+
       return MultiBlocProvider(
         providers: [
           BlocProvider(
@@ -114,13 +125,19 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider(
 
-            create:(context) =>DrawerCubit()..getNotificationForUserBYId(),
+            create:(context) =>DrawerCubit()..getNotificationForUserBYId()..getAddressForUserBYId()..getOrderGoing()..getDelivery(),
 
 
           ),
           BlocProvider(
 
             create:(context) =>ChefViewCubit(),
+
+
+          ),
+          BlocProvider(
+
+            create:(context) =>ConnectivityCubit(),
 
 
           ),
@@ -136,13 +153,14 @@ class MyApp extends StatelessWidget {
 
 
           ),
+
         ],
 
         child: GetMaterialApp(
           debugShowCheckedModeBanner: false,
-
-          locale: Locale("en"),
-
+          fallbackLocale: Locale('en', 'US'),
+          locale:controller.intiallang,
+          translations: MyLocal(),
           home: SplashScreen(),
         ),
       );

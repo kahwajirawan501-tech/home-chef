@@ -1,35 +1,18 @@
-abstract class HomeStates {}
+abstract class LocationStates {}
 
-class HomeInitialStateStates extends HomeStates {}
+class LocationInitialStateStates extends LocationStates {}
 
-class HomeLoadingState extends HomeStates {}
-class HomeSuccessState extends HomeStates {
+class LocationLoadingState extends LocationStates {}
+class LocationSuccessState extends LocationStates {
 
 }
-class HomeErrorState extends HomeStates {
+class LocationUpdatedState extends LocationStates {
+
+}
+class LocationErrorState extends LocationStates {
   var error;
 
-  HomeErrorState(this.error);
+  LocationErrorState(this.error);
 }
 
-
-// class GetChefByCategoriesLoadingState extends HomeStates {}
-// class GetChefByCategoriesSuccessState extends HomeStates {
-//
-// }
-// class GetChefByCategoriesErrorState extends HomeStates {
-//   var error;
-//
-//   GetChefByCategoriesErrorState(this.error);
-// }
-
-
-class GetChefByIdLoadingState extends HomeStates {}
-class GetChefByIdSuccessState extends HomeStates {
-
-}
-class GetChefByIdErrorState extends HomeStates {
-  var error;
-
-  GetChefByIdErrorState(this.error);
-}
+class DeliveryLocationUnavailableState extends LocationStates {}

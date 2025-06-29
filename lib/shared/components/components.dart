@@ -143,6 +143,7 @@ Widget defaultTextFieldLog({
 
           fillColor:AppColor.boxColors,
           labelText: label,
+focusColor: AppColor.primaryColor,
 
           hintText: hint,
           // focusColor: P,

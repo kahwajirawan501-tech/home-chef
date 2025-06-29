@@ -8,13 +8,13 @@ required Color bgColor,
 required Color textColor,
  required VoidCallback onPressed})
 {
-  return ElevatedButton(
+  return TextButton(
     style: ElevatedButton.styleFrom(
       backgroundColor: bgColor,
       side: BorderSide(color: textColor),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
     ),
     onPressed: onPressed,
-    child: Text(text, style: TextStyle(color: textColor)),
+    child: Text(text, style: TextStyle(color: textColor,fontSize: 12.spMin)),
   );
 }

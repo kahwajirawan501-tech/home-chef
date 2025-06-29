@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hexcolor/hexcolor.dart' show HexColor;
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
@@ -12,60 +13,84 @@ import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/drawer/cubit/states.dart';
 
 class EditAddress extends StatefulWidget {
+  final String idAddress;
  final String? address;
  final String? appartment;
  final String? labelAs;
 
- const EditAddress({super.key, this.address, this.appartment, this.labelAs});
+ const EditAddress({super.key, this.address, this.appartment, this.labelAs, required this.idAddress});
 
   @override
   State<EditAddress> createState() => _EditAddressState();
 }
 
-class _EditAddressState extends State<EditAddress> {
-  var address = TextEditingController();
+class _EditAddressState extends State<EditAddress> with WidgetsBindingObserver {
+  String? address ;
   var appartment = TextEditingController();
   var other = TextEditingController();
   late int _selectedIndex ;
+  LatLng parseAddressToLatLng(String address) {
+    final parts = address.split(',');
+    final lat = double.parse(parts[0].trim());
+    final lng = double.parse(parts[1].trim());
+    return LatLng(lat, lng);
+  }
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
     Future.delayed(Duration.zero, () {
       setState(() {
-        if(widget.labelAs.toString()=="Home"){
+        if(widget.labelAs.toString()=="home"){
           _selectedIndex=0;
         }
-        else if(widget.labelAs.toString()=="Work"){
+        else if(widget.labelAs.toString()=="work"){
           _selectedIndex=1;
         }else{
           _selectedIndex=2;
           other.text=widget.labelAs.toString();
         }
+        address=widget.address.toString();
+        appartment.text=widget.appartment.toString();
       });
     });
+
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed) {
+      // عند العودة من الإعدادات، نحاول مجددًا
+      DrawerCubit.get(context).getCurrentLocation(context);
+    }
+  }
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
   @override
   Widget build(BuildContext context) {
     Orientation orientation = MediaQuery.of(context).orientation;
-   address.text=widget.address.toString();
-   appartment.text=widget.appartment.toString();
+
 
     return BlocConsumer<DrawerCubit,DrawerStates>(
       listener: (context, state) {
 
-        if(state is PutUpdateProfileSuccessState){
+        if(state is PutUpdateLocationSuccessState){
           showToast(text:"PutUpdateProfileSuccessState ", state: ToastStates.SUCCESS);
           Navigator.pop(context);
-          //DrawerCubit.get(context).getAddressForUserBYId(idUser: idUser.toString());
+          DrawerCubit.get(context).getAddressForUserBYId();
 
 
         }
-        else if(state is PutUpdateProfileErrorState){
+        else if(state is PutUpdateLocationErrorState){
           showToast(text:"PutUpdateProfileErrorState", state: ToastStates.EROOR);
 
         }
       },
-      builder: (context, state) => Column(
+      builder: (context, state) => Stack(
         children: [
           Scaffold(
               backgroundColor: AppColor.backgroundColor,
@@ -80,8 +105,24 @@ class _EditAddressState extends State<EditAddress> {
                         height: double.infinity,
                         color: Colors.blueGrey[100], // مكان الخريطة (تقدر تحط ماب حقيقية)
                       ),
-                      Center(
-                        child: Icon(Icons.location_on, size: 40.sp, color: Colors.orange),
+                      GoogleMap(
+                        initialCameraPosition: CameraPosition(
+                          target: DrawerCubit.get(context).selectedLocation ?? parseAddressToLatLng(address.toString())
+                          , // إذا لم يُحدَّد موقع بعد
+                          zoom: 14,
+                        ),
+                        onMapCreated: (controller) {
+                          DrawerCubit.get(context).setMapController(controller,context); // احفظ الكنترولر وابدأ بجلب الموقع
+                        },
+
+                        markers: DrawerCubit.get(context).selectedLocation == null
+                            ? {}
+                            : {
+                          Marker(
+                            markerId: MarkerId("selected-location"),
+                            position: DrawerCubit.get(context).selectedLocation!,
+                          )
+                        },
                       ),
                       if (orientation == Orientation.landscape)
 
@@ -125,17 +166,29 @@ class _EditAddressState extends State<EditAddress> {
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
-                                              Text("Address", style: AppTextStyles.textFieldStyle),
+                                              Row(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text("Address", style: AppTextStyles.textFieldStyle),
+                                                  Spacer(),
+                                                  GestureDetector(//editicon.png
+                                                      onTap: () {
+                                                        DrawerCubit.get(context).getCurrentLocation(context);
+
+                                                      },
+                                                      child: Image.asset("assets/images/editicon.png",)),
+                                                ],
+                                              ),
                                               SizedBox(height: 16.h),
                                               defaultTextFieldLog(
-                                                controller: address,
+                                                controller: TextEditingController(),
                                                 type: TextInputType.text,
-                                                hint: "3235 Royal Ln. mesa, new jersy 34567",
+                                                enabled: false,
+                                                hint: DrawerCubit.get(context).selectedLocation == null
+                                                    ? "جاري تحديد الموقع..."
+                                                    : "${DrawerCubit.get(context).selectedLocation!.latitude}, ${DrawerCubit.get(context).selectedLocation!.longitude}",
                                                 validate: (String? value) {
-                                                  if (value!.isEmpty) {
-                                                    return "address must not be empty";
-                                                  }
-                                                  return null;
+
                                                 },
                                               ),
                                               SizedBox(height: 16.h),
@@ -173,7 +226,13 @@ class _EditAddressState extends State<EditAddress> {
                                               ),
                                               SizedBox(height: 70.h),
                                               button(onPressed: () {
-
+                                                DrawerCubit.get(context).putToUpdateAddress(
+                                                  idAddress: widget.idAddress,
+                                                  lat: DrawerCubit.get(context).selectedLocation!.latitude,
+                                                  lng:DrawerCubit.get(context). selectedLocation!.longitude,
+                                                  appartment:appartment.text ,
+                                                  labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text,
+                                                );
                                               }, text: "Save location"),
                                             ],
                                           ),
@@ -215,17 +274,28 @@ class _EditAddressState extends State<EditAddress> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Address", style: AppTextStyles.textFieldStyle),
-                          SizedBox(height: 16.h),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text("Address", style: AppTextStyles.textFieldStyle),
+                              Spacer(),
+                              GestureDetector(//editicon.png
+                                  onTap: () {
+                                    DrawerCubit.get(context).getCurrentLocation(context);
+
+                                  },
+                                  child: Image.asset("assets/images/editicon.png",)),
+                            ],
+                          ),                          SizedBox(height: 16.h),
                           defaultTextFieldLog(
-                            controller: address,
+                            controller: TextEditingController(),
                             type: TextInputType.text,
-                            hint: "3235 Royal Ln. mesa, new jersy 34567",
+                            enabled: false,
+                            hint: DrawerCubit.get(context).selectedLocation == null
+                                ? "جاري تحديد الموقع..."
+                                : "${DrawerCubit.get(context).selectedLocation!.latitude}, ${DrawerCubit.get(context).selectedLocation!.longitude}",
                             validate: (String? value) {
-                              if (value!.isEmpty) {
-                                return "address must not be empty";
-                              }
-                              return null;
+
                             },
                           ),
                           SizedBox(height: 16.h),
@@ -285,10 +355,12 @@ class _EditAddressState extends State<EditAddress> {
                           ),
                           SizedBox(height: 24.h),
                           button(onPressed: () {
-                            DrawerCubit.get(context).putToUpdateInformationProfile(
-                              address: address.text,
+                            DrawerCubit.get(context).putToUpdateAddress(
+                              idAddress:widget.idAddress ,
+                              lat: DrawerCubit.get(context).selectedLocation!.latitude,
+                              lng:DrawerCubit.get(context). selectedLocation!.longitude,
                               appartment:appartment.text ,
-                              labelAs:_selectedIndex==0?"Home":_selectedIndex==1?"Work":other.text,
+                              labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text,
                             );
                           }, text: "Save location"),
                         ],
@@ -299,7 +371,14 @@ class _EditAddressState extends State<EditAddress> {
               ):SizedBox()
 
           ),
-          if (state is PutUpdateProfileLoadingState)
+          if (state is PutUpdateLocationLoadingState)
+            Container(
+              color: Colors.black.withOpacity(0.3),
+              child: Center(
+                child: CircularProgressIndicator(color: AppColor.primaryColor,),
+              ),
+            ),
+          if (state is LocationLoadState)
             Container(
               color: Colors.black.withOpacity(0.3),
               child: Center(

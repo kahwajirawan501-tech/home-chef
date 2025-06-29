@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hexcolor/hexcolor.dart';
+import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -9,8 +10,11 @@ import 'package:home_chef/user_screen/cart/continue.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
 import 'package:home_chef/user_screen/cart/edit_my_cart.dart';
+import 'package:home_chef/user_screen/component/Dropdown_Address.dart';
+import 'package:home_chef/user_screen/component/Dropdown_Component.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/component/cart_item_component.dart';
+import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
 
 class MyCart extends StatefulWidget {
@@ -21,7 +25,7 @@ class MyCart extends StatefulWidget {
 }
 
 class _MyCartState extends State<MyCart> {
-  var address=TextEditingController();
+  AddressModel? selectedAddress;
   var date=TextEditingController();
   var hour=TextEditingController();
 
@@ -48,7 +52,7 @@ class _MyCartState extends State<MyCart> {
           navigateAndFinish(widget: HomeScreen1(),context: context);
 
         } else if (state is OrderErrorState) {
-          showToast(text: "فشل في لطلب${state.error}", state: ToastStates.SUCCESS);
+          showToast(text: "فشل في لطلب", state: ToastStates.SUCCESS);
         }
       } ,
       builder:(context, state) => WillPopScope(
@@ -226,7 +230,7 @@ class _MyCartState extends State<MyCart> {
                                                       ),
                                                       textButtonTheme: TextButtonThemeData(
                                                         style: TextButton.styleFrom(
-                                                          foregroundColor: Colors.deepOrange, // لون أزرار CANCEL و OK
+                                                          foregroundColor: AppColor.primaryColor, // لون أزرار CANCEL و OK
                                                         ),
                                                       ),
                                                     ),
@@ -286,18 +290,29 @@ class _MyCartState extends State<MyCart> {
                                     ],),
 
                                   SizedBox(height: 16.h,),
-                                  defaultTextFieldLog(
-                                    controller: address,
-                                    type: TextInputType.emailAddress,
-                                    hint: "2118 Thornridge Cir. Syracusem",
-                                    validate: (String? value) {
-                                      if (value!.isEmpty) {
-                                        return "address must not be empty";
-                                      }
-
-                                      return null;
-                                    },
-                                  ),
+                            dropdownAddress(
+                              items: DrawerCubit.get(context).address,
+                              selectedValue: selectedAddress,
+                              onChanged: (value) {
+                                setState(() {
+                                  selectedAddress = value;
+                                  print('Selected id: ${value?.id}');
+                                });
+                              },
+                            ),
+                                  // defaultTextFieldLog(
+                                  //   controller: address,
+                                  //
+                                  //   type: TextInputType.emailAddress,
+                                  //   hint: "2118 Thornridge Cir. Syracusem",
+                                  //   validate: (String? value) {
+                                  //     if (value!.isEmpty) {
+                                  //       return "address must not be empty";
+                                  //     }
+                                  //
+                                  //     return null;
+                                  //   },
+                                  // ),
                                   SizedBox(height: 16.h,),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
@@ -329,13 +344,13 @@ class _MyCartState extends State<MyCart> {
                                   type: "scheduled",
                                   date: date.text,
                                   time: hour.text,
-                                  address: address.text,
+                                  address: selectedAddress!.id.toString(),
                                   deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
                                   );}
                                         else if(_selectedIndexState==0){
                                           CartCubit.get(context).postOrderDirect(
                                             type: "direct",
-                                            address: address.text,
+                                            address: selectedAddress!.id.toString(),
                                             deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
                                           );
                                         }

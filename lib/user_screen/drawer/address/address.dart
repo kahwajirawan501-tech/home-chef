@@ -30,66 +30,72 @@ class _MyAddressState extends State<MyAddress> {
     return BlocConsumer<DrawerCubit,DrawerStates>(
       listener: (context, state) {
         if(state is DeleteAddressSucssessfullStateStates){
-          DrawerCubit.get(context).getAddressForUserBYId(idUser: CacheHelper.getData(key: "id"),);
+          DrawerCubit.get(context).getAddressForUserBYId();
         }
       },
-      builder: (context, state) => Scaffold(
-        backgroundColor: AppColor.backgroundColor,
-        appBar: appbar(
-            orientation: orientation,
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('My Address',style: AppTextStyles.searchTextStyle,),
 
-              ],
-            ), context: context,
-            leadingWidget: Builder(
-
-                builder: (context) =>Directionality.of(context) == TextDirection.rtl?backIconsRight(onPressed: () {
-                  Navigator.pop(context);
-                },):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
-                  Navigator.pop(context);
-
-                },):Text("")
-            ),
-            visibleRight: false),
-        body: Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 24.0.w),
-          child: Stack(
-            children: [
-              Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
+      builder: (context, state) => Stack(
+        children: [
+          Scaffold(
+            backgroundColor: AppColor.backgroundColor,
+            appBar: appbar(
+                orientation: orientation,
+                title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: ListView.separated(
+                    Text('My Address',style: AppTextStyles.searchTextStyle,),
 
-                        itemCount:DrawerCubit.get(context).address.length,
-                        itemBuilder: (context, index) =>buildMenuSection(
-                            items:[ buildMenuItemAddress(address: DrawerCubit.get(context).address[index],context: context
-                        )]) ,
-                        separatorBuilder: (context, index) =>SizedBox(height: 4.h,) ,
-                      ),
-                    ),
-                    button(onPressed: () {
-                      navigateTo(widget: AddNewAddress(),context: context);
+                  ],
+                ), context: context,
+                leadingWidget: Builder(
 
-                    }, text: "Add new address"),
-                    SizedBox(height: 16,)
-                  ]
+                    builder: (context) =>Directionality.of(context) == TextDirection.rtl?backIconsRight(onPressed: () {
+                      Navigator.pop(context);
+                    },):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
+                      Navigator.pop(context);
 
-              ),
-              if (state is GetAddressLoadStateStates||state is DeleteAddressLoadStateStates)
-                Container(
-                  color: Colors.black.withOpacity(0.3),
-                  child: Center(
-                    child: CircularProgressIndicator(color: AppColor.primaryColor,),
-                  ),
+                    },):Text("")
                 ),
-            ],
+                visibleRight: false),
+            body: Padding(
+              padding:  EdgeInsets.symmetric(horizontal: 24.0.w),
+              child: Stack(
+                children: [
+                  Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: ListView.separated(
+
+                            itemCount:DrawerCubit.get(context).address.length,
+                            itemBuilder: (context, index) =>buildMenuSection(
+                                items:[ buildMenuItemAddress(address: DrawerCubit.get(context).address[index],context: context
+                            )]) ,
+                            separatorBuilder: (context, index) =>SizedBox(height: 4.h,) ,
+                          ),
+                        ),
+                        button(onPressed: () {
+                          navigateTo(widget: AddNewAddress(),context: context);
+
+                        }, text: "Add new address"),
+                        SizedBox(height: 16,)
+                      ]
+
+                  ),
+
+                ],
+              ),
+            ),
           ),
-        ),
+          if (state is GetAddressLoadStateStates||state is DeleteAddressLoadStateStates)
+            Container(
+              color: Colors.black.withOpacity(0.3),
+              child: Center(
+                child: CircularProgressIndicator(color: AppColor.primaryColor,),
+              ),
+            ),
+        ],
       ),
     );
   }

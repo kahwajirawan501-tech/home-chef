@@ -8,6 +8,7 @@ import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/component/box.dart';
+import 'package:home_chef/user_screen/drawer/languages/language.dart';
 import 'package:home_chef/user_screen/drawer/setting/password.dart';
 
 
@@ -160,6 +161,29 @@ class _SettingState extends State<Setting> {
                           ],
                         ),
                       ),),
+                    const SizedBox(height: 12,),
+
+                    Box(
+                      borderRadius: BorderRadius.circular(12),
+                      height: 60,
+                      widget:Padding(
+                        padding: const EdgeInsets.all( 12),
+                        child: Row(
+                          children: [
+                            Image.asset("assets/images/language.png"),
+                            const SizedBox(width: 12,),
+                            Text("Languages",style: AppTextStyles.textFieldStyle,),
+
+                            Spacer(),
+                            IconButton(
+                              onPressed:() {
+                                navigateTo(context: context,widget: Language());
+                              }, icon:Icon(Icons.arrow_forward_ios_outlined),
+                              color: AppColor.textColor2,iconSize: 12,)
+
+                          ],
+                        ),
+                      ),),//Password
                     const SizedBox(height: 12,),
 
                     Box(

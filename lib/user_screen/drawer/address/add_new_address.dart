@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
@@ -19,13 +21,33 @@ class AddNewAddress extends StatefulWidget {
 }
 
 
-class _AddNewAddressState extends State<AddNewAddress> {
+class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserver  {
+
   var address = TextEditingController();
   var appartment = TextEditingController();
   var other = TextEditingController();
   var formKey = GlobalKey<FormState>();
 
   int _selectedIndex = -1;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this); // ✅
+
+    DrawerCubit.get(context).getCurrentLocation(context);
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed) {
+      // عند العودة من الإعدادات، نحاول مجددًا
+      DrawerCubit.get(context).getCurrentLocation(context);
+    }
+  }
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +58,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
         if(state is AddAddressSucssessfullStateStates){
           showToast(text:"AddAddressSucssessfullStateStates ", state: ToastStates.SUCCESS);
           Navigator.pop(context);
-       //  DrawerCubit.get(context).getAddressForUserBYId(idUser: idUser.toString());
+         DrawerCubit.get(context).getAddressForUserBYId();
 
         }
         else if(state is AddAddressErrorStateStates){
@@ -60,9 +82,28 @@ class _AddNewAddressState extends State<AddNewAddress> {
                         height: double.infinity,
                         color: Colors.blueGrey[100], // مكان الخريطة (تقدر تحط ماب حقيقية)
                       ),
-                      Center(
-                        child: Icon(Icons.location_on, size: 40.sp, color: Colors.orange),
-                      ),
+                  GoogleMap(
+                    initialCameraPosition: CameraPosition(
+                      target: DrawerCubit.get(context).selectedLocation ?? LatLng(33.5138, 36.2765), // إذا لم يُحدَّد موقع بعد
+                      zoom: 14,
+                    ),
+                    onMapCreated: (controller) {
+                      DrawerCubit.get(context).setMapController(controller,context); // احفظ الكنترولر وابدأ بجلب الموقع
+                    },
+                    // onTap: (LatLng latLng) {
+                    //   DrawerCubit.get(context).selectedLocation = latLng;
+                    //   DrawerCubit.get(context).emit(LocationUpdatedState()); // حدث الحالة لتظهر الـ Marker
+                    // },
+                    markers: DrawerCubit.get(context).selectedLocation == null
+                        ? {}
+                        : {
+                      Marker(
+                        markerId: MarkerId("selected-location"),
+                        position: DrawerCubit.get(context).selectedLocation!,
+                      )
+                    },
+                  ),
+
                       if (orientation == Orientation.landscape)
 
                         DraggableScrollableSheet(
@@ -111,8 +152,12 @@ class _AddNewAddressState extends State<AddNewAddress> {
                                                 SizedBox(height: 16.h),
                                                 defaultTextFieldLog(
                                                   controller: address,
+                                                  enabled: false,
                                                   type: TextInputType.text,
-                                                  hint: "3235 Royal Ln. mesa, new jersy 34567",
+                                                  hint: DrawerCubit.get(context).selectedLocation == null
+                                                      ? "جاري تحديد الموقع..."
+                                                      : "${DrawerCubit.get(context).selectedLocation!.latitude}, ${DrawerCubit.get(context).selectedLocation!.longitude}",
+
                                                   validate: (String? value) {
                                                     if (value!.isEmpty) {
                                                       return "address must not be empty";
@@ -179,9 +224,10 @@ class _AddNewAddressState extends State<AddNewAddress> {
                                                 button(onPressed: () {
                                                   if(formKey.currentState!.validate()){
                                                     DrawerCubit.get(context).postNewAddress(
-                                                        address:address.text ,
+                                                        lat: DrawerCubit.get(context).selectedLocation!.latitude,
+                                                        lng:DrawerCubit.get(context). selectedLocation!.longitude,
                                                         appartment:appartment.text,
-                                                        labelAs:_selectedIndex==0?"Home":_selectedIndex==1?"Work":other.text  );}
+                                                        labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text  );}
                                                 }, text: "Save location"),
                                               ],
                                             ),
@@ -230,13 +276,13 @@ class _AddNewAddressState extends State<AddNewAddress> {
                             SizedBox(height: 16.h),
                             defaultTextFieldLog(
                               controller: address,
+                              enabled: false,
                               type: TextInputType.text,
-                              hint: "3235 Royal Ln. mesa, new jersy 34567",
+                              hint: DrawerCubit.get(context).selectedLocation == null
+                                  ? "جاري تحديد الموقع..."
+                                  : "${DrawerCubit.get(context).selectedLocation!.latitude}, ${DrawerCubit.get(context).selectedLocation!.longitude}",
                               validate: (String? value) {
-                                if (value!.isEmpty) {
-                                  return "address must not be empty";
-                                }
-                                return null;
+
                               },
                             ),
                             SizedBox(height: 16.h),
@@ -298,9 +344,10 @@ class _AddNewAddressState extends State<AddNewAddress> {
                             button(onPressed: () {
     if(formKey.currentState!.validate()){
                               DrawerCubit.get(context).postNewAddress(
-                                  address:address.text ,
+                                  lat: DrawerCubit.get(context).selectedLocation!.latitude,
+                                  lng:DrawerCubit.get(context). selectedLocation!.longitude,
                                   appartment:appartment.text,
-                                  labelAs:_selectedIndex==0?"Home":_selectedIndex==1?"Work":other.text  );}
+                                  labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text  );}
                             }, text: "Save location"),
                           ],
                         ),
@@ -312,6 +359,13 @@ class _AddNewAddressState extends State<AddNewAddress> {
 
           ),
           if (state is AddAddressLoadStateStates)
+            Container(
+              color: Colors.black.withOpacity(0.3),
+              child: Center(
+                child: CircularProgressIndicator(color: AppColor.primaryColor,),
+              ),
+            ),
+          if (state is LocationLoadState)
             Container(
               color: Colors.black.withOpacity(0.3),
               child: Center(

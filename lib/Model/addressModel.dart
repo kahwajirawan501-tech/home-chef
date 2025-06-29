@@ -1,16 +1,18 @@
 class AddressModel {
   String ?id;
-  String? address;
+  double ?lat;
+  double ?lng;
   String? appartment;
   String? labelAs;
 
 
 
-  AddressModel({this.id,this.address, this.appartment,this.labelAs});
+  AddressModel({this.id,this.lng,this.lat, this.appartment,this.labelAs});
 
   AddressModel.fromJson(Map<String, dynamic> json) {
-    id=json["id"];
-    address = json['address'];
+    id=json["_id"];
+   lat=json["lat"];
+   lng=json["lng"];
     appartment = json['appartment'];
     labelAs=json['labelAs'];
 

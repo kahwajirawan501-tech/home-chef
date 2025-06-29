@@ -43,7 +43,7 @@ class AddAddressSucssessfullStateStates extends DrawerStates {
 
 }
 class AddAddressErrorStateStates extends DrawerStates {
-  final int statusCode;
+  var statusCode;
   AddAddressErrorStateStates(this.statusCode);
 }
 
@@ -81,6 +81,7 @@ class GetNotificationErrorStateStates extends DrawerStates {
   final int statusCode;
   GetNotificationErrorStateStates(this.statusCode);
 }
+
 class UserInformationByIdLoadingState extends DrawerStates {}
 class UserInformationByIdSuccessState extends DrawerStates {
 
@@ -89,4 +90,33 @@ class UserInformationByIdErrorState extends DrawerStates {
   var error;
 
   UserInformationByIdErrorState(this.error);
+}
+class LocationUpdatedState extends DrawerStates {
+
+}
+class LocationLoadState extends DrawerStates {
+
+}
+
+
+class PutUpdateLocationLoadingState extends DrawerStates {}
+class PutUpdateLocationSuccessState extends DrawerStates {
+  var data;
+  PutUpdateLocationSuccessState(this.data);
+}
+class PutUpdateLocationErrorState extends DrawerStates {
+  var error;
+
+  PutUpdateLocationErrorState(this.error);
+}
+
+class GetOrderGoingLoadStateStates extends DrawerStates {
+
+}
+class GetOrderGoingSucssessfullStateStates extends DrawerStates {
+
+}
+class GetOrderGoingErrorStateStates extends DrawerStates {
+  final int statusCode;
+  GetOrderGoingErrorStateStates(this.statusCode);
 }
