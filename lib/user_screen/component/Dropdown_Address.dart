@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -25,7 +26,7 @@ Widget dropdownAddress({
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: DropdownButton<AddressModel>(
             hint: Text(
-              "Select Address",
+              "Select Address".tr,
               style: AppTextStyles.buttonTextStyle.copyWith(
                 color: AppColor.hintColor3,
                 fontWeight: FontWeight.normal,

@@ -203,28 +203,43 @@ width:width?? 40.w,
 );
 
 Widget textFieldSearch({
+  required TextEditingController controller,
   final VoidCallback? onPressed,
   final bool? isClose,
   final GestureTapCallback? onTap,
-  final bool? enabled
-})=>   TextField(
-  enabled: enabled,
-  onTap:onTap ,
+  final bool? enabled,
+  final ValueChanged<String>? onChanged,
+  final ValueChanged<String>? onSubmitted, // ✅ أضف هذا
+
+}) => TextField(
+  controller: controller,
+  enabled: enabled ?? true,
+  onTap: onTap,
+  onChanged: onChanged,
+  onSubmitted:onSubmitted ,
+  // يتم استدعاؤها عند تغيير النص
   decoration: InputDecoration(
     hintText: "Search dishes, chef",
-    hintStyle: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.appBarColors,fontWeight: FontWeight.normal),
-    prefixIcon: Icon(Icons.search,color: AppColor.appBarColors,),
+    hintStyle: AppTextStyles.buttonTextStyle.copyWith(
+      color: AppColor.appBarColors,
+      fontWeight: FontWeight.normal,
+    ),
+    prefixIcon: Icon(Icons.search, color: AppColor.appBarColors),
     filled: true,
     fillColor: AppColor.boxSearchColors,
     suffixIcon: isClose == true
-    ? IconButton(
-    onPressed: onPressed,
-    icon: Icon(Icons.close),
-  )
-      : null,
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r), borderSide: BorderSide.none),
+        ? IconButton(
+      onPressed: onPressed,
+      icon: Icon(Icons.close),
+    )
+        : null,
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide.none,
+    ),
   ),
 );
+
 
 Widget backIconsLeft({
   final VoidCallback? onPressed,
@@ -401,31 +416,43 @@ void showCustomModal(BuildContext context,{
   );
 }
 Widget buttonSheet({
-  required VoidCallback? onPressed ,
+  required VoidCallback? onPressed,
   required String text,
   required double height,
   required double width,
-
   required Color color,
   required Color colorBackground,
   Function? function,
+  final double? fontSize,
+  final ButtonStyle? style,
+  bool isEnabled = true, // ✅ مضافة حديثاً
 
-})=>Container(
-  height: height,
-  width:width ,
-  decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(6.r),
-      color: colorBackground
-  ),
-  child:TextButton(
+}) =>
+    SizedBox(
+      height: height,
+      width: width,
+      child: TextButton(
 
-    onPressed:onPressed ,
-    child:Center(child: Text(text, style: TextStyle(
-           fontSize: 12.sp,
-
-        color: color
-    ),)) ,
-  ),
-);
+        onPressed: isEnabled ? onPressed : null, // ✅ تعطيل الزر هنا
+        style: style ??
+            ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(colorBackground),
+              foregroundColor: MaterialStateProperty.all(color),
+              shape: MaterialStateProperty.all(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(6.r),
+                  side: BorderSide(color: color, width: 1),
+                ),
+              ),
+            ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: fontSize ?? 12.sp,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+    );
 
 

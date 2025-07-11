@@ -22,14 +22,15 @@ class _LanguageState extends State<Language> {
   Widget build(BuildContext context) {
     Orientation orientation = MediaQuery.of(context).orientation;
 
-    MyLocalController controllerLang =Get.find();
+    //MyLocalController controllerLang =Get.find();
     return Scaffold(
+      backgroundColor: AppColor.backgroundColor,
       appBar: appbar(
         orientation: orientation,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Languages', style: AppTextStyles.searchTextStyle),
+            Text("Languages".tr, style: AppTextStyles.searchTextStyle),
           ],
         ),
         context: context,
@@ -55,10 +56,7 @@ class _LanguageState extends State<Language> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("133".tr,style: TextStyle(
 
-                    ),),
-                    const SizedBox(height:12,),
                     Box(
                       borderRadius: BorderRadius.circular(12),
                       height: 80,
@@ -68,7 +66,7 @@ class _LanguageState extends State<Language> {
                           children: [
                             Image.asset("assets/images/Arabic.png"),
                             const SizedBox(width: 12,),
-                            Text("200".tr,style: TextStyle(
+                            Text("Arabic".tr,style: TextStyle(
 
                             ),),
                             Spacer(),
@@ -98,7 +96,7 @@ class _LanguageState extends State<Language> {
                           children: [
                             Image.asset("assets/images/English.png"),
                             const SizedBox(width: 12,),
-                            Text("201".tr,style: TextStyle(
+                            Text("English".tr,style: TextStyle(
 
                             ),),
                             Spacer(),
@@ -125,20 +123,28 @@ class _LanguageState extends State<Language> {
               ),
             ),
           ),
-          button(
-              onPressed:(){
-              setState(() {
-                if (_value == 1) {
-                  controllerLang.changeLang("ar");
-                } else {
-                  controllerLang.changeLang("en");
-                }
-              });
-              },
-              text:"132".tr,
-              )
+
         ],
+
       ) ,
+      bottomNavigationBar: Padding(
+
+        padding: const EdgeInsets.all(16.0),
+
+        child:button(
+
+          onPressed:(){
+            setState(() {
+              if (_value == 1) {
+                //controllerLang.changeLang("ar");
+              } else {
+                // controllerLang.changeLang("en");
+              }
+            });
+          },
+          text:"Save".tr,
+        )
+      ),
     );
   }
 }

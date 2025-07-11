@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
+import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/user_screen/component/Dropdown_Address.dart';
+import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 
 import 'cubit/cubit.dart' show CartCubit;
 
@@ -18,6 +22,7 @@ class _ContinueState extends State<Continue> {
   var address=TextEditingController();
   var date=TextEditingController();
   var hour=TextEditingController();
+  AddressModel? selectedAddress;
 
   List<String>deliveryType=[
     "PickUp",
@@ -51,7 +56,7 @@ class _ContinueState extends State<Continue> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("Delivery Address", style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
+                    Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                     Container(
                       width: 40.w,
                       height: 40.h,
@@ -120,10 +125,10 @@ class _ContinueState extends State<Continue> {
                         child: defaultTextFieldLog(
                           controller: date,
                           type: TextInputType.text,
-                          hint: "Date",
+                          hint: "Date".tr,
                           validate: (String? value) {
                             if (value!.isEmpty) {
-                              return "date must not be empty";
+                              return "date must not be empty".tr;
                             }
 
                             return null;
@@ -135,10 +140,10 @@ class _ContinueState extends State<Continue> {
                         child: defaultTextFieldLog(
                           controller: hour,
                           type: TextInputType.emailAddress,
-                          hint: "Hour",
+                          hint: "Hour".tr,
                           validate: (String? value) {
                             if (value!.isEmpty) {
-                              return "hour must not be empty";
+                              return "hour must not be empty".tr;
                             }
 
                             return null;
@@ -153,31 +158,27 @@ class _ContinueState extends State<Continue> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("Delivery Address", style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
+                    Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
 
 
                   ],),
 
                 SizedBox(height: 16.h,),
-                defaultTextFieldLog(
-                  controller: address,
-                  type: TextInputType.emailAddress,
-                  hint: "2118 Thornridge Cir. Syracusem",
-                  validate: (String? value) {
-                    if (value!.isEmpty) {
-                      return "address must not be empty";
-                    }
-                    if (!value.endsWith('@gmail.com')) {
-                      return "address must end with @gmail.com";
-                    }
-                    return null;
+                dropdownAddress(
+                  items: DrawerCubit.get(context).address,
+                  selectedValue: selectedAddress,
+                  onChanged: (value) {
+                    setState(() {
+                      selectedAddress = value;
+                      print('Selected id: ${value?.id}');
+                    });
                   },
                 ),
                 SizedBox(height: 16.h,),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Text("TOTAL :", style: AppTextStyles.buttonTextStyle.copyWith
+                    Text("TOTAL :".tr, style: AppTextStyles.buttonTextStyle.copyWith
                       (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                     SizedBox(width: 4.w,),
                     Text(CartCubit.get(context).returnTotalPriceForAllMeals().toString(),style: AppTextStyles.headingLargeStyle.copyWith(
@@ -189,7 +190,7 @@ class _ContinueState extends State<Continue> {
                   padding: const EdgeInsets.symmetric( horizontal: 16),
                   child: button(onPressed: () {
 
-                  }, text: "Order"),
+                  }, text: "Order".tr),
                 )
 
               ],

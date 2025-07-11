@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -30,26 +31,14 @@ class _ChangePasswordState extends State<ChangePassword> {
       listener: (context, state) {
         if (state is ResetPasswordSuccessState) //نجاح او فشل التسجيل
             {
-          if (state.value == 201) {
 
             navigateAndFinish(
                 context: context, widget:LoginScreen());
 
-          }
         }
           if (state is ResetPasswordErrorState) {
-          if (state.error == 401) {
             showToast(
-                text: "invalid email or password", state: ToastStates.EROOR);
-          }//Bad Request
-          if (state.error == 400) {
-            showToast(
-                text: "Bad Request", state: ToastStates.EROOR);
-          }//
-          if (state.error == 500) {
-            showToast(
-                text: "Internal server error", state: ToastStates.EROOR);
-          }//
+                text: "invalid email or password".tr, state: ToastStates.EROOR);
         }
       },
       builder: (context, state) =>
@@ -89,23 +78,23 @@ class _ChangePasswordState extends State<ChangePassword> {
                                 Directionality.of(context) == TextDirection.rtl ? backIconsRight(
                                     onPressed: () {
                                       Navigator.pop(context);
-                                    },height: 40,width: 40):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
+                                    },height: 40.h,width: 40.w):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
                                   Navigator.pop(context);
 
-                                },height: 40,width: 40):Text("")
+                                },height: 40.h,width: 40.w):Text("")
                               ],
                             ),
                           ),
-                          SizedBox(height: 35),
+                          SizedBox(height: 35.h),
                           Text(
-                            "Change Password",
+                            "Change Password".tr,
                             style: AppTextStyles.headingLargeStyle,
                             textAlign: TextAlign.center,
 
                           ),
-                          SizedBox(height: 8),
+                          SizedBox(height: 8.h),
                           Text(
-                            "Please enter the code and password",
+                            "Please enter the code and password".tr,
                             style: AppTextStyles.bodyTextStyle.copyWith(color: Colors.white),
                             textAlign: TextAlign.center,
                           ),
@@ -113,14 +102,14 @@ class _ChangePasswordState extends State<ChangePassword> {
                       ),
                     ),
                     Container(
-                      height: 600,
+                      height: 600.h,
                       decoration: BoxDecoration(borderRadius: BorderRadius.only(topLeft:
                       Radius.circular(25),topRight:Radius.circular(25), ),
                           color: AppColor.backgroundColor
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 24.0, vertical: 24.0),
+                        padding:  EdgeInsets.symmetric(
+                            horizontal: 24.0.w, vertical: 24.0.h),
                         child:  Form(
                            key: formKey,
                           child: Column(
@@ -128,16 +117,16 @@ class _ChangePasswordState extends State<ChangePassword> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                  "Code",
+                                  "Code".tr,
                                   style:AppTextStyles.textFieldStyle ),
-                              SizedBox(height: 16,),
+                              SizedBox(height: 16.h,),
                               defaultTextFieldLog(
                                 controller: codeController,
                                 type: TextInputType.number,
                                 hint: "*******",
                                 validate: (String? value) {
                                   if (value!.isEmpty) {
-                                    return "code must not be empty";
+                                    return "code must not be empty".tr;
                                   }
 
                                   return null;
@@ -145,7 +134,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                               ),
                               SizedBox(height: 16,),
                               Text(
-                                  "NewPassword",
+                                  "NewPassword".tr,
                                   style:AppTextStyles.textFieldStyle ),
                               SizedBox(height: 16.h,),
                               defaultTextFieldLog(
@@ -153,7 +142,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                                 hint: "**********",
                                 validate: (String? value) {
                                   if (value!.isEmpty) {
-                                    return "password must not be empty";
+                                    return "password must not be empty".tr;
                                   }
                                   return null;
                                 },
@@ -168,13 +157,13 @@ class _ChangePasswordState extends State<ChangePassword> {
                                     .isPasswordShown,
                                 type: TextInputType.visiblePassword,
                               ),
-                              SizedBox(height: 16,),
+                              SizedBox(height: 16.h,),
                               button(onPressed: () {
     if(formKey.currentState!.validate()){
       LoginCubit.get(context).postResetPassword(email: widget.email,
           token: codeController.text, newPassword: newPasswordController.text);
     }
-                              }, text: "Continue"),
+                              }, text: "Continue".tr),
 
                             ],
                           ),
@@ -188,7 +177,8 @@ class _ChangePasswordState extends State<ChangePassword> {
 
 
 
-              )
+              ),
+
 
                     ),
               if (state is ResetPasswordLoadingState)

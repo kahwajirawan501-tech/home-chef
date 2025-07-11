@@ -2,8 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:home_chef/Model/orderDelivery.dart';
+import 'package:home_chef/Model/history_order.dart';
 import 'package:home_chef/Model/order_going.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
@@ -11,11 +12,13 @@ import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/component/build_button_component.dart';
-import 'package:home_chef/user_screen/my_orders/orderModel.dart';
+import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
+import 'package:home_chef/user_screen/rating/rating.dart';
 import 'package:home_chef/user_screen/tracking_order/cubit/cubit.dart';
 import 'package:home_chef/user_screen/tracking_order/tracking.dart';
+import 'package:intl/intl.dart';
 
-Widget buildMYDeliveryList(List<Orderdelivery> orders,context, {required bool isOngoing}) {
+Widget buildMyHistoryList(List<HistoryOrder> orders,context) {
   return ListView.builder(
     padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 16.h),
     itemCount: orders.length,
@@ -23,7 +26,7 @@ Widget buildMYDeliveryList(List<Orderdelivery> orders,context, {required bool is
       final order = orders[index];
       return Column(
         children: [
-          buildMyDeliveryCard(order,context ,isOngoing: isOngoing),
+          buildMyHistoryCard(order,context ),
           SizedBox(height: 16.h),
         ],
       );
@@ -31,13 +34,21 @@ Widget buildMYDeliveryList(List<Orderdelivery> orders,context, {required bool is
   );
 }
 
-Widget buildMyDeliveryCard(Orderdelivery order, context, {required bool isOngoing}) {
-  Color? statusColor;
-  if (order.status == 'Completed') {
-    statusColor = Colors.green;
-  } else if (order.status == 'Canceled') {
-    statusColor = Colors.red;
-  }
+Widget buildMyHistoryCard(HistoryOrder order, context) {
+
+  String? orderAtTime=order.createdAt;
+  DateTime dateTime = DateTime.parse(orderAtTime!).toLocal(); // لضبط التوقيت المحلي
+  String formatted = DateFormat('dd MMM, hh:mm a').format(dateTime);
+
+  final simplifiedItems = order.items
+      ?.where((item) => item.meal != null && item.quantity != null)
+      .map((item) => {
+    'name': item.meal!.name,
+    'quantity': item.quantity,
+  })
+      .toList();
+
+
 
   return Card(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
@@ -48,6 +59,14 @@ Widget buildMyDeliveryCard(Orderdelivery order, context, {required bool isOngoin
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Row(children: [
+            Spacer(),
+            GestureDetector(
+                onTap:  () {
+                  DrawerCubit.get(context).deletedDeliveredOrder(idOrder: order.sId!);
+                },
+                child: Image.asset("assets/images/deleteicon.png",)),
+          ],),
           /// تفاصيل الوجبات داخل الطلب
           ...order.items!.map((item) => Padding(
             padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -60,7 +79,7 @@ Widget buildMyDeliveryCard(Orderdelivery order, context, {required bool isOngoin
                       borderRadius: BorderRadius.circular(16.r),
                       child: item.meal!.photos!.isNotEmpty
                           ? Image.network(
-                        item.meal!.photos![0],
+                        api+item.meal!.photos![0],
                         width: 60, // ضع الحجم المناسب للصورة
                         height: 60,
                         fit: BoxFit.cover,
@@ -86,7 +105,7 @@ Widget buildMyDeliveryCard(Orderdelivery order, context, {required bool isOngoin
                               color: AppColor.textColorSearch)),
                       SizedBox(height: 2.h),
                       Text(
-                          'Quantity: ${item.quantity} | Price: ${item.meal!.price} SYP',
+                          '${"Quantity: ".tr}${item.quantity} | ${"Price: ".tr}${item.meal!.price}${"S.P".tr}',
                           style: AppTextStyles.textFieldStyle.copyWith(
                               fontWeight: FontWeight.normal,
                               color: Colors.grey[600])),
@@ -105,24 +124,14 @@ Widget buildMyDeliveryCard(Orderdelivery order, context, {required bool isOngoin
               children:
               [
                 buildButton(
-                  text: 'Track Order',
+
+                  text: "Rating Order".tr,
                   bgColor: AppColor.primaryColor,
                   textColor: Colors.white,
                   onPressed: () {
-                    final role = CacheHelper.getData(key: "role");
-                    final userId = CacheHelper.getData(key: "id");
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => BlocProvider<LocationCubit>(
-                          create: (context) => LocationCubit(requestId:order.sId.toString(),userId: userId,role: role,userLocation:LatLng(order.address!.lat!, order.address!.lng !)  ),
-                          child: TrackingOrderPage(orderId:order.sId.toString() ,lat:order.address!.lat! ,lng:order.address!.lng !),
-                        ),
-                      ),
-                    );
-
-                    // navigateTo(context: context, widget: TrackingOrderPage(orderId:order.sId.toString() ,lat:order.address!.lat! ,lng:order.address!.lng !,));
+              navigateTo(context: context,widget: MealRatingScreen(items: order.items!,));
                   },
+
                 ),
               ]
 

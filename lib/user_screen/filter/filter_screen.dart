@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -41,7 +42,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                    Text(
-                    'Filter your search',
+                    "Filter your search".tr,
                     style: AppTextStyles.searchTextStyle,
                   ),
 
@@ -65,7 +66,7 @@ class _FilterScreenState extends State<FilterScreen> {
               ),
                SizedBox(height: 20.h),
               Text(
-                'Offers',
+                "Offers".tr,
                 style: AppTextStyles.textFieldStyle,
               ),
                SizedBox(height: 20.h),
@@ -90,7 +91,7 @@ class _FilterScreenState extends State<FilterScreen> {
                SizedBox(height: 20.h),
 
               Text(
-                'Pricing',
+                "Pricing".tr,
                 style: AppTextStyles.textFieldStyle,
               ),
                SizedBox(height: 20.h),
@@ -114,7 +115,7 @@ class _FilterScreenState extends State<FilterScreen> {
                SizedBox(height: 20.h),
 
               Text(
-                'Rating',
+                "Rating".tr,
                 style: AppTextStyles.textFieldStyle,
               ),
                SizedBox(height: 20.h),

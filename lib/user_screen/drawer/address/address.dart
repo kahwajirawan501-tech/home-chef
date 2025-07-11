@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
@@ -43,7 +44,7 @@ class _MyAddressState extends State<MyAddress> {
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('My Address',style: AppTextStyles.searchTextStyle,),
+                    Text("My Address".tr,style: AppTextStyles.searchTextStyle,),
 
                   ],
                 ), context: context,
@@ -75,17 +76,21 @@ class _MyAddressState extends State<MyAddress> {
                             separatorBuilder: (context, index) =>SizedBox(height: 4.h,) ,
                           ),
                         ),
-                        button(onPressed: () {
-                          navigateTo(widget: AddNewAddress(),context: context);
 
-                        }, text: "Add new address"),
-                        SizedBox(height: 16,)
                       ]
 
                   ),
 
                 ],
               ),
+
+            ),
+            bottomNavigationBar:  Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: button(onPressed: () {
+                navigateTo(widget: AddNewAddress(),context: context);
+
+              }, text: "Add new address".tr),
             ),
           ),
           if (state is GetAddressLoadStateStates||state is DeleteAddressLoadStateStates)

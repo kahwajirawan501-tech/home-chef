@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -26,7 +27,7 @@ size: 25.spMin,
         Padding(
           padding:  EdgeInsets.symmetric(horizontal: 16.w),
           child: DropdownButton<String>(
-            hint: Text("gender",style: AppTextStyles.buttonTextStyle.copyWith(
+            hint: Text("gender".tr,style: AppTextStyles.buttonTextStyle.copyWith(
                 color: AppColor.hintColor3,
                 fontWeight: FontWeight.normal,
                 overflow: TextOverflow.fade

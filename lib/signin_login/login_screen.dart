@@ -2,7 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/Model/LoginModel.dart';
+import 'package:home_chef/delivery/home_delivery.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
@@ -13,6 +15,7 @@ import 'package:home_chef/signin_login/cubit_login/states.dart';
 import 'package:home_chef/signin_login/forgot_password_screen.dart';
 import 'package:home_chef/signin_login/sign_in_screen.dart';
 import 'package:home_chef/splash_screen/cubit/cubit.dart';
+import 'package:home_chef/user_screen/home/homeScreen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -47,25 +50,30 @@ class _LoginScreenState extends State<LoginScreen> {
 
               SplashCubit.get(context).getInformationUserById(idChef:state.loginModel.user!.id.toString(), role: state.loginModel.user!.role.toString());
 
-              // التنقل أو أي منطق إضافي
-              Navigator.pop(context);
+              if(CacheHelper.getData(key: "role")=="user"){
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomeScreen1()),
+                );
+              }
+              else if(CacheHelper.getData(key: "role")=="delivery"){
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => DeliveryHomeScreen()),
+                );
+              }else{
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomeScreen1()),
+                );
+              }
+
             }
           }
 
           if (state is LoginErrorState) {
-            switch (state.error) {
-              case 401:
-                showToast(text: "Invalid email or password", state: ToastStates.SUCCESS);
-                break;
-              case 400:
-                showToast(text: "Bad Request", state: ToastStates.SUCCESS);
-                break;
-              case 500:
-                showToast(text: "Internal server error", state: ToastStates.SUCCESS);
-                break;
-              default:
-                showToast(text: "حدث خطأ ما", state: ToastStates.SUCCESS);
-            }
+            showToast(text: "invalid email or password".tr, state: ToastStates.SUCCESS);
+
           }
         },
 
@@ -100,13 +108,13 @@ class _LoginScreenState extends State<LoginScreen> {
                             SizedBox(height:80.h),
 
                             Text(
-                                    "Log In",
+                                    "Log In".tr,
                                      style: AppTextStyles.headingLargeStyle,
                                    textAlign: TextAlign.center,
                                    ),
                                    SizedBox(height: 8.h),
                                    Text(
-                                    "Please sign in to your existing account",
+                                    "Please sign in to your existing account".tr,
                                      style: AppTextStyles.bodyTextStyle.copyWith(color: Colors.white),
                                     textAlign: TextAlign.center,
                                   ),
@@ -131,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                    "Email",
+                                    "Email".tr,
                                     style:AppTextStyles.textFieldStyle ),
                                 SizedBox(height: 16.h,),
                                 defaultTextFieldLog(
@@ -140,10 +148,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   hint: "example@gmail.com",
                                   validate: (String? value) {
                                     if (value!.isEmpty) {
-                                      return "email must not be empty";
+                                      return "email must not be empty".tr;
                                     }
                                     if (!value.endsWith('@gmail.com')) {
-                                      return "email must end with @gmail.com";
+                                      return "email must end with @gmail.com".tr;
                                     }
                                     return null;
                                   },
@@ -151,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 SizedBox(height: 16.h,),
 
                                 Text(
-                                    "Password",
+                                    "Password".tr,
                                     style:AppTextStyles.textFieldStyle ),
                                 SizedBox(height: 16.h,),
                                 defaultTextFieldLog(
@@ -159,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   hint: "**********",
                                   validate: (String? value) {
                                     if (value!.isEmpty) {
-                                      return "password must not be empty";
+                                      return "password must not be empty".tr;
                                     }
                                     return null;
                                   },
@@ -181,7 +189,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     onPressed: () {
                                       navigateTo(context: context,widget: ForgetPassword());
                                     },
-                                    child:  Text("Forgot Password",
+                                    child:  Text("Forgot Password".tr,
                                       style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.primaryColor,fontWeight: FontWeight.normal),),
                                   ),
                                 ),
@@ -190,19 +198,20 @@ class _LoginScreenState extends State<LoginScreen> {
                                 button(onPressed: () {
 
                   if(formKey.currentState!.validate()){
-                    LoginCubit.get(context).postLogin(email: emailController.text, password: passwordController.text);
+                    LoginCubit.get(context).postLogin(email: emailController.text,
+                        password: passwordController.text);
                   }
-                                }, text: "LOG IN "),
+                                }, text: "LOG IN ".tr),
                                  SizedBox(height: 16.h),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    const Text("Don't have an account ? "),
+                                     Text("Don't have an account ? ".tr),
                                     TextButton(
                                       onPressed: () {
                                         navigateTo(widget: SignInScreen(),context: context);
                                       },
-                                      child:  Text("SIGN UP",style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.primaryColor), ),
+                                      child:  Text("SIGN UP".tr,style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.primaryColor), ),
                                     ),
                                   ],
                                 ),
@@ -212,7 +221,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     onPressed: () {
 
                                     },
-                                    child:  Text("Or",
+                                    child:  Text("Or".tr,
                                       style: AppTextStyles.bodyTextStyle.copyWith(color: AppColor.textColor2,fontWeight: FontWeight.normal),),
                                   ),
                                 ),

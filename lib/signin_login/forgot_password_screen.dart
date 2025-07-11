@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -29,26 +30,13 @@ class _ForgetPasswordState extends State<ForgetPassword> {
       listener: (context, state) {
         if (state is ForgotPasswordSuccessState) //نجاح او فشل التسجيل
             {
-          if (state.value == 201) {
+          navigateTo(
+              context: context, widget:ChangePassword (email:emailController.text));
 
-            navigateTo(
-                context: context, widget:ChangePassword (email:emailController.text));
-
-          }
         }
         if (state is ForgotPasswordErrorState) {
-          if (state.error == 401) {
-            showToast(
-                text: "invalid email or password", state: ToastStates.EROOR);
-          }//Bad Request
-          if (state.error == 400) {
-            showToast(
-                text: "Bad Request", state: ToastStates.EROOR);
-          }//
-          if (state.error == 500) {
-            showToast(
-                text: "Internal server error", state: ToastStates.EROOR);
-          }//
+          showToast(
+              text: "invalid email or password".tr, state: ToastStates.EROOR);
         }
       },
       builder: (context, state) =>
@@ -97,14 +85,14 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                         ),
                          SizedBox(height: 35),
                                                       Text(
-                                    "Forgot Password",
+                                    "Forgot Password".tr,
                                     style: AppTextStyles.headingLargeStyle,
                                     textAlign: TextAlign.center,
 
                                   ),
                                   SizedBox(height: 8),
                                   Text(
-                                    "Please sign in to your existing account",
+                                    "Please sign in to your existing account".tr,
                                     style: AppTextStyles.bodyTextStyle.copyWith(color: Colors.white),
                                     textAlign: TextAlign.center,
                                   ),
@@ -127,7 +115,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                                "Email",
+                                "Email".tr,
                                 style:AppTextStyles.textFieldStyle ),
                             SizedBox(height: 16,),
                             defaultTextFieldLog(
@@ -136,10 +124,10 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                               hint: "example@gmail.com",
                               validate: (String? value) {
                                 if (value!.isEmpty) {
-                                  return "email must not be empty";
+                                  return "email must not be empty".tr;
                                 }
                                 if (!value.endsWith('@gmail.com')) {
-                                  return "email must end with @gmail.com";
+                                  return "email must end with @gmail.com".tr;
                                 }
                                 return null;
                               },
@@ -151,7 +139,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                 LoginCubit.get(context).postForgotPassword(email: emailController.text);
                               }
 
-                            }, text: "Send Code"),
+                            }, text: "Send Code".tr),
 
                           ],
                         ),

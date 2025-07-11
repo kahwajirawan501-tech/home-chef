@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/shared/components/components.dart';
@@ -48,11 +49,11 @@ class _MyCartState extends State<MyCart> {
     return BlocConsumer<CartCubit,CartStates>(
       listener:(context, state) {
         if (state is OrderSuccessState) {
-          showToast(text: "تمت ارسال الطلب انتظر اشعار من الطاهي", state: ToastStates.SUCCESS);
+          showToast(text: "The order has been sent, please wait for a notification from the chef.".tr, state: ToastStates.SUCCESS);
           navigateAndFinish(widget: HomeScreen1(),context: context);
 
         } else if (state is OrderErrorState) {
-          showToast(text: "فشل في لطلب", state: ToastStates.SUCCESS);
+          showToast(text: "Failed in the request".tr, state: ToastStates.SUCCESS);
         }
       } ,
       builder:(context, state) => WillPopScope(
@@ -77,7 +78,7 @@ class _MyCartState extends State<MyCart> {
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Cart',style: AppTextStyles.searchTextStyle.copyWith(color:Colors.white),),
+                    Text("Cart".tr,style: AppTextStyles.searchTextStyle.copyWith(color:Colors.white),),
                   ],
                 ), context: context,
                 leadingWidget: Builder(
@@ -95,7 +96,7 @@ class _MyCartState extends State<MyCart> {
                   onTap: () {
                     navigateTo(context: context,widget: EditeMyCart());
                   },
-                  child: Text("EDIT Items",style:
+                  child: Text("EDIT Items".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
                     decoration: TextDecoration.underline,decorationColor: AppColor.primaryColor,
                   ),),
@@ -104,7 +105,7 @@ class _MyCartState extends State<MyCart> {
                   onTap: () {
                     navigateTo(context: context,widget: EditeMyCart());
                   },
-                  child: Text("EDIT Items",style:
+                  child: Text("EDIT Items".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
                     decoration: TextDecoration.underline,decorationColor: AppColor.primaryColor,
                   ),),
@@ -118,7 +119,7 @@ class _MyCartState extends State<MyCart> {
                       context: context,
                       builder: (context) => Continue(),
                     );              },
-                  child: Text("Continue",style:
+                  child: Text("Continue".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
                     decoration: TextDecoration.underline,decorationColor: AppColor.primaryColor,
                   ),),
@@ -165,7 +166,7 @@ class _MyCartState extends State<MyCart> {
                                     ),
                                   ),
                                   SizedBox(height: 20.h),
-                                  Text("Delivery type", style: AppTextStyles.buttonTextStyle.copyWith
+                                  Text("Delivery type".tr, style: AppTextStyles.buttonTextStyle.copyWith
                                     (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                                   SizedBox(height: 16.h,),
                                   SizedBox(
@@ -185,7 +186,7 @@ class _MyCartState extends State<MyCart> {
                                     ),
                                   ),
                                   SizedBox(height: 16.h,),
-                                  Text("State", style: AppTextStyles.buttonTextStyle.copyWith
+                                  Text("State".tr, style: AppTextStyles.buttonTextStyle.copyWith
                                     (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                                   SizedBox(height: 16.h,),
                                   SizedBox(
@@ -216,7 +217,7 @@ class _MyCartState extends State<MyCart> {
                                           child: defaultTextFieldLog(
                                             controller: date,
                                             type: TextInputType.text,
-                                            hint: "Date",
+                                            hint: "Date".tr,
                                             enabled: false,
                                             onTap: () async {
                                               DateTime? pickedDate = await showDatePicker(
@@ -254,7 +255,7 @@ class _MyCartState extends State<MyCart> {
                                             },
                                             validate: (String? value) {
                                               if (value!.isEmpty) {
-                                                return "date must not be empty";
+                                                return "date must not be empty".tr;
                                               }
                                               return null;
                                             },
@@ -266,10 +267,10 @@ class _MyCartState extends State<MyCart> {
                                           child: defaultTextFieldLog(
                                             controller: hour,
                                             type: TextInputType.emailAddress,
-                                            hint: "Hour",
+                                            hint: "Hour".tr,
                                             validate: (String? value) {
                                               if (value!.isEmpty) {
-                                                return "hour must not be empty";
+                                                return "hour must not be empty".tr;
                                               }
 
                                               return null;
@@ -284,7 +285,7 @@ class _MyCartState extends State<MyCart> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text("Delivery Address", style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
+                                      Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
 
 
                                     ],),
@@ -317,7 +318,7 @@ class _MyCartState extends State<MyCart> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
-                                      Text("TOTAL :", style: AppTextStyles.buttonTextStyle.copyWith
+                                      Text("TOTAL :".tr, style: AppTextStyles.buttonTextStyle.copyWith
                                         (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                                       SizedBox(width: 4.w,),
                                       Text(CartCubit.get(context).returnTotalPriceForAllMeals().toString(),style: AppTextStyles.headingLargeStyle.copyWith(
@@ -330,12 +331,12 @@ class _MyCartState extends State<MyCart> {
                                     child: button(onPressed: () {
                                       if(formKey.currentState!.validate()){
                                         if (_selectedIndexState == -1) {
-                                        showToast(text: "Please select the delivery method", state: ToastStates.SUCCESS);
+                                        showToast(text: "Please select the delivery method".tr, state: ToastStates.SUCCESS);
                                           return;
                                         }
 
                                         if (_selectedIndexDelivery == -1) {
-                                          showToast(text: "Please select the delivery method", state: ToastStates.SUCCESS);
+                                          showToast(text: "Please select the delivery method".tr, state: ToastStates.SUCCESS);
                                           return;
                                         }
 
@@ -355,7 +356,7 @@ class _MyCartState extends State<MyCart> {
                                           );
                                         }
                                       }
-                                    }, text: "Order"),
+                                    }, text: "Order".tr),
                                   )
 
                                 ],

@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/Model/chefModel.dart';
 import 'package:home_chef/Model/deliveryModel.dart';
+import 'package:home_chef/Model/history_order.dart';
 import 'package:home_chef/Model/notificationModel.dart';
 import 'package:home_chef/Model/notification_model.dart';
 import 'package:home_chef/Model/orderDelivery.dart';
@@ -111,13 +112,14 @@ class DrawerCubit extends Cubit<DrawerStates> {
             TextButton(
               onPressed: () async {
                 Navigator.pop(context); // إغلاق الـDialog
+
                 await Geolocator.openLocationSettings(); // فتح إعدادات الموقع]
+
               },
               child: Text("فتح الإعدادات",style:AppTextStyles.appBarTextStyle,),
             ),
             TextButton(
               onPressed: () async {
-                Navigator.pop(context);
                 Navigator.pop(context);
                 Navigator.pop(context);
                 // إغلاق الـDialog
@@ -469,7 +471,7 @@ print(appartment);
     print("GetOrderGoingLoadStateStates");
 
     await  DioHelper.getData(
-      url: '/order/approved',
+      url: '/order/accepted',
       token: CacheHelper.getData(key: "accessToken"),
     ).then((value) {
       print(value.data);
@@ -486,27 +488,73 @@ print(appartment);
       emit(GetOrderGoingErrorStateStates(error));
     });
   }
-  List<Orderdelivery>orderdelivery=[];
-  Future<void> getDelivery() async {
-    emit(GetOrderGoingLoadStateStates());
-    print("GetOrderGoingLoadStateStates");
+
+  List<HistoryOrder>historyOrder=[];
+  Future<void> getHistory() async {
+    emit(GetOrderHistoryLoadStateStates());
+    print("GetOrderHistoryLoadStateStates");
 
     await  DioHelper.getData(
-      url: '/order/delivery/accepted/6823afa347b99e37caea883f',
+      url: '/order/my-orders',
       token: CacheHelper.getData(key: "accessToken"),
     ).then((value) {
       print(value.data);
 
-      orderdelivery = List<Orderdelivery>.from(
-        value.data.map((item) => Orderdelivery.fromJson(item)),
+      historyOrder = List<HistoryOrder>.from(
+        value.data.map((item) => HistoryOrder.fromJson(item)),
       );
 
-      print("GetOrderGoingSucssessfullStateStates");
-      emit(GetOrderGoingSucssessfullStateStates());
+      print("GetOrderHistorySucssessfullStateStates");
+      emit(GetOrderHistorySucssessfullStateStates());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("GetOrderGoingErrorStateStates");
-      emit(GetOrderGoingErrorStateStates(error));
+    //  int statusCode = error.response?.statusCode ?? -1;
+      print(error.toString());
+      print("GetOrderHistoryErrorStateStates");
+      emit(GetOrderHistoryErrorStateStates(error));
     });
   }
+
+  Future<void> postRating({required List<Map<String, dynamic>> ratings}) async {
+    emit(postRatingLoadStateStates());
+    print("postRatingLoadStateStates");
+
+    await  DioHelper.postDataUser(
+      url: '/review',
+      query: ratings,
+      token: CacheHelper.getData(key: "accessToken"),
+    ).then((value) {
+      print(value.data);
+
+
+
+      print("postRatingSucssessfullStateStates");
+      emit(postRatingSucssessfullStateStates());
+    }).catchError((error) {
+      int statusCode = error.response?.statusCode ?? -1;
+      print("postRatingErrorStateStates");
+      emit(postRatingErrorStateStates(error));
+    });
+  }
+
+  Future<void> deletedDeliveredOrder({required String idOrder}) async {
+    emit(DeletedOrderUserLoadingState());
+    print("DeletedOrderUserLoadingState");
+
+    await  DioHelper.putDataNoQuery(
+        url: '/order/${idOrder}/hide-from-user',
+        token: CacheHelper.getData(key: "accessToken")
+
+    ).then((value) {
+      print(value.data);
+
+      print("DeletedOrderUserSucssessfullStateStates");
+      emit(DeletedOrderUserSucssessfullStateStates());
+    }).catchError((error) {
+      print(error.toString());
+      int statusCode = error.response?.statusCode ?? -1;
+      print("DeletedOrderUserErrorStateStates");
+      emit(DeletedOrderUserErrorStateStates(error));
+    });
+  }
+
 }

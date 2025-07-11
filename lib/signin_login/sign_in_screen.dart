@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -36,18 +37,8 @@ class _SignInScreenState extends State<SignInScreen> {
             }
           }
           if (state is SignINErrorState) {
-            if (state.error == 401) {
-              showToast(
-                  text: "invalid email or password", state: ToastStates.SUCCESS);
-            }//Bad Request
-            if (state.error == 400) {
-              showToast(
-                  text: "Email already exists", state: ToastStates.SUCCESS);
-            }//
-            if (state.error == 500) {
-              showToast(
-                  text: "Internal server error", state: ToastStates.SUCCESS);
-            }//
+            showToast(
+                text: "invalid email or password".tr, state: ToastStates.SUCCESS);
           }
         },
         builder: (context, state) =>
@@ -94,13 +85,13 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                               const SizedBox(height: 35),
                               Text(
-                                "Sign Up",
+                                "Sign Up".tr,
                                 style: AppTextStyles.headingLargeStyle,
                                 textAlign: TextAlign.center,
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                "Please sign up to get started",
+                                "Please sign up to get started".tr,
                                 style: AppTextStyles.bodyTextStyle.copyWith(
                                     color: Colors.white),
                                 textAlign: TextAlign.center,
@@ -123,19 +114,19 @@ class _SignInScreenState extends State<SignInScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text("Name", style: AppTextStyles.textFieldStyle),
+                                  Text("Full Name".tr, style: AppTextStyles.textFieldStyle),
                                   const SizedBox(height: 8),
                                   defaultTextFieldLog(
                                     controller: nameController,
                                     type: TextInputType.text,
-                                    hint: "name",
+                                    hint: "name".tr,
                                     validate: (value) =>
                                     value!.isEmpty
-                                        ? "name must not be empty"
+                                        ? "name must not be empty".tr
                                         : null,
                                   ),
                                   const SizedBox(height: 16),
-                                  Text("Email", style: AppTextStyles.textFieldStyle),
+                                  Text("Email".tr, style: AppTextStyles.textFieldStyle),
                                   const SizedBox(height: 8),
                                   defaultTextFieldLog(
                                     controller: emailController,
@@ -143,14 +134,14 @@ class _SignInScreenState extends State<SignInScreen> {
                                     hint: "example@gmail.com",
                                     validate: (value) {
                                       if (value!.isEmpty)
-                                        return "email must not be empty";
+                                        return "email must not be empty".tr;
                                       if (!value.endsWith('@gmail.com'))
-                                        return "email must end with @gmail.com";
+                                        return "email must end with @gmail.com".tr;
                                       return null;
                                     },
                                   ),
                                   const SizedBox(height: 16),
-                                  Text("Password", style: AppTextStyles.textFieldStyle),
+                                  Text("Password".tr, style: AppTextStyles.textFieldStyle),
                                   const SizedBox(height: 8),
                                   defaultTextFieldLog(
                                     controller: passwordController,
@@ -168,7 +159,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                     },
                                     validate: (value) =>
                                     value!.isEmpty
-                                        ? "password must not be empty"
+                                        ? "password must not be empty".tr
                                         : null,
                                     type: TextInputType.visiblePassword,
                                   ),
@@ -183,7 +174,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                             password: passwordController.text);
                                       }
                                     },
-                                    text: "Sign Up",
+                                    text: "Sign Up".tr,
                                   ),
                                 ],
                               ),

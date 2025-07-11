@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hexcolor/hexcolor.dart' show HexColor;
 import 'package:home_chef/shared/components/components.dart';
@@ -79,14 +80,14 @@ class _EditAddressState extends State<EditAddress> with WidgetsBindingObserver {
       listener: (context, state) {
 
         if(state is PutUpdateLocationSuccessState){
-          showToast(text:"PutUpdateProfileSuccessState ", state: ToastStates.SUCCESS);
+          showToast(text:"The location has been updated successfully.".tr, state: ToastStates.SUCCESS);
           Navigator.pop(context);
           DrawerCubit.get(context).getAddressForUserBYId();
 
 
         }
         else if(state is PutUpdateLocationErrorState){
-          showToast(text:"PutUpdateProfileErrorState", state: ToastStates.EROOR);
+          showToast(text:"The site has not been updated successfully.".tr, state: ToastStates.EROOR);
 
         }
       },
@@ -169,7 +170,7 @@ class _EditAddressState extends State<EditAddress> with WidgetsBindingObserver {
                                               Row(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text("Address", style: AppTextStyles.textFieldStyle),
+                                                  Text("Address".tr, style: AppTextStyles.textFieldStyle),
                                                   Spacer(),
                                                   GestureDetector(//editicon.png
                                                       onTap: () {
@@ -185,22 +186,22 @@ class _EditAddressState extends State<EditAddress> with WidgetsBindingObserver {
                                                 type: TextInputType.text,
                                                 enabled: false,
                                                 hint: DrawerCubit.get(context).selectedLocation == null
-                                                    ? "جاري تحديد الموقع..."
+                                                    ? "Locating...".tr
                                                     : "${DrawerCubit.get(context).selectedLocation!.latitude}, ${DrawerCubit.get(context).selectedLocation!.longitude}",
                                                 validate: (String? value) {
 
                                                 },
                                               ),
                                               SizedBox(height: 16.h),
-                                              Text("Appartment", style: AppTextStyles.textFieldStyle),
+                                              Text("Appartment".tr, style: AppTextStyles.textFieldStyle),
                                               SizedBox(height: 16.h),
                                               defaultTextFieldLog(
                                                 controller: appartment,
                                                 type: TextInputType.text,
-                                                hint: "dam",
+                                                hint: "dam".tr,
                                                 validate: (String? value) {
                                                   if (value!.isEmpty) {
-                                                    return "Appartment must not be empty";
+                                                    return "Appartment must not be empty".tr;
                                                   }
                                                   return null;
                                                 },
@@ -233,7 +234,7 @@ class _EditAddressState extends State<EditAddress> with WidgetsBindingObserver {
                                                   appartment:appartment.text ,
                                                   labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text,
                                                 );
-                                              }, text: "Save location"),
+                                              }, text: "Save location".tr),
                                             ],
                                           ),
                                         ),
@@ -353,7 +354,7 @@ class _EditAddressState extends State<EditAddress> with WidgetsBindingObserver {
                               ],
                             ),
                           ),
-                          SizedBox(height: 24.h),
+                          SizedBox(height: 60.h),
                           button(onPressed: () {
                             DrawerCubit.get(context).putToUpdateAddress(
                               idAddress:widget.idAddress ,

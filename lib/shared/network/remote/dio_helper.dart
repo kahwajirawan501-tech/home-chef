@@ -177,6 +177,19 @@ return dio.patch(url,data: data);
     return dio.delete(url, queryParameters: query);
   }
 
+  static Future<Response> putDataNoQuery(
+      {required String url,
+        query,
+        // String lang ='en',
+        String?  token,
+      }) async {
+    dio.options.headers={
+      'Content-Type':'application/json',
 
+      "Authorization":"Bearer $token",
+    };
+
+    return dio.put(url, queryParameters: query);
+  }
 
 }

@@ -3,6 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:home_chef/delivery/home_delivery.dart';
 import 'package:home_chef/onbording_screen/Onboarding_01_screen.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -48,13 +49,28 @@ class _SplashScreenState extends State<SplashScreen> {
       } else {
         if (CacheHelper.getData(key: "accessToken")!=null){
           if(CacheHelper.getData(key: "role")!=null&&CacheHelper.getData(key: "id")!=null){
-            SplashCubit.get(context).getInformationUserById(idChef: CacheHelper.getData(key: "id"), role: CacheHelper.getData(key: "role"));
+            SplashCubit.get(context).getInformationUserById(idChef: CacheHelper.getData(key: "id"),
+                role: CacheHelper.getData(key: "role"));
+            if(CacheHelper.getData(key: "role")=="user"){
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => HomeScreen1()),
+              );
+            }
+            else if(CacheHelper.getData(key: "role")=="delivery"){
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => DeliveryHomeScreen()),
+              );
+            }else{
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => HomeScreen1()),
+              );
+            }
           }
         }
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => HomeScreen1()),
-        );
+
       }
     });
   }

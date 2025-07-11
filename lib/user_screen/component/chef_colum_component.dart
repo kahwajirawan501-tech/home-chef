@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -13,7 +14,7 @@ Widget chefCardColum({
 
 ){
   var categories = chef["categories"];
-  String categoryText = categories != null ? categories.join(" · ") : "No categories available"; // إذا كانت null، عرض نص افتراضي
+  String categoryText = categories != null ? categories.join(" · ") : "No categories available".tr; // إذا كانت null، عرض نص افتراضي
 
   return  GestureDetector(
 

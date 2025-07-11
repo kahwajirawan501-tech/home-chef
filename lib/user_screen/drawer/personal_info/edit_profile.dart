@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
@@ -56,11 +57,11 @@ class _EditeProfileState extends State<EditeProfile> {
           );
         }
         else if(state is PostFileErrorStateStates){
-          showToast(text: "error when image upload", state: ToastStates.EROOR);
+          showToast(text: "error when image upload".tr, state: ToastStates.EROOR);
 
         }
         if(state is PutUpdateProfileSuccessState){
-          showToast(text:"PutUpdateProfileSuccessState ", state: ToastStates.SUCCESS);
+          showToast(text:"Personal information has been updated successfully.".tr, state: ToastStates.SUCCESS);
           SplashCubit.get(context).getInformationUserById(idChef:CacheHelper.getData(key: "id"), role: CacheHelper.getData(key: "role"));
 
 
@@ -69,7 +70,7 @@ class _EditeProfileState extends State<EditeProfile> {
 
         }
         else if(state is PutUpdateProfileErrorState){
-          showToast(text:"PutUpdateProfileErrorState", state: ToastStates.EROOR);
+          showToast(text:"Personal information was not updated successfully.".tr, state: ToastStates.EROOR);
 
         }
       },
@@ -83,7 +84,7 @@ class _EditeProfileState extends State<EditeProfile> {
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Edit Profile',style: AppTextStyles.searchTextStyle,),
+                    Text("Edit Profile".tr,style: AppTextStyles.searchTextStyle,),
 
                   ],
                 ), context: context,
@@ -131,7 +132,7 @@ class _EditeProfileState extends State<EditeProfile> {
                     ),
                     SizedBox(height: 24.h),
                     Text(
-                        "fullName",
+                        "FullName".tr,
                         style:AppTextStyles.textFieldStyle ),
                     SizedBox(height: 16.h,),
                     defaultTextFieldLog(
@@ -140,7 +141,7 @@ class _EditeProfileState extends State<EditeProfile> {
                       hint: "Vishal Khadok",
                       validate: (String? value) {
                         if (value!.isEmpty) {
-                          return "name must not be empty";
+                          return "name must not be empty".tr;
                         }
 
                         return null;
@@ -150,16 +151,16 @@ class _EditeProfileState extends State<EditeProfile> {
                     SizedBox(height: 16.h,),
 
                     Text(
-                        "Phone Number",
+                        "Phone Number".tr,
                         style:AppTextStyles.textFieldStyle ),
                     SizedBox(height: 16.h,),
                     defaultTextFieldLog(
                       controller: number,
                       type: TextInputType.number,
-                      hint: "408-841-0926",
+                      hint: "0-981-538-189",
                       validate: (String? value) {
                         if (value!.isEmpty) {
-                          return "number must not be empty";
+                          return "number must not be empty".tr;
                         }
 
                         return null;
@@ -167,17 +168,17 @@ class _EditeProfileState extends State<EditeProfile> {
                     ),
                     SizedBox(height: 16.h,),
                     Text(
-                        "Bio",
+                        "Bio".tr,
 
                         style:AppTextStyles.textFieldStyle ),
                     SizedBox(height: 16.h,),
                     defaultTextFieldLog(
                       controller: bio,
                       type: TextInputType.text,
-                      hint: "I love fast food",
+                      hint: "I love ...".tr,
                       validate: (String? value) {
                         if (value!.isEmpty) {
-                          return "Bio must not be empty";
+                          return "Bio must not be empty".tr;
                         }
 
                         return null;
@@ -197,7 +198,7 @@ class _EditeProfileState extends State<EditeProfile> {
 
                       }
 
-                    }, text: "Save"),
+                    }, text: "Save".tr),
                     SizedBox(height: 16.h,),
 
                   ],
@@ -222,10 +223,10 @@ class _EditeProfileState extends State<EditeProfile> {
     return  showCustomModal(
 
       context,
-      title:"Change image",
-      description:" choose the picture from the Gallery or Camera ?",
-      titleButton1: "From Gallery",
-      titleButton2: "From Camera",
+      title:"Change image".tr,
+      description:" choose the picture from the Gallery or Camera ?".tr,
+      titleButton1: "From Gallery".tr,
+      titleButton2: "From Camera".tr,
       onPressed1: () {
         _getFromGallery();
         Navigator.pop(context);

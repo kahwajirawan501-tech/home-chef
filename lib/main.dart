@@ -7,6 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:home_chef/Model/notification_model.dart';
+import 'package:home_chef/delivery/cubit/cubit.dart';
+import 'package:home_chef/delivery/home_delivery.dart';
 import 'package:home_chef/map.dart';
 import 'package:home_chef/onbording_screen/Onboarding_01_screen.dart';
 import 'package:home_chef/shared/network/connectivity_cubit/cubit.dart';
@@ -39,11 +41,12 @@ import 'package:home_chef/user_screen/home/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
 import 'package:home_chef/user_screen/location/location_access.dart';
 import 'package:home_chef/user_screen/my_orders/my_order.dart';
+import 'package:home_chef/user_screen/rating/rating.dart';
+import 'package:home_chef/user_screen/search/cubit/cubit.dart';
 import 'package:home_chef/user_screen/search/searchItemD.dart';
 import 'package:home_chef/user_screen/search/search_screen.dart';
 import 'package:home_chef/user_screen/tracking_order/cubit/cubit.dart';
 import 'package:home_chef/user_screen/tracking_order/tracking.dart';
-import 'package:intl/date_symbol_data_http_request.dart';
 
 /// لمعالجة الرسائل في الخلفية (عندما يكون التطبيق بالخلفية أو مغلق)
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -68,8 +71,8 @@ void main() async {
   await NotificationService().initNotifications();   // 👈 تهيئة FCM
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 //languges
-  await initializeDateFormatting('en_US', null.toString());
-  Get.lazyPut<MyLocalController>(() => MyLocalController());
+ // await initializeDateFormatting('en_US', null.toString());
+ // Get.lazyPut<MyLocalController>(() => MyLocalController());
 
   runApp(const MyApp());
 }
@@ -83,7 +86,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
 
     //languges
-    MyLocalController controller = MyLocalController();
+    // MyLocalController controller = MyLocalController();
 
     return ScreenUtilInit(
         designSize: Size(400, 812),
@@ -125,13 +128,19 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider(
 
-            create:(context) =>DrawerCubit()..getNotificationForUserBYId()..getAddressForUserBYId()..getOrderGoing()..getDelivery(),
+            create:(context) =>DrawerCubit()..getNotificationForUserBYId()..getAddressForUserBYId(),
 
 
           ),
           BlocProvider(
 
             create:(context) =>ChefViewCubit(),
+
+
+          ),
+          BlocProvider(
+
+            create:(context) =>SearchCubit(),
 
 
           ),
@@ -153,14 +162,20 @@ class MyApp extends StatelessWidget {
 
 
           ),
+          BlocProvider(
 
+            create:(context) =>DeliveryCubit()..getAcceptOrderForDelivery(idDelivery:CacheHelper.getData(key: "role"))
+      ..getPendingOrderForDelivery(),
+
+
+          ),
         ],
 
         child: GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          fallbackLocale: Locale('en', 'US'),
-          locale:controller.intiallang,
-          translations: MyLocal(),
+        //  fallbackLocale: Locale('en', 'US'),
+          locale:Locale('en'),
+        //  translations: MyLocal(),
           home: SplashScreen(),
         ),
       );

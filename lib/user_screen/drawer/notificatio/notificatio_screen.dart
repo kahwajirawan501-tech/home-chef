@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:home_chef/Model/notificationModel.dart';
@@ -41,7 +42,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Notifications', style: AppTextStyles.searchTextStyle),
+                  Text("Notifications".tr, style: AppTextStyles.searchTextStyle),
                 ],
               ),
               context: context,
@@ -64,7 +65,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     Container(width:double.infinity ,height: 1.5,color:Colors.grey.shade200,),
 
                     if(DrawerCubit.get(context).notification.isEmpty)
-                      Center(child: Text("notification not found"),)
+                      Center(child: Text("There are no notifications yet.".tr),)
                   ],
                 );
               },

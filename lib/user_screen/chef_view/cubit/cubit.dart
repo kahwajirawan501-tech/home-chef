@@ -42,7 +42,7 @@ Future<void> getMealsByCategoriesById({required String idCategories}) async {
   print("GetMealsByCategoriesLoadingState");
 
   await  DioHelper.getData(
-    url: '/categories/$idCategories/meals',
+    url: '/meals/category/$idCategories',
   ).then((value) {
     print(value.data);
     mealsByCategoriesChef = List<MealsByCategoriesModel>.from(

@@ -120,3 +120,37 @@ class GetOrderGoingErrorStateStates extends DrawerStates {
   final int statusCode;
   GetOrderGoingErrorStateStates(this.statusCode);
 }
+
+
+class GetOrderHistoryLoadStateStates extends DrawerStates {
+
+}
+class GetOrderHistorySucssessfullStateStates extends DrawerStates {
+
+}
+class GetOrderHistoryErrorStateStates extends DrawerStates {
+  final  statusCode;
+  GetOrderHistoryErrorStateStates(this.statusCode);
+}
+
+class postRatingLoadStateStates extends DrawerStates {
+
+}
+class postRatingSucssessfullStateStates extends DrawerStates {
+
+}
+class postRatingErrorStateStates extends DrawerStates {
+  final int statusCode;
+  postRatingErrorStateStates(this.statusCode);
+}
+
+class DeletedOrderUserLoadingState extends DrawerStates {
+
+}
+class DeletedOrderUserSucssessfullStateStates extends DrawerStates {
+
+}
+class DeletedOrderUserErrorStateStates extends DrawerStates {
+  final int statusCode;
+  DeletedOrderUserErrorStateStates(this.statusCode);
+}

@@ -1,6 +1,7 @@
 class MealsByCategoriesModel {
   String? sId;
-  String? categoryId;
+  CategoryId? categoryId;
+  ChefId? chefId;
   String? name;
   List<String>? photos;
   int? price;
@@ -12,11 +13,12 @@ class MealsByCategoriesModel {
   String? details;
   String? createdAt;
   String? updatedAt;
-  int? iV;
+
 
   MealsByCategoriesModel(
       {this.sId,
         this.categoryId,
+        this.chefId,
         this.name,
         this.photos,
         this.price,
@@ -28,11 +30,15 @@ class MealsByCategoriesModel {
         this.details,
         this.createdAt,
         this.updatedAt,
-        this.iV});
+        });
 
   MealsByCategoriesModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
-    categoryId = json['categoryId'];
+    categoryId = json['categoryId'] != null
+        ? new CategoryId.fromJson(json['categoryId'])
+        : null;
+    chefId =
+    json['chefId'] != null ? new ChefId.fromJson(json['chefId']) : null;
     name = json['name'];
     photos = json['photos'].cast<String>();
     price = json['price'];
@@ -44,25 +50,80 @@ class MealsByCategoriesModel {
     details = json['details'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+
+  }
+
+}
+
+class CategoryId {
+  String? sId;
+  String? name;
+  int? iV;
+
+  CategoryId({this.sId, this.name, this.iV});
+
+  CategoryId.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    name = json['name'];
     iV = json['__v'];
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['categoryId'] = this.categoryId;
-    data['name'] = this.name;
-    data['photos'] = this.photos;
-    data['price'] = this.price;
-    data['pickUp'] = this.pickUp;
-    data['delivery'] = this.delivery;
-    data['direct'] = this.direct;
-    data['notdirect'] = this.notdirect;
-    data['ingredients'] = this.ingredients;
-    data['details'] = this.details;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['__v'] = this.iV;
-    return data;
+
+}
+
+class ChefId {
+  String? sId;
+  String? fullName;
+  String? password;
+  String? email;
+  String? role;
+  bool? isVerify;
+  String? createdAt;
+  int? iV;
+  String? refreshToken;
+  String? profileImage;
+  List<String>? categories;
+  String? phoneNumber;
+  String? description;
+  bool? available;
+  String? fcmToken;
+
+  ChefId(
+      {this.sId,
+        this.fullName,
+        this.password,
+        this.email,
+        this.role,
+        this.isVerify,
+        this.createdAt,
+        this.iV,
+        this.refreshToken,
+        this.profileImage,
+        this.categories,
+        this.phoneNumber,
+        this.description,
+        this.available,
+        this.fcmToken,
+   });
+
+  ChefId.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    fullName = json['fullName'];
+    password = json['password'];
+    email = json['email'];
+    role = json['role'];
+    isVerify = json['isVerify'];
+    createdAt = json['createdAt'];
+    iV = json['__v'];
+    refreshToken = json['refreshToken'];
+    profileImage = json['profileImage'];
+    categories = json['categories'].cast<String>();
+    phoneNumber = json['phoneNumber'];
+    description = json['description'];
+    available = json['available'];
+    fcmToken = json['fcmToken'];
+
   }
+
+
 }

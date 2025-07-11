@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -11,9 +12,11 @@ import 'package:home_chef/splash_screen/cubit/cubit.dart';
 import 'package:home_chef/splash_screen/cubit/states.dart';
 import 'package:home_chef/user_screen/component/build_menu_section_component.dart';
 import 'package:home_chef/user_screen/drawer/address/address.dart';
+import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/drawer/notificatio/notificatio_screen.dart';
 import 'package:home_chef/user_screen/drawer/personal_info/profile.dart';
 import 'package:home_chef/user_screen/drawer/setting/setting.dart';
+import 'package:home_chef/user_screen/home/homeScreen.dart';
 import 'package:home_chef/user_screen/my_orders/my_order.dart';
 
 import '../../shared/network/local/cache_helper.dart' show CacheHelper;
@@ -23,6 +26,7 @@ class DrawerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String role=CacheHelper.getData(key: "role")??" ";
     return BlocConsumer<SplashCubit,SplashStates>(
       listener: (context, state) {
 
@@ -35,7 +39,7 @@ class DrawerScreen extends StatelessWidget {
             children: [
               // Profile Section
               Padding(
-                padding:  EdgeInsets.symmetric(vertical: 50.h,horizontal: 16.w),
+                padding:  EdgeInsets.symmetric(vertical: 40.h,horizontal: 16.w),
 
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,40 +100,90 @@ class DrawerScreen extends StatelessWidget {
                   children: [
                     buildMenuSection(items: [
 
-                      buildMenuItem(image: "assets/images/personalInfo.png",title:  "Personal Info",onTap: () {
-                        navigateTo(context: context,widget: ProfileScreen());
-                      },isSubtitle: false,isTrailing: true,subtitle: ""),
-                      buildMenuItem(image: "assets/images/addresses.png",title: "Addresses", onTap: () {
-                        navigateTo(context: context,widget: MyAddress(),);
-                      },isSubtitle: false,isTrailing: true,subtitle: ""),
-                      buildMenuItem(image: "assets/images/user.png",title:"Submit the chef",onTap: () {
-                        navigateTo(context: context,widget: ChefSubmitScreen());
-                      },isSubtitle: false,isTrailing: true,subtitle: ""),
-                      buildMenuItem(image: "assets/images/user.png",title:"Login",onTap: () {
-                        navigateTo(context: context,widget: LoginScreen());
-                      },isSubtitle: false,isTrailing: true,subtitle: ""),
+                      Visibility(
+                        visible:role=="user"||role=="chef"||role=="delivery" ,
+                        child: buildMenuItem(image: "assets/images/personalInfo.png",title:  "Personal Info".tr,onTap: () {
+                          navigateTo(context: context,widget: ProfileScreen());
+                        },isSubtitle: false,isTrailing: true,subtitle: ""),
+
+                      ),
+
+                      Visibility(
+                          visible:role=="user"||role=="chef",
+                        child: buildMenuItem(image: "assets/images/addresses.png",title: "Addresses".tr, onTap: () {
+                          navigateTo(context: context,widget: MyAddress(),);
+                        },isSubtitle: false,isTrailing: true,subtitle: ""),
+                      ),
+
+                      Visibility(
+                        visible:role=="user",
+                        child: buildMenuItem(image: "assets/images/user.png",title:"Submit the chef".tr,onTap: () {
+                          navigateTo(context: context,widget: ChefSubmitScreen());
+                        },isSubtitle: false,isTrailing: true,subtitle: ""),
+                      ),
+
+                      Visibility(
+                        visible:role!="user"&&role!="chef"&&role!="delivery",
+                        child: buildMenuItem(image: "assets/images/user.png",title:"Login".tr,onTap: () {
+                          navigateTo(context: context,widget: LoginScreen());
+                        },isSubtitle: false,isTrailing: true,subtitle: ""),
+                      ),
                     ]),
 
                     SizedBox(height: 16.h),
                     buildMenuSection(items: [
-                      buildMenuItem(image: "assets/images/cart.png",title:"MyOrder",onTap:  () {
-                        navigateTo(context: context,widget: MyOrdersScreen());
-                      },isSubtitle: false,isTrailing: true,subtitle: ""),
-                      buildMenuItem(image: "assets/images/favourite.png",title:"Favourite", onTap: () {},isSubtitle: false,isTrailing: true,subtitle: ""),
-                      buildMenuItem(image: "assets/images/notification.png",title:  "Notifications",onTap:() {
-                        navigateTo(widget: NotificationScreen(),context: context);
-                      },isSubtitle: false,isTrailing: true,subtitle: ""),
+
+                      Visibility(
+                        visible:role=="user",
+                        child: buildMenuItem(image: "assets/images/cart.png",title:"MyOrder".tr,onTap:  () {
+                          DrawerCubit.get(context).getOrderGoing();
+
+                          navigateTo(context: context,widget: MyOrdersScreen());
+                        },isSubtitle: false,isTrailing: true,subtitle: ""),
+                      ),
+
+                      // Visibility(
+                      //   visible:role=="user"||role=="chef"||role=="delivery",
+                      //   child: buildMenuItem(image: "assets/images/favourite.png",title:"Favourite",
+                      //       onTap: () {},isSubtitle: false,isTrailing: true,subtitle: ""),
+                      // ),
+
+                      Visibility(
+                        visible:role=="user"||role=="chef"||role=="delivery",
+                        child: buildMenuItem(image: "assets/images/notification.png",title:  "Notifications".tr,onTap:() {
+                          navigateTo(widget: NotificationScreen(),context: context);
+                        },isSubtitle: false,isTrailing: true,subtitle: ""),
+                      ),
+                    ]),
+
+                    SizedBox(height: 16.h),
+
+                    buildMenuSection(items: [
+
+                      Visibility(
+                        visible:role=="chef",
+                        child: buildMenuItem(image: "assets/images/user.png",title:  "User Reviews".tr,onTap: () {},
+                            isSubtitle: false,isTrailing: true,subtitle: ""),
+                      ),
+
+                      Visibility(
+                        visible:role=="user"||role=="chef"||role=="delivery",
+                        child: buildMenuItem(image: "assets/images/setting.png", title: "Setting".tr, onTap: () {
+                          navigateTo(context: context,widget: Setting());
+                        },isSubtitle: false,isTrailing: true,subtitle: ""),
+                      ),
+
                     ]),
                     SizedBox(height: 16.h),
                     buildMenuSection(items: [
-                      buildMenuItem(image: "assets/images/user.png",title:  "User Reviews",onTap: () {},isSubtitle: false,isTrailing: true,subtitle: ""),
-                      buildMenuItem(image: "assets/images/setting.png", title: "Settings", onTap: () {
-                        navigateTo(context: context,widget: Setting());
-                      },isSubtitle: false,isTrailing: true,subtitle: ""),
-                    ]),
-                    SizedBox(height: 16.h),
-                    buildMenuSection(items: [
-                      buildMenuItem(image: "assets/images/logOut.png", title: "Log Out", onTap: () {},isSubtitle: false,isTrailing: true,subtitle: ""),
+                      Visibility(
+                          visible:role=="user"||role=="chef"||role=="delivery",
+                          child: buildMenuItem(image: "assets/images/logOut.png",
+                              title: "Log Out".tr, onTap: () {
+                            // CacheHelper.removeData(key: "accessToken");
+                            //
+                            // navigateAndFinish(widget:HomeScreen1() ,context: context);
+                              },isSubtitle: false,isTrailing: true,subtitle: "")),
                     ]),
                   ],
                 ),

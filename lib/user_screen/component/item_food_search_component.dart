@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/Model/meals_by_categories_Model.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
@@ -9,11 +10,11 @@ import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/food_details/foodDetails.dart';
 
 Widget popularItemSearchFood(
-    {required MealsByCategoriesModel food, required BuildContext context,required orientation,required chefName}) {
+    {required MealsByCategoriesModel food, required BuildContext context,required orientation,required chefName,required fromScreen}) {
   return InkWell(
     onTap: () {
       navigateTo(context: context,widget: FoodDetails(
-        chefName:chefName,
+        chefName:food.chefId!.fullName,
         idMeals: food.sId,
         price: food.price,
         delivery:food.delivery ,
@@ -24,6 +25,7 @@ Widget popularItemSearchFood(
         notdirect: food.notdirect,
         photos:food.photos,
         pickUp: food.pickUp,
+        fromScreen: fromScreen,
 
       ));
 
@@ -87,19 +89,22 @@ Widget popularItemSearchFood(
                       Text(food.name.toString(),overflow: TextOverflow.ellipsis,
                           maxLines: 1,  style: AppTextStyles.bodyTextStyle),
                       Spacer(),
-                      Container(
+                      Visibility(
+                        visible: food.direct!,
+                        child: Container(
 
-                        padding:  EdgeInsets.symmetric(horizontal: 8.h, vertical: 4.w),
-                        decoration: BoxDecoration(
-                          color: Colors.green,
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        child: Text(
-                          food.direct.toString(),
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10.spMin,
-                            fontWeight: FontWeight.bold,
+                          padding:  EdgeInsets.symmetric(horizontal: 8.h, vertical: 4.w),
+                          decoration: BoxDecoration(
+                            color: Colors.green,
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                          child: Text(
+                            "You can get it now.".tr,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 10.spMin,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),

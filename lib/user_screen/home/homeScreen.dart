@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/network/connectivity_cubit/cubit.dart';
@@ -49,6 +51,8 @@ class _HomeScreen1State extends State<HomeScreen1> {
   @override
   Widget build(BuildContext context) {
     Orientation orientation = MediaQuery.of(context).orientation;
+    TextEditingController _searchController = TextEditingController();
+
     return MultiBlocListener(
 
 
@@ -56,14 +60,14 @@ class _HomeScreen1State extends State<HomeScreen1> {
         BlocListener<ConnectivityCubit, ConnectivityState>(
           listener: (context, state) {
             if (state is ConnectivityDisconnected) {
-              showToast(text: 'لا يوجد اتصال بالإنترنت', state: ToastStates.SUCCESS);
+              showToast(text: "There is no internet connection.".tr, state: ToastStates.SUCCESS);
               setState(() {
                 offline = true;
               });
             }
             if (state is ConnectivityConnected) {
               // أعِد طلب البيانات بمجرد عودة الاتصال
-              showToast(text: 'تم الاتصال بالإنترنت', state: ToastStates.SUCCESS);
+              showToast(text: "The internet has been connected.".tr, state: ToastStates.SUCCESS);
 
               setState(() {
                 offline = false;
@@ -97,10 +101,10 @@ class _HomeScreen1State extends State<HomeScreen1> {
                   appBar: appbar(
                     orientation: orientation,
                     title :Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  //    crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('DELIVER TO',style: AppTextStyles.appBarTextStyle,),
-                        Text("Halal Lab Office", style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.appBarColors)),
+                       // Text("Home".tr,style: AppTextStyles.appBarTextStyle,),
+                        Text('HomeChef', style: AppTextStyles.appBarTextStyle.copyWith(fontSize: 18)),
                       ],
                     ) ,
                     context: context,
@@ -134,13 +138,13 @@ class _HomeScreen1State extends State<HomeScreen1> {
                               onTap: () {
                                 navigateTo(context: context,widget: SearchScreen());
                               },
-                              child: textFieldSearch(enabled: false)),
+                              child: textFieldSearch(enabled: false,controller: _searchController)),
                           SizedBox(height: 16.h,),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("All Categories", style: AppTextStyles.categoriesTextStyle),
+                              Text("All Categories".tr, style: AppTextStyles.categoriesTextStyle),
                             ],
                           ),
                           SizedBox(height: 16.h,),
@@ -171,7 +175,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text("chef", style: AppTextStyles.categoriesTextStyle),
+                              Text("chef".tr, style: AppTextStyles.categoriesTextStyle),
                             ],
                           ),
                           SizedBox(height: 8.h,),
@@ -186,7 +190,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                                     ChefDetails(
                                       fullName: SplashCubit.get(context).chefByCategories[index].fullName,
                                       profileImage:SplashCubit.get(context).chefByCategories[index].profileImage ,
-                                      address:SplashCubit.get(context).chefByCategories[index].address ,
+                                      address:LatLng(SplashCubit.get(context).chefByCategories[index].addresses![0].lat!, SplashCubit.get(context).chefByCategories[index].addresses![0].lng!),
                                       categories:SplashCubit.get(context).chefByCategories[index].categories,
                                       description:SplashCubit.get(context).chefByCategories[index].description ,
                                     ),context: context);
@@ -197,7 +201,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                           if (SplashCubit.get(context).chefByCategories.isEmpty)
                             Center(child: Padding(
                               padding:  EdgeInsets.symmetric(horizontal:16.w,vertical: 16.h),
-                              child: Text("not found",style:AppTextStyles.textFieldStyle,),
+                              child: Text("not found".tr,style:AppTextStyles.textFieldStyle,),
                             ),),
 
 
@@ -217,7 +221,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                         Icon(Icons.wifi_off, size: 80, color: Colors.white),
                         SizedBox(height: 16),
                         Text(
-                          'لا يوجد اتصال بالإنترنت\nرجاءً تحقق من الشبكة',
+                          '${"There is no internet connection.".tr}\n${"Please check the network.".tr}',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Colors.white, fontSize: 18),
                           maxLines: 2,

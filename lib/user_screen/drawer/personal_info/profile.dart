@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
@@ -44,7 +45,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Personal Info',style: AppTextStyles.searchTextStyle,),
+                  Text("Personal Info".tr,style: AppTextStyles.searchTextStyle,),
                 ],
               ), context: context,
               leadingWidget: Builder(
@@ -59,7 +60,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () {
                   navigateTo(context: context,widget: EditeProfile());
                 },
-                child: Text("EDIT",style:
+                child: Text("EDIT".tr,style:
                 AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
                   decoration: TextDecoration.underline,decorationColor: AppColor.primaryColor,
                 ),),
@@ -68,7 +69,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () {
                   navigateTo(context: context,widget: EditeProfile());
                 },
-                child: Text("EDIT",style:
+                child: Text("EDIT".tr,style:
                 AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
                   decoration: TextDecoration.underline,decorationColor: AppColor.primaryColor,
                 ),),
@@ -95,13 +96,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                         buildMenuItem(
                             image: "assets/images/personalInfo.png",
-                            title:"Full Name",onTap: () {},
+                            title:"Full Name".tr,onTap: () {},
                             subtitle: CacheHelper.getData(key: "fullName")
                             ,isSubtitle: true,isTrailing: false),
-                        buildMenuItem(image: "assets/images/email.png",title:  "Email",onTap:  () {}
+                        buildMenuItem(image: "assets/images/email.png",title:  "Email".tr,onTap:  () {}
                             ,subtitle:CacheHelper.getData(key: "email")??""
                             ,isSubtitle: true,isTrailing: false),
-                        buildMenuItem(image: "assets/images/phone.png",title:  "Phone Number",onTap:() {},subtitle: phoneNumberUser??"408-841-0926",isSubtitle: true,isTrailing: false),
+                        buildMenuItem(image: "assets/images/phone.png",title:  "Phone Number".tr,onTap:() {},subtitle: phoneNumberUser??"408-841-0926",isSubtitle: true,isTrailing: false),
 
                       ]),
 

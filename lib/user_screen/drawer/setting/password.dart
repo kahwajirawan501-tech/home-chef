@@ -34,24 +34,25 @@ class _PassWordScreenState extends State<PassWordScreen> {
 
       listener:  (context, state) {
         if(state is ChangeSucsessfulPassWord){
-          showToast(text:"the password editing sucsessful", state: ToastStates.SUCCESS);
+          showToast(text:"the password editing sucsessful".tr, state: ToastStates.SUCCESS);
 
           Navigator.pop(context);
         }
         if(state is ChangeErrorPassWord){
-          showToast(text:"error", state: ToastStates.SUCCESS);
+          showToast(text:"error".tr, state: ToastStates.SUCCESS);
         }
       },
       builder: (context, state) {
         return  Stack(
           children: [
             Scaffold(
+              backgroundColor: AppColor.backgroundColor,
               appBar:appbar(
                 orientation: orientation,
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Update Password', style: AppTextStyles.searchTextStyle),
+                    Text("Update Password".tr, style: AppTextStyles.searchTextStyle),
                   ],
                 ),
                 context: context,
@@ -78,7 +79,7 @@ class _PassWordScreenState extends State<PassWordScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                              "Old Password",
+                              "Old Password".tr,
                               style:AppTextStyles.textFieldStyle ),
                           SizedBox(height: 16.h,),
                           defaultTextFieldLog(
@@ -86,7 +87,7 @@ class _PassWordScreenState extends State<PassWordScreen> {
                             hint: "**********",
                             validate: (String? value) {
                               if (value!.isEmpty) {
-                                return "password must not be empty";
+                                return "password must not be empty".tr;
                               }
                               return null;
                             },
@@ -104,7 +105,7 @@ class _PassWordScreenState extends State<PassWordScreen> {
                           SizedBox(height: 16.h,),
 
                           Text(
-                              "New Password",
+                              "New Password".tr,
                               style:AppTextStyles.textFieldStyle ),
                           SizedBox(height: 16.h,),
                           defaultTextFieldLog(
@@ -112,7 +113,7 @@ class _PassWordScreenState extends State<PassWordScreen> {
                             hint: "**********",
                             validate: (String? value) {
                               if (value!.isEmpty) {
-                                return "password must not be empty";
+                                return "password must not be empty".tr;
                               }
                               return null;
                             },
@@ -128,19 +129,7 @@ class _PassWordScreenState extends State<PassWordScreen> {
                             type: TextInputType.visiblePassword,
                           ),
 
-                          SizedBox(height: 40.h,),
-                          button(onPressed: () {
 
-                            if(formKey.currentState!.validate()){
-                              if(CacheHelper.getData(key: "email")==null){
-                                showToast(text:"error in email ", state: ToastStates.EROOR);
-                              }
-                              if(CacheHelper.getData(key: "email")!=null){
-                                SettingCubit.get(context).changePassword(CacheHelper.getData(key: "email"),oldPasswordController.text, newPasswordController.text);
-
-                              }
-                            }
-                          }, text: "Update"),
                         ],
 
                       ),
@@ -149,7 +138,23 @@ class _PassWordScreenState extends State<PassWordScreen> {
                 ),
 
               ) ,
+              bottomNavigationBar:Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: button(onPressed: () {
+
+                  if(formKey.currentState!.validate()){
+                    if(CacheHelper.getData(key: "email")==null){
+                      showToast(text:"error in email ".tr, state: ToastStates.EROOR);
+                    }
+                    if(CacheHelper.getData(key: "email")!=null){
+                      SettingCubit.get(context).changePassword(CacheHelper.getData(key: "email"),oldPasswordController.text, newPasswordController.text);
+
+                    }
+                  }
+                }, text: "Update"),
+              ),
             ),
+
             if (state is ChangeLoadPassWord)
               Container(
                 color: Colors.black.withOpacity(0.3),

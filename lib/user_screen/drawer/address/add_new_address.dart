@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/components/components.dart';
@@ -56,13 +57,13 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
     return BlocConsumer<DrawerCubit,DrawerStates>(
       listener:(context, state) {
         if(state is AddAddressSucssessfullStateStates){
-          showToast(text:"AddAddressSucssessfullStateStates ", state: ToastStates.SUCCESS);
+          showToast(text:"The address has been added successfully.".tr, state: ToastStates.SUCCESS);
           Navigator.pop(context);
          DrawerCubit.get(context).getAddressForUserBYId();
 
         }
         else if(state is AddAddressErrorStateStates){
-          showToast(text:"AddAddressErrorStateStates", state: ToastStates.EROOR);
+          showToast(text:"The address was not added successfully.".tr, state: ToastStates.EROOR);
 
         }
       } ,
@@ -148,39 +149,39 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text("Address", style: AppTextStyles.textFieldStyle),
+                                                Text("Address".tr, style: AppTextStyles.textFieldStyle),
                                                 SizedBox(height: 16.h),
                                                 defaultTextFieldLog(
                                                   controller: address,
                                                   enabled: false,
                                                   type: TextInputType.text,
                                                   hint: DrawerCubit.get(context).selectedLocation == null
-                                                      ? "جاري تحديد الموقع..."
+                                                      ? "Locating...".tr
                                                       : "${DrawerCubit.get(context).selectedLocation!.latitude}, ${DrawerCubit.get(context).selectedLocation!.longitude}",
 
                                                   validate: (String? value) {
                                                     if (value!.isEmpty) {
-                                                      return "address must not be empty";
+                                                      return "address must not be empty".tr;
                                                     }
                                                     return null;
                                                   },
                                                 ),
                                                 SizedBox(height: 16.h),
-                                                Text("Appartment", style: AppTextStyles.textFieldStyle),
+                                                Text("Appartment".tr, style: AppTextStyles.textFieldStyle),
                                                 SizedBox(height: 16.h),
                                                 defaultTextFieldLog(
                                                   controller: appartment,
                                                   type: TextInputType.text,
-                                                  hint: "dam",
+                                                  hint: "dam".tr,
                                                   validate: (String? value) {
                                                     if (value!.isEmpty) {
-                                                      return "Appartment must not be empty";
+                                                      return "Appartment must not be empty".tr;
                                                     }
                                                     return null;
                                                   },
                                                 ),
                                                 SizedBox(height: 16.h),
-                                                Text("Label as", style: AppTextStyles.textFieldStyle),
+                                                Text("Label as".tr, style: AppTextStyles.textFieldStyle),
                                                 SizedBox(height: 16.h),
                                                 SizedBox(
                                                   height: 40.h,
@@ -204,15 +205,15 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      Text("New Lable ", style: AppTextStyles.textFieldStyle),
+                                                      Text("New Lable ".tr, style: AppTextStyles.textFieldStyle),
                                                       SizedBox(height: 16.h),
                                                       defaultTextFieldLog(
                                                         controller: other,
                                                         type: TextInputType.text,
-                                                        hint: "lable",
+                                                        hint: "lable".tr,
                                                         validate: (String? value) {
                                                           if (value!.isEmpty) {
-                                                            return "Lable must not be empty";
+                                                            return "Lable must not be empty".tr;
                                                           }
                                                           return null;
                                                         },
@@ -340,7 +341,7 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                 ],
                               ),
                             ),
-                            SizedBox(height: 24.h),
+                            SizedBox(height: 60.h),
                             button(onPressed: () {
     if(formKey.currentState!.validate()){
                               DrawerCubit.get(context).postNewAddress(
@@ -348,7 +349,7 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                   lng:DrawerCubit.get(context). selectedLocation!.longitude,
                                   appartment:appartment.text,
                                   labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text  );}
-                            }, text: "Save location"),
+                            }, text: "Save location".tr),
                           ],
                         ),
                       ),

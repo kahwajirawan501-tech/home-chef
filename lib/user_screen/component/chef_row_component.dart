@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/Model/chef_by_categories_Model.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
@@ -16,7 +17,7 @@ Widget chefCardRow({
 
   String categoryText = chef.categories != null
       ? chef.categories!.map((e) => e.name ?? "").where((name) => name.isNotEmpty).join(" · ")
-      : "No categories available";
+      : "No categories available".tr;
 
   return  GestureDetector(
     onTap:onTap,

@@ -5,10 +5,12 @@ import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/Model/CartMealModel.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
+import 'package:home_chef/user_screen/cart/my_cart.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/food_details/image_slider.dart';
 
@@ -24,8 +26,8 @@ class FoodDetails extends StatefulWidget {
   final  String? details;
   final String? chefName;
   final String ?idMeals;
-
-  const FoodDetails({super.key, this.name, this.photos, this.price, this.pickUp, this.delivery, this.direct, this.notdirect, this.ingredients, this.details, this.chefName, this.idMeals});
+  final String fromScreen;
+  const FoodDetails({super.key, this.name, this.photos, this.price, this.pickUp, this.delivery, this.direct, this.notdirect, this.ingredients, this.details, this.chefName, this.idMeals, required this.fromScreen});
 
   @override
   State<FoodDetails> createState() => _FooddetailsState();
@@ -65,10 +67,18 @@ class _FooddetailsState extends State<FoodDetails> {
     return BlocConsumer<CartCubit, CartStates>(
       listener: (context, state) {
         if (state is CartSuccessState) {
-          showToast(text: "تمت إضافة الوجبة إلى السلة", state: ToastStates.SUCCESS);
-          Navigator.pop(context);
+          showToast(text: "The meal has been added to the cart.".tr, state: ToastStates.SUCCESS);
+          if (widget.fromScreen == "SearchScreenItemD") {
+navigateTo(context: context,widget: MyCart());
+            navigateTo(context: context,widget: MyCart());
+        } else if (widget.fromScreen == "ChefDetails") {
+
+            Navigator.pop(context);
+
+          }
+
         } else if (state is CartErrorState) {
-          showToast(text: "فشل في الإضافة: ${state.error}", state: ToastStates.SUCCESS);
+          showToast(text: "${"Failed to add:".tr}${state.error}", state: ToastStates.SUCCESS);
       }
       },
       builder: (context, state) => Stack(
@@ -81,16 +91,28 @@ class _FooddetailsState extends State<FoodDetails> {
                   title: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Details',style: AppTextStyles.searchTextStyle,),
+                      Text("Details".tr,style: AppTextStyles.searchTextStyle,),
 
                     ],
                   ), context: context,
                   leadingWidget: Builder(
 
                       builder: (context) =>Directionality.of(context) == TextDirection.rtl?backIconsRight(onPressed: () {
-                        Navigator.pop(context);
+                        if(CartCubit.get(context).cartList.isEmpty)
+                        {
+                          Navigator.pop(context);
+                        }
+                        else{
+                          navigateTo(context: context, widget:MyCart());
+                        }
                       },):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
-                        Navigator.pop(context);
+                        if(CartCubit.get(context).cartList.isEmpty)
+                        {
+                          Navigator.pop(context);
+                        }
+                        else{
+                          navigateTo(context: context, widget:MyCart());
+                        }
 
                       },):Text("")
                   ),
@@ -203,14 +225,14 @@ class _FooddetailsState extends State<FoodDetails> {
                         ],
                       ),
                       SizedBox(height: 4.h,),
-                      Text("Ingredients",
+                      Text("Ingredients".tr,
                         style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorSearch,fontWeight: FontWeight.bold),),
                       SizedBox(height: 4.h,),
                       Text(widget.ingredients.toString(),
                         style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorCategories,
                             fontWeight: FontWeight.normal),),
                       SizedBox(height: 4.h,),
-                      Text("Detail",
+                      Text("Detail".tr,
                         style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorSearch,fontWeight: FontWeight.bold),),
                       SizedBox(height: 4.h,),
 
@@ -220,17 +242,17 @@ class _FooddetailsState extends State<FoodDetails> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Any special request ?",
+                          Text("Any special request ?".tr,
                             style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorSearch,fontWeight: FontWeight.bold),),
 
                           SizedBox(height: 16.h,),
                           defaultTextFieldLog(
                             controller: not,
                             type: TextInputType.text,
-                            hint: "any thing ..",
+                            hint: "any thing ..".tr,
                             validate: (String? value) {
                               if (value!.isEmpty) {
-                                return "not must not be empty";
+                                return "not must not be empty".tr;
                               }
 
                               return null;
@@ -256,26 +278,33 @@ class _FooddetailsState extends State<FoodDetails> {
                             SizedBox(
                               width: 300.w,
                               child: button(onPressed: () {
-                                print("CartMealModel");
-                                final meal = CartMealModel(
-                                  name: widget.name,
-                                  photos: widget.photos,
-                                  price: widget.price,
-                                  pickUp: widget.pickUp,
-                                  delivery: widget.delivery,
-                                  direct: widget.direct,
-                                  notdirect: widget.notdirect,
-                                  ingredients: widget.ingredients,
-                                  details: widget.details,
-                                  chefName: widget.chefName,
-                                  idMeals: widget.idMeals,
-                                  note: not.text,
-                                  quantity: quantity,
-                                  totalPrice: totalPrice
-                                );
+                                if(CacheHelper.getData(key: "accessToken")!=null
+                                &&CacheHelper.getData(key: "role")=="user") {
+                                  print("CartMealModel");
+                                  final meal = CartMealModel(
+                                      name: widget.name,
+                                      photos: widget.photos,
+                                      price: widget.price,
+                                      pickUp: widget.pickUp,
+                                      delivery: widget.delivery,
+                                      direct: widget.direct,
+                                      notdirect: widget.notdirect,
+                                      ingredients: widget.ingredients,
+                                      details: widget.details,
+                                      chefName: widget.chefName,
+                                      idMeals: widget.idMeals,
+                                      note: not.text,
+                                      quantity: quantity,
+                                      totalPrice: totalPrice
+                                  );
 
-                                CartCubit.get(context).addMealToCart(meal);
-                              }, text: "Add to cart"),
+                                  CartCubit.get(context).addMealToCart(meal);
+                                }
+                                else{
+                                  showToast(text: "You need to create an account first.".tr, state: ToastStates.SUCCESS);
+
+                                }
+                              }, text: "Add to cart".tr),
                             ),
                             SizedBox(height: 16.h,),
 

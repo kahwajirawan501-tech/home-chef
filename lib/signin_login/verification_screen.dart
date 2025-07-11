@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -49,18 +50,8 @@ class _VerificationState extends State<Verification> {
         }
         if (state is SignINConformationErrorState) {
 
-          if (state.error == 401) {
-            showToast(
-                text: "invalid email or password", state: ToastStates.EROOR);
-          }//Bad Request
-          if (state.error == 400) {
-            showToast(
-                text: "Bad Request", state: ToastStates.EROOR);
-          }//
-          if (state.error == 500) {
-            showToast(
-                text: "Internal server error", state: ToastStates.EROOR);
-          }//
+          showToast(
+              text: "invalid email or password".tr, state: ToastStates.EROOR);
         }
       },
       builder:
@@ -93,12 +84,12 @@ class _VerificationState extends State<Verification> {
                           children: [
                             SizedBox(height:80.h),
                         Text(
-                                    "Verification",
+                                    "Verification".tr,
                                     style: AppTextStyles.headingLargeStyle,
                                   ),
                                   SizedBox(height: 8),
                                   Text(
-                                    "We have sent a code to your email",
+                                    "We have sent a code to your email".tr,
                                     style: AppTextStyles.bodyTextStyle.copyWith(
                                       color: Colors.white,
                                     ),
@@ -135,18 +126,18 @@ class _VerificationState extends State<Verification> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          "Code",
+                                          "Code".tr,
                                           style: AppTextStyles.textFieldStyle,
                                         ),
-                                        GestureDetector(
-                                          onTap: () {
-                                            // resend
-                                          },
-                                          child: Text(
-                                            "Resend",
-                                            style: AppTextStyles.textFieldStyle,
-                                          ),
-                                        ),
+                                        // GestureDetector(
+                                        //   onTap: () {
+                                        //     // resend
+                                        //   },
+                                        //   child: Text(
+                                        //     "Resend",
+                                        //     style: AppTextStyles.textFieldStyle,
+                                        //   ),
+                                        // ),
                                       ],
                                     ),
                                     SizedBox(height: 16),
@@ -156,7 +147,7 @@ class _VerificationState extends State<Verification> {
                                       hint: "",
                                       validate: (value) {
                                         if (value!.isEmpty)
-                                          return "code must not be empty";
+                                          return "code must not be empty".tr;
                                         return null;
                                       },
                                     ),
@@ -168,7 +159,7 @@ class _VerificationState extends State<Verification> {
                                               email: widget.email, code: codeController.text);
                                         }
                                       },
-                                      text: "Verify",
+                                      text: "Verify".tr,
                                     ),
                               ],
                             ),

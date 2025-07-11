@@ -1,0 +1,62 @@
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:home_chef/Model/meals_by_categories_Model.dart';
+import 'package:home_chef/Model/suggestedChef.dart';
+import 'package:home_chef/shared/network/remote/dio_helper.dart';
+import 'package:home_chef/user_screen/search/cubit/states.dart';
+
+class SearchCubit extends Cubit<SearchStates> {
+  SearchCubit() : super(SearchInitialStateStates());
+
+  static SearchCubit get(context) => BlocProvider.of(context);
+
+  List<SuggestedChefModel> suggestedChefModel = [];
+  // for get chefs by categories
+  Future<void> getChefsByCategories() async {
+    emit(SuggestedChefLoadingState());
+    print("SuggestedChefLoadingState");
+    await  DioHelper.getData(
+      url: '/',
+
+    ).then((value) {
+
+      suggestedChefModel = List<SuggestedChefModel>.from(
+        value.data.map((item) => SuggestedChefModel.fromJson(item)),
+      );
+
+      print("SuggestedChefSuccessState");
+      emit(SuggestedChefSuccessState());
+    }).catchError((error) {
+      int statusCode = error.response?.statusCode ?? -1;
+      print(statusCode);
+      print("SuggestedChefErrorState");
+      emit(SuggestedChefErrorState(error));
+    });
+  }
+
+  List<MealsByCategoriesModel>searchMeals=[];
+
+  Future<void> getSearch({required searchText}) async {
+      searchMeals.clear();
+    emit(SearchChefOrDishesLoadingState());
+    print("SearchChefOrDishesLoadingState");
+    await  DioHelper.getData(
+      url: '/meals/search',
+      query: {
+        'q': searchText, // ✅ هذا هو المفتاح المهم
+      },
+    ).then((value) {
+      searchMeals = List<MealsByCategoriesModel>.from(
+        value.data.map((item) => MealsByCategoriesModel.fromJson(item)),
+      );
+      print("SearchChefOrDishesSuccessState");
+      emit(SearchChefOrDishesSuccessState());
+    }).catchError((error) {
+      int statusCode = error.response?.statusCode ?? -1;
+      print(statusCode);
+      print("SearchChefOrDishesErrorState");
+      emit(SearchChefOrDishesErrorState(error));
+    });
+  }
+
+}

@@ -2,8 +2,10 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
-import 'package:home_chef/Model/chef_by_categories_Model.dart';
+import 'package:home_chef/Model/Categories.dart';
+import 'package:home_chef/delivery/cubit/cubit.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -22,7 +24,7 @@ class ChefDetails extends StatefulWidget {
   final   String? profileImage;
   final String? description;
   final   List<Categories>? categories;
- final String? address;
+ final  address;
 
   const ChefDetails({super.key, this.fullName, this.profileImage, this.description, this.categories, this.address});
 
@@ -68,7 +70,7 @@ class _FooddetailsState extends State<ChefDetails> {
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Chef View',style: AppTextStyles.searchTextStyle,),
+                  Text("Chef View".tr,style: AppTextStyles.searchTextStyle,),
         
                 ],
               ), context: context,
@@ -180,13 +182,28 @@ class _FooddetailsState extends State<ChefDetails> {
                       ],
                     ),
                   SizedBox(height: 16.h,),
-                  Text("Address",
+                  Text("Address".tr,
                     style: AppTextStyles.categoriesTextStyle.copyWith(color: AppColor.textColorSearch,fontWeight: FontWeight.bold),),
                   SizedBox(height: 4.h,),
         
-                  Text(widget.address.toString(),
-                    style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorCategories,
-                        fontWeight: FontWeight.normal),),
+
+                  FutureBuilder<String>(
+
+                    future: getDetailedAddressFromLatLng(widget.address),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Text("Loading the location...".tr,style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorCategories,
+                            fontWeight: FontWeight.normal),);
+                      } else if (snapshot.hasError || snapshot.data == null) {
+                        return Text("Failed to load the address".tr,style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorCategories,
+                            fontWeight: FontWeight.normal),);
+                      } else {
+                        return Text("${snapshot.data!}",
+                            style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColorCategories,
+                                fontWeight: FontWeight.normal));
+                      }
+                    },
+                  ),
                   SizedBox(height: 16.h,),
                   if (orientation == Orientation.portrait)
         
@@ -233,7 +250,7 @@ class _FooddetailsState extends State<ChefDetails> {
                       children: [
                         Icon(Icons.fastfood_outlined, size: 64.sp, color: AppColor.textColor2),
                         SizedBox(height: 10.h),
-                        Text("No food items found", style: TextStyle(color: AppColor.textColor2)),
+                        Text("No food items found".tr, style: TextStyle(color: AppColor.textColor2)),
                       ],
                     ),
                   )
@@ -249,7 +266,8 @@ class _FooddetailsState extends State<ChefDetails> {
                            popularItemSearchFood(food: ChefViewCubit.get(context).mealsByCategoriesChef[index]
                                ,context: context,
                                orientation: orientation,
-                                chefName: widget.fullName
+                                chefName: widget.fullName,
+                             fromScreen: "ChefDetails"
                            ),
                        itemCount:ChefViewCubit.get(context).mealsByCategoriesChef.length+1),
                     fallback:(context) => Center(child: CircularProgressIndicator(color: AppColor.primaryColor,),) ,

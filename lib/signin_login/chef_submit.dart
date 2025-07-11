@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -61,12 +62,12 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
 
           }
           else if(state is ChefSubmitPDFErrorState){
-            showToast(text: "error when cv upload", state: ToastStates.EROOR);
+            showToast(text: "error when cv upload".tr, state: ToastStates.EROOR);
 
           }
           if (state is ChefSubmitSuccessState) {
             showToast(
-                text: "Your request to join as a chef has been sent, awaiting management review.", state: ToastStates.SUCCESS);
+                text: "Your request to join as a chef has been sent, awaiting management review.".tr, state: ToastStates.SUCCESS);
              nameController.clear();
              emailController .clear();
             phoneNumberController .clear();
@@ -79,10 +80,9 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
              Navigator.pop(context);
           }
           if (state is ChefSubmitErrorState) {
-            if (state.error == 401) {
-              showToast(
-                  text: "error", state: ToastStates.EROOR);
-            }
+             showToast(
+                  text: "error".tr, state: ToastStates.EROOR);
+
           }
         },
         builder: (context, state) =>
@@ -131,13 +131,13 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                               ),
                                SizedBox(height: 35.h),
                               Text(
-                                "Submit the chef  form",
+                                "Submit the chef  form".tr,
                                 style: AppTextStyles.headingLargeStyle,
                                 textAlign: TextAlign.center,
                               ),
                                SizedBox(height: 8.h),
                               Text(
-                                "Please submit to get started",
+                                "Please submit to get started".tr,
                                 style: AppTextStyles.bodyTextStyle.copyWith(
                                     color: Colors.white),
                                 textAlign: TextAlign.center,
@@ -160,19 +160,19 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                                 mainAxisSize: MainAxisSize.max,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text("Full Name", style: AppTextStyles.textFieldStyle),
+                                  Text("Full Name".tr, style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
                                   defaultTextFieldLog(
                                     controller: nameController,
                                     type: TextInputType.text,
-                                    hint: "name",
+                                    hint: "name".tr,
                                     validate: (value) =>
                                     value!.isEmpty
-                                        ? "name must not be empty"
+                                        ? "name must not be empty".tr
                                         : null,
                                   ),
                                    SizedBox(height: 16.h),
-                                  Text("Email", style: AppTextStyles.textFieldStyle),
+                                  Text("Email".tr, style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
                                   defaultTextFieldLog(
                                     controller: emailController,
@@ -180,14 +180,14 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                                     hint: "example@gmail.com",
                                     validate: (value) {
                                       if (value!.isEmpty)
-                                        return "email must not be empty";
+                                        return "email must not be empty".tr;
                                       if (!value.endsWith('@gmail.com'))
-                                        return "email must end with @gmail.com";
+                                        return "email must end with @gmail.com".tr;
                                       return null;
                                     },
                                   ),
                                    SizedBox(height: 16.h),
-                                  Text("PhoneNumber", style: AppTextStyles.textFieldStyle),
+                                  Text("PhoneNumber".tr, style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
                                   defaultTextFieldLog(
                                     controller: phoneNumberController,
@@ -195,12 +195,12 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
 
                                     validate: (value) =>
                                     value!.isEmpty
-                                        ? "PhoneNumber must not be empty"
+                                        ? "PhoneNumber must not be empty".tr
                                         : null,
                                     type: TextInputType.number,
                                   ),
                                    SizedBox(height: 16.h),
-                                  Text("Address",
+                                  Text("Address".tr,
                                       style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
                                   defaultTextFieldLog(
@@ -209,14 +209,14 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
 
                                     validate: (value) =>
                                     value!.isEmpty
-                                        ? "Address must not be empty"
+                                        ? "Address must not be empty".tr
                                         : null,
                                     type: TextInputType.text,
 
                                   ),
                                    SizedBox(height: 16.h),
                                   SizedBox(height: 16.h),
-                                  Text("Age",
+                                  Text("Age".tr,
                                       style: AppTextStyles.textFieldStyle),
                                   SizedBox(height: 8.h),
                                   defaultTextFieldLog(
@@ -225,13 +225,13 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
 
                                     validate: (value) =>
                                     value!.isEmpty
-                                        ? "age must not be empty"
+                                        ? "age must not be empty".tr
                                         : null,
                                     type: TextInputType.number,
 
                                   ),
                                   SizedBox(height: 16.h),
-                                  Text("Gender",
+                                  Text("Gender".tr,
                                       style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
 
@@ -241,7 +241,7 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                                    });
                                   },selectedValue: gender),
                                    SizedBox(height: 16.h),
-                                  Text("Experience", style: AppTextStyles.textFieldStyle),
+                                  Text("Experience".tr, style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
                                   defaultTextFieldLog(
                                     controller: experienceController,
@@ -249,11 +249,11 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                                     hint: "ex..",
                                     validate: (value) =>
                                     value!.isEmpty
-                                        ? "experience must not be empty"
+                                        ? "experience must not be empty".tr
                                         : null,
                                   ),
                                    SizedBox(height: 16.h),
-                                  Text("categories", style: AppTextStyles.textFieldStyle),
+                                  Text("categories".tr, style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
                                   SizedBox(
                                     height: 40.h,
@@ -283,19 +283,19 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                                     ),
                                   ),
                                    SizedBox(height: 16.h),
-                                  Text("Cv", style: AppTextStyles.textFieldStyle),
+                                  Text("Cv".tr, style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
                                   cvComponent(
                                     fileName:
                                   selectedFile != null
                                       ? selectedFile!.path.split('/').last  // اسم الملف فقط
-                                      : "لم يتم اختيار ملف",
+                                      : "No file has been selected.".tr,
                                     onTap: () async {
                                     File? file = await pickPdfFile();
                                     if (file != null) {
                                    setState(() {
                                      selectedFile = file;
-                                     print('تم اختيار الملف: ${file.path}');
+                                     print('${"The file has been selected: ".tr}${file.path}');
                                    });
                                     }
                                       },),
@@ -323,7 +323,7 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
     }}   }
     }
                                     ,
-                                    text: "Sign Up",
+                                    text: "Sign Up".tr,
                                   ),
                                 ],
                               ),

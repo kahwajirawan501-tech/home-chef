@@ -37,7 +37,7 @@ class _SettingState extends State<Setting> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Setting', style: AppTextStyles.searchTextStyle),
+            Text("Setting".tr, style: AppTextStyles.searchTextStyle),
           ],
         ),
         context: context,
@@ -73,7 +73,7 @@ class _SettingState extends State<Setting> {
                           children: [
                             Image.asset("assets/images/notification1.png"),
                             const SizedBox(width: 12,),
-                            Text("Notification",style: AppTextStyles.textFieldStyle,),
+                            Text("Notification".tr,style: AppTextStyles.textFieldStyle,),
                             Spacer(),
                             Transform.scale(
                               scale: 0.7,
@@ -122,7 +122,7 @@ class _SettingState extends State<Setting> {
                           children: [
                             Image.asset("assets/images/Subtract.png"),
                             const SizedBox(width: 12,),
-                            Text("Dark mode",style: AppTextStyles.textFieldStyle,),
+                            Text("Dark mode".tr,style: AppTextStyles.textFieldStyle,),
                             Spacer(),
                             Transform.scale(
                               scale: 0.7,
@@ -170,9 +170,9 @@ class _SettingState extends State<Setting> {
                         padding: const EdgeInsets.all( 12),
                         child: Row(
                           children: [
-                            Image.asset("assets/images/language.png"),
+                            Image.asset("assets/images/language.png",width: 18,height: 18,),
                             const SizedBox(width: 12,),
-                            Text("Languages",style: AppTextStyles.textFieldStyle,),
+                            Text("Languages".tr,style: AppTextStyles.textFieldStyle,),
 
                             Spacer(),
                             IconButton(
@@ -195,7 +195,7 @@ class _SettingState extends State<Setting> {
                           children: [
                             Image.asset("assets/images/IconDartLight.png"),
                             const SizedBox(width: 12,),
-                          Text("PassWord",style: AppTextStyles.textFieldStyle,),
+                          Text("Password".tr,style: AppTextStyles.textFieldStyle,),
 
                             Spacer(),
                             IconButton(

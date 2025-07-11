@@ -1,3 +1,6 @@
+import 'package:home_chef/Model/Categories.dart';
+import 'package:home_chef/Model/history_order.dart';
+
 class ChefByCategoriesModel {
   String? sId;
   String? fullName;
@@ -11,10 +14,10 @@ class ChefByCategoriesModel {
   String? profileImage;
   List<Categories>? categories;
   String? phoneNumber;
-  String? address;
   String? appartment;
   String? description;
   bool? available;
+ List< Addresses>? addresses;
 
   ChefByCategoriesModel(
       {this.sId,
@@ -29,10 +32,9 @@ class ChefByCategoriesModel {
         this.profileImage,
         this.categories,
         this.phoneNumber,
-        this.address,
         this.appartment,
         this.description,
-        this.available});
+        this.available,this.addresses});
 
   ChefByCategoriesModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -52,51 +54,16 @@ class ChefByCategoriesModel {
       });
     }
     phoneNumber = json['phoneNumber'];
-    address = json['address'];
     appartment = json['appartment'];
     description = json['description'];
     available = json['available'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['fullName'] = this.fullName;
-    data['password'] = this.password;
-    data['email'] = this.email;
-    data['role'] = this.role;
-    data['isVerify'] = this.isVerify;
-    data['createdAt'] = this.createdAt;
-    data['__v'] = this.iV;
-    data['refreshToken'] = this.refreshToken;
-    data['profileImage'] = this.profileImage;
-    if (this.categories != null) {
-      data['categories'] = this.categories!.map((v) => v.toJson()).toList();
+    if (json['addresses'] != null) {
+      addresses = <Addresses>[];
+      json['addresses'].forEach((v) {
+        addresses!.add(new Addresses.fromJson(v));
+      });
     }
-    data['phoneNumber'] = this.phoneNumber;
-    data['address'] = this.address;
-    data['appartment'] = this.appartment;
-    data['description'] = this.description;
-    data['available'] = this.available;
-    return data;
   }
+
 }
 
-class Categories {
-  String? sId;
-  String? name;
-
-  Categories({this.sId, this.name});
-
-  Categories.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    name = json['name'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['name'] = this.name;
-    return data;
-  }
-}

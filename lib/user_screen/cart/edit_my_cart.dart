@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/Model/CartMealModel.dart';
 import 'package:home_chef/shared/components/components.dart';
@@ -46,7 +47,7 @@ class _EditeMyCartState extends State<EditeMyCart> {
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Cart',style: AppTextStyles.searchTextStyle.copyWith(color:Colors.white),),
+                    Text("Cart".tr,style: AppTextStyles.searchTextStyle.copyWith(color:Colors.white),),
                   ],
                 ), context: context,
                 leadingWidget: Builder(
@@ -61,7 +62,7 @@ class _EditeMyCartState extends State<EditeMyCart> {
                 childActionsLeftPortrait: GestureDetector(
                   onTap: () {
                     Navigator.pop(context);                  },
-                  child: Text("DONE",style:
+                  child: Text("DONE".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: Colors.green,
                     decoration: TextDecoration.underline,decorationColor: Colors.green,
                   ),),
@@ -69,7 +70,7 @@ class _EditeMyCartState extends State<EditeMyCart> {
                 childActionsLeftLandscape: GestureDetector(
                   onTap: () {
                     Navigator.pop(context);                  },
-                  child: Text("DONE",style:
+                  child: Text("DONE".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: Colors.green,
                     decoration: TextDecoration.underline,decorationColor: Colors.green,
                   ),),

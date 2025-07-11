@@ -82,6 +82,10 @@ class CartCubit extends Cubit<CartStates> {
         .toList();
     emit(OrderLoadingState());
     print("OrderLoadingState");
+    print(items);
+    print(type);
+    print(date);
+    print(time);
     await  DioHelper.postData(
         url: '/order',
         token: CacheHelper.getData(key: "accessToken"),
@@ -104,6 +108,7 @@ class CartCubit extends Cubit<CartStates> {
       items.clear();
       cartList.clear();
     }).catchError((error) {
+      print(error.toString());
       int statusCode = error.response?.statusCode ?? -1;
       print("OrderErrorState");
       emit(OrderErrorState(error));
