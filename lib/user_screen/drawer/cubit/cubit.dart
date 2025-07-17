@@ -35,61 +35,7 @@ class DrawerCubit extends Cubit<DrawerStates> {
     getCurrentLocation(context); // استدعاء جلب الموقع فور إنشاء الخريطة
   }
 
- //  Future<void> getCurrentLocation() async {
- //    bool serviceEnabled;
- //    LocationPermission permission;
- // emit(LocationLoadState());
- //    // تحقق من تفعيل خدمة الموقع
- //    serviceEnabled = await Geolocator.isLocationServiceEnabled();
- //    if (!serviceEnabled) {
- //      showToast(text: "الرجاء تفعيل الموقع", state: ToastStates.EROOR);
- //      return;
- //    }
- //
- //    // تحقق من الصلاحيات
- //    permission = await Geolocator.checkPermission();
- //    if (permission == LocationPermission.denied) {
- //      permission = await Geolocator.requestPermission();
- //      if (permission == LocationPermission.denied) {
- //        showToast(text: "تم رفض إذن الموقع", state: ToastStates.EROOR);
- //        return;
- //      }
- //    }
- //
- //    if (permission == LocationPermission.deniedForever) {
- //      showToast(text: "إذن الموقع مرفوض دائمًا", state: ToastStates.EROOR);
- //      return;
- //    }
- //
- //    // جلب الموقع
- //    Position position = await Geolocator.getCurrentPosition(
- //      desiredAccuracy: LocationAccuracy.high,
- //    );
- //
- //    selectedLocation = LatLng(position.latitude, position.longitude);
- //    emit(LocationUpdatedState());
- //
- //    // تحريك الكاميرا إلى الموقع الحالي
- //    if (mapController != null) {
- //      mapController!.animateCamera(
- //        CameraUpdate.newLatLngZoom(selectedLocation!, 14),
- //      );
- //    }
- //  }
- //
 
-
-
-
-
-
-
-
-
-
-
-
-// for put to update information profile
 
   Future<void> getCurrentLocation(BuildContext context) async {
     bool serviceEnabled;
@@ -198,6 +144,7 @@ class DrawerCubit extends Cubit<DrawerStates> {
   final   String ?phoneNumber,
   final   String ?description,
   final   String ?profileImage,
+  final String ?role  ,
 //for address
   final   String ?address,
   final   String ?appartment,
@@ -208,25 +155,30 @@ class DrawerCubit extends Cubit<DrawerStates> {
     emit(PutUpdateProfileLoadingState());
     print("PutUpdateProfileLoadingState");
     Map<String, dynamic> data = {};
-    if (fullName!.isNotEmpty) data['fullName'] = fullName;
-    if (phoneNumber!.isNotEmpty) data['phoneNumber'] = phoneNumber;
-    if (description!.isNotEmpty) data['description'] = description;
-    if (image.isNotEmpty) data['profileImage'] = profileImage;
+    String roleUrl;
+    if (fullName != null && fullName.isNotEmpty) data['fullName'] = fullName;
+    if (phoneNumber != null && phoneNumber.isNotEmpty) data['phoneNumber'] = phoneNumber;
+    if (description != null && description.isNotEmpty) data['description'] = description;
+    if (profileImage != null && profileImage.isNotEmpty) data['profileImage'] = profileImage;
+    if(role=="delivery"){
+    roleUrl='/user/delivery';
+  }else{
+    roleUrl='/user';
+  }
+
     await  DioHelper.putData(
-      url: '/user',
+      url:roleUrl,
         token: CacheHelper.getData(key: "accessToken"),
         data: data
     ).then((value) {
       print("Response received");
       print("Data: ${value.data}");
-         // nameUser = value.data["fullName"] ?? '';
-         // imageProfile=value.data["profileImage"]??'';
-         // phoneNumberUser=value.data["phoneNumber"]??'';
-         // bioUser=value.data["description"]??'';
+
       print("PutUpdateProfileSuccessState");
       emit(PutUpdateProfileSuccessState(value.data));
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
+      print(error.toString());
+     // int statusCode = error.response?.statusCode ?? -1;
       print("PutUpdateProfileErrorState");
       emit(PutUpdateProfileErrorState(error));
     });
@@ -324,10 +276,10 @@ print(lat);
   }) async {
     emit(AddAddressLoadStateStates());
     print("AddAddressLoadStateStates");
-print(CacheHelper.getData(key: "id"));
-print(lat);
-print(lng);
-print(appartment);
+    print(CacheHelper.getData(key: "id"));
+    print(lat);
+    print(lng);
+    print(appartment);
     print(labelAs);
 
     await DioHelper.postData(
@@ -363,10 +315,11 @@ print(appartment);
   Future<void> getAddressForUserBYId() async {
     emit(GetAddressLoadStateStates());
     print("GetAddressLoadStateStates");
-
+print(CacheHelper.getData(key: "id"));
+print(CacheHelper.getData(key: "accessToken"));
     await  DioHelper.getData(
       url: '/user/${CacheHelper.getData(key: "id")}/addresses',
-      token: CacheHelper.getData(key: "accessToken"),
+     token: CacheHelper.getData(key:"accessToken"),
     ).then((value) {
       print(value.data);
 
@@ -377,7 +330,9 @@ print(appartment);
       print("GetAddressSucssessfullStateStates");
       emit(GetAddressSucssessfullStateStates());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
+     // int statusCode = error.response?.statusCode ?? -1;
+
+      print(error.toString());
       print("GetAddressErrorStateStates");
       emit(GetAddressErrorStateStates(error));
     });
@@ -545,13 +500,13 @@ print(appartment);
         token: CacheHelper.getData(key: "accessToken")
 
     ).then((value) {
-      print(value.data);
+      //print(value.data);
 
       print("DeletedOrderUserSucssessfullStateStates");
       emit(DeletedOrderUserSucssessfullStateStates());
     }).catchError((error) {
       print(error.toString());
-      int statusCode = error.response?.statusCode ?? -1;
+    //  int statusCode = error.response?.statusCode ?? -1;
       print("DeletedOrderUserErrorStateStates");
       emit(DeletedOrderUserErrorStateStates(error));
     });

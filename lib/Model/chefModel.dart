@@ -16,7 +16,7 @@ class ChefModel {
   String? description;
   bool? available;
   String? fcmToken;
-
+  //double ?depositThreshold;
   ChefModel(
       {this.sId,
         this.fullName,
@@ -34,7 +34,9 @@ class ChefModel {
         this.appartment,
         this.description,
         this.available,
-        this.fcmToken});
+        this.fcmToken,
+    //    this.depositThreshold
+      });
 
   ChefModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -54,6 +56,9 @@ class ChefModel {
     description = json['description'];
     available = json['available'];
     fcmToken = json['fcmToken'];
+    //depositThreshold = json['depositReceivers'];
+
+
   }
 
   Map<String, dynamic> toJson() {

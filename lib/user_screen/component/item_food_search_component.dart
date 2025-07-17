@@ -10,7 +10,9 @@ import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/food_details/foodDetails.dart';
 
 Widget popularItemSearchFood(
-    {required MealsByCategoriesModel food, required BuildContext context,required orientation,required chefName,required fromScreen}) {
+    {required MealsByCategoriesModel food,
+      required BuildContext context,required orientation,required chefName,
+      required fromScreen,required depositThreshold}) {
   return InkWell(
     onTap: () {
       navigateTo(context: context,widget: FoodDetails(
@@ -26,6 +28,7 @@ Widget popularItemSearchFood(
         photos:food.photos,
         pickUp: food.pickUp,
         fromScreen: fromScreen,
+          depositThreshold:food.chefId!.depositThreshold!
 
       ));
 

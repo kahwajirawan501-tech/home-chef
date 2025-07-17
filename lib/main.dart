@@ -7,6 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:home_chef/Model/notification_model.dart';
+import 'package:home_chef/chef_p/cubit/cubit.dart';
+import 'package:home_chef/chef_p/deposit_receivers.dart';
 import 'package:home_chef/delivery/cubit/cubit.dart';
 import 'package:home_chef/delivery/home_delivery.dart';
 import 'package:home_chef/map.dart';
@@ -26,6 +28,7 @@ import 'package:home_chef/signin_login/sign_in_screen.dart';
 import 'package:home_chef/signin_login/verification_screen.dart';
 import 'package:home_chef/splash_screen/cubit/cubit.dart';
 import 'package:home_chef/splash_screen/splashScreen.dart';
+import 'package:home_chef/user_screen/cart/cartForDepositInHome.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/cart/my_cart.dart';
 import 'package:home_chef/user_screen/chef_view/chef_detail.dart';
@@ -159,6 +162,12 @@ class MyApp extends StatelessWidget {
           BlocProvider(
 
             create:(context) =>SettingCubit(),
+
+
+          ),
+          BlocProvider(
+
+            create:(context) =>DepositReceiversCubit(),
 
 
           ),

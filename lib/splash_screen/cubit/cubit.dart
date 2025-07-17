@@ -87,6 +87,7 @@ class SplashCubit extends Cubit<SplashStates> {
         imageProfile = chefModel!.profileImage ?? '';
         phoneNumberUser = chefModel!.phoneNumber ?? '';
         bioUser = chefModel!.description ?? '';
+      //  depositThreshold=chefModel!.depositThreshold?? 0;
       } else if (role == "user") {
         userModel = UserModel.fromJson(value.data);
         CacheHelper.saveData(key: "fullName", value: userModel!.fullName); // ✅ صحح هنا
@@ -96,6 +97,8 @@ class SplashCubit extends Cubit<SplashStates> {
       } else if (role == "delivery") {
         deliveryModel = DeliveryModel.fromJson(value.data);
         CacheHelper.saveData(key: "fullName", value: deliveryModel!.fullName); // ✅ صحح هنا
+        imageProfile = deliveryModel!.profileImage ?? '';
+        phoneNumberUser = deliveryModel!.phoneNumber ?? '';
       }
 
 

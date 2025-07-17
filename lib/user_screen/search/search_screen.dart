@@ -12,6 +12,7 @@ import 'package:home_chef/user_screen/chef_view/chef_detail.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/component/categories_component.dart';
 import 'package:home_chef/user_screen/component/suggestedChefComponent.dart';
+import 'package:home_chef/user_screen/filter/filter_screen.dart';
 import 'package:home_chef/user_screen/search/SearchHistoryManager.dart';
 import 'package:home_chef/user_screen/search/cubit/cubit.dart';
 import 'package:home_chef/user_screen/search/cubit/states.dart';
@@ -92,8 +93,27 @@ class _SearchScreenState extends State<SearchScreen> {
               // childActionsLeftPortrait:cart() ,
               // childActionsLeftLandscape:cart(onPressed: () {
               //   navigateTo(context: context,widget: MyCart());
-              // },width: 50.w,height: 50.h),
-              visibleRight: false),
+              // },width: 50.w,height: 50.h),,
+
+              childActionsRightPortrait: filter(onTap: () {
+
+                showDialog(
+                  barrierColor: HexColor("#646982").withOpacity(0.7),
+                  // <-- لون الخلفية الشفافة
+
+                  context: context,
+                  builder: (context) => const FilterScreen(),
+                );            },),//filter
+              childActionsRightLandscape:filter(onTap: () {
+
+                showDialog(
+                  barrierColor: HexColor("#646982").withOpacity(0.7),
+                  // <-- لون الخلفية الشفافة
+
+                  context: context,
+                  builder: (context) => const FilterScreen(),
+                );            },height: 50.h,width: 50.h),
+              visibleRight: true),
 
 
           body: Padding(
@@ -191,6 +211,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   address:SearchCubit.get(context).suggestedChefModel[index].address ,
                                   categories:SearchCubit.get(context).suggestedChefModel[index].categories,
                                   description:SearchCubit.get(context).suggestedChefModel[index].description ,
+                                  depositThreshold: SearchCubit.get(context).suggestedChefModel[index].depositThreshold,
                                 ),context: context);
                               }),
                               itemCount:SearchCubit.get(context).suggestedChefModel.length+1): Center(child: Padding(

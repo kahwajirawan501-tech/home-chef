@@ -20,7 +20,8 @@ import '../component/item_food_search_component.dart' show popularItemSearchFood
 
 class SearchScreenItemD extends StatefulWidget {
   final String searchKeyword;
-  const SearchScreenItemD({super.key, required this.searchKeyword});
+  final double?depositThreshold;
+  const SearchScreenItemD({super.key, required this.searchKeyword, this.depositThreshold});
 
   @override
   State<SearchScreenItemD> createState() => _SearchScreenItemDState();
@@ -72,27 +73,27 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
                         Navigator.pop(context);
                       },):Text("")
                   ),
-                  childActionsRightPortrait: filter(onTap: () {
-
-                    showDialog(
-                      barrierColor: HexColor("#646982").withOpacity(0.7),
-                      // <-- لون الخلفية الشفافة
-
-                      context: context,
-                      builder: (context) => const FilterScreen(),
-                    );            },),//filter
-                  childActionsRightLandscape:filter(onTap: () {
-
-                    showDialog(
-                      barrierColor: HexColor("#646982").withOpacity(0.7),
-                      // <-- لون الخلفية الشفافة
-
-                      context: context,
-                      builder: (context) => const FilterScreen(),
-                    );            },height: 50.h,width: 50.h) ,//filter
+                  // childActionsRightPortrait: filter(onTap: () {
+                  //
+                  //   showDialog(
+                  //     barrierColor: HexColor("#646982").withOpacity(0.7),
+                  //     // <-- لون الخلفية الشفافة
+                  //
+                  //     context: context,
+                  //     builder: (context) => const FilterScreen(),
+                  //   );            },),//filter
+                  // childActionsRightLandscape:filter(onTap: () {
+                  //
+                  //   showDialog(
+                  //     barrierColor: HexColor("#646982").withOpacity(0.7),
+                  //     // <-- لون الخلفية الشفافة
+                  //
+                  //     context: context,
+                  //     builder: (context) => const FilterScreen(),
+                  //   );            },height: 50.h,width: 50.h) ,//filter
                   // childActionsLeftPortrait:search() ,//search
                   // childActionsLeftLandscape:search(height: 50.h,width: 50.h), //search
-                  visibleRight: true),
+                  visibleRight: false),
 
               body: Padding(
                 padding:  EdgeInsets.symmetric(horizontal: 18.0.w),
@@ -113,7 +114,10 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
                              shrinkWrap: true,
                              physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
                              itemBuilder: (context, index) =>SizedBox(height: 8.h,),
-                             separatorBuilder: (context, index) =>popularItemSearchFood(food:SearchCubit.get(context).searchMeals[index],context: context,orientation: orientation, chefName: null,fromScreen:"SearchScreenItemD" ),
+                             separatorBuilder: (context, index) =>popularItemSearchFood
+                               (food:SearchCubit.get(context).searchMeals[index],context: context
+                                 ,orientation: orientation, chefName: null,
+                                 fromScreen:"SearchScreenItemD" ,depositThreshold: widget.depositThreshold),
                              itemCount: SearchCubit.get(context).searchMeals.length+1),
 
 

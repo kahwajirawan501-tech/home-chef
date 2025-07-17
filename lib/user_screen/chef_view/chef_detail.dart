@@ -25,8 +25,9 @@ class ChefDetails extends StatefulWidget {
   final String? description;
   final   List<Categories>? categories;
  final  address;
+ final int? depositThreshold;
 
-  const ChefDetails({super.key, this.fullName, this.profileImage, this.description, this.categories, this.address});
+  const ChefDetails({super.key, this.fullName, this.profileImage, this.description, this.categories, this.address, required this.depositThreshold});
 
   @override
   State<ChefDetails> createState() => _FooddetailsState();
@@ -59,7 +60,7 @@ class _FooddetailsState extends State<ChefDetails> {
             return true; // رجوع عادي
           } else {
             // الانتقال إلى السلة بدل الرجوع
-            navigateTo(context: context, widget: MyCart());
+            navigateTo(context: context, widget: MyCart(depositThreshold: widget.depositThreshold,));
             return false; // لا ترجع، لأننا انتقلنا يدويًا
           }
         },
@@ -82,7 +83,7 @@ class _FooddetailsState extends State<ChefDetails> {
                       Navigator.pop(context);
                     }
                     else{
-                     navigateTo(context: context, widget:MyCart());
+                     navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,));
                     }
                   },):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
         
@@ -91,7 +92,7 @@ class _FooddetailsState extends State<ChefDetails> {
                       Navigator.pop(context);
                     }
                     else{
-                      navigateTo(context: context, widget:MyCart());
+                      navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,));
                     }
         
                   },):Text("")
@@ -267,6 +268,7 @@ class _FooddetailsState extends State<ChefDetails> {
                                ,context: context,
                                orientation: orientation,
                                 chefName: widget.fullName,
+                               depositThreshold:widget.depositThreshold,
                              fromScreen: "ChefDetails"
                            ),
                        itemCount:ChefViewCubit.get(context).mealsByCategoriesChef.length+1),

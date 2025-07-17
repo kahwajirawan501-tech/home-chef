@@ -1,3 +1,4 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,6 +12,7 @@ import 'package:home_chef/user_screen/cart/continue.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
 import 'package:home_chef/user_screen/cart/edit_my_cart.dart';
+import 'package:home_chef/user_screen/cart/showDialog.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Address.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Component.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
@@ -19,7 +21,8 @@ import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
 
 class MyCart extends StatefulWidget {
-  const MyCart({super.key});
+  final int? depositThreshold;
+  const MyCart({super.key,  this.depositThreshold});
 
   @override
   State<MyCart> createState() => _MyCartState();
@@ -29,6 +32,7 @@ class _MyCartState extends State<MyCart> {
   AddressModel? selectedAddress;
   var date=TextEditingController();
   var hour=TextEditingController();
+  TimeOfDay? selectedTime;
 
   List<String>deliveryType=[
     "with_delivery",
@@ -38,6 +42,7 @@ class _MyCartState extends State<MyCart> {
     "direct",
     "Scheduled"
   ];
+
 
   int _selectedIndexDelivery=-1;
   int _selectedIndexState=-1;
@@ -63,7 +68,7 @@ class _MyCartState extends State<MyCart> {
           } else {
             // الانتقال إلى السلة بدل الرجوع
             navigateTo(context: context,widget: HomeScreen1());
-            CartCubit.get(context).cartList.clear();
+           CartCubit.get(context).cartList.clear();
             return false; // لا ترجع، لأننا انتقلنا يدويًا
           }
         },
@@ -117,7 +122,7 @@ class _MyCartState extends State<MyCart> {
                       // <-- لون الخلفية الشفافة
 
                       context: context,
-                      builder: (context) => Continue(),
+                      builder: (context) => Continue(depositThreshold: widget.depositThreshold,),
                     );              },
                   child: Text("Continue".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
@@ -264,17 +269,57 @@ class _MyCartState extends State<MyCart> {
 
                                         SizedBox(width: 8.w,),
                                         Expanded(
-                                          child: defaultTextFieldLog(
-                                            controller: hour,
-                                            type: TextInputType.emailAddress,
-                                            hint: "Hour".tr,
-                                            validate: (String? value) {
-                                              if (value!.isEmpty) {
-                                                return "hour must not be empty".tr;
-                                              }
+                                          child: GestureDetector(
+                                            onTap: () async {
+                                              final TimeOfDay? picked = await showTimePicker(
+                                                context: context,
+                                                initialTime: TimeOfDay.now(),
+                                                builder: (BuildContext context, Widget? child) {
+                                                  return Theme(
+                                                    data: Theme.of(context).copyWith(
+                                                      colorScheme: ColorScheme.light(
+                                                        primary: AppColor.primaryColor,        // لون الأزرار ودوائر التحديد (برتقالي)
+                                                        onPrimary: Colors.white,           // لون النص على الدائرة
+                                                        onSurface: AppColor.textColor1,
+                                                        secondary: AppColor.primaryColor,  // لون النص العام
+                                                      ),
+                                                      dialogBackgroundColor: AppColor.backgroundColor, // خلفية نافذة الساعة
+                                                      timePickerTheme: TimePickerThemeData(
+                                                        backgroundColor: Colors.white,
+                                                        hourMinuteColor: Colors.grey.shade200,
+                                                        hourMinuteTextColor: Colors.black87,
+                                                        dialHandColor: Color(0xFFFF6A00),
+                                                        dialBackgroundColor: Colors.grey.shade100,
+                                                        entryModeIconColor: Color(0xFFFF6A00),
 
-                                              return null;
-                                            },
+                                                      ),
+                                                    ),
+                                                    child: child!,
+                                                  );
+                                                },
+                                              );
+
+                                              if (picked != null) {
+                                                setState(() {
+                                                  selectedTime = picked;
+                                                  hour.text = picked.format(context);
+                                                });
+                                              }
+                                            }
+                                            ,
+                                            child: AbsorbPointer( // يمنع الكتابة اليدوية
+                                              child: defaultTextFieldLog(
+                                                controller: hour,
+                                                type: TextInputType.none,
+                                                hint: "Hour".tr,
+                                                validate: (String? value) {
+                                                  if (value == null || value.isEmpty) {
+                                                    return "hour must not be empty".tr;
+                                                  }
+                                                  return null;
+                                                },
+                                              ),
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -301,20 +346,8 @@ class _MyCartState extends State<MyCart> {
                                 });
                               },
                             ),
-                                  // defaultTextFieldLog(
-                                  //   controller: address,
-                                  //
-                                  //   type: TextInputType.emailAddress,
-                                  //   hint: "2118 Thornridge Cir. Syracusem",
-                                  //   validate: (String? value) {
-                                  //     if (value!.isEmpty) {
-                                  //       return "address must not be empty";
-                                  //     }
-                                  //
-                                  //     return null;
-                                  //   },
-                                  // ),
                                   SizedBox(height: 16.h,),
+
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
@@ -339,8 +372,8 @@ class _MyCartState extends State<MyCart> {
                                           showToast(text: "Please select the delivery method".tr, state: ToastStates.SUCCESS);
                                           return;
                                         }
-
-                                        if(_selectedIndexState==1){//حجز
+                                        if(_selectedIndexState==1&&
+                                            (widget.depositThreshold! >= CartCubit.get(context).returnTotalPriceForAllMeals())){//حجز
                               CartCubit.get(context).postOrderScheduled(
                                   type: "scheduled",
                                   date: date.text,
@@ -348,6 +381,11 @@ class _MyCartState extends State<MyCart> {
                                   address: selectedAddress!.id.toString(),
                                   deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
                                   );}
+                                        if(_selectedIndexState==1&&
+                                            (widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())){//حجز
+                                          showDepositModal(context,CartCubit.get(context).returnTotalPriceForAllMeals(),widget.depositThreshold!)   ;
+
+                                       }
                                         else if(_selectedIndexState==0){
                                           CartCubit.get(context).postOrderDirect(
                                             type: "direct",
@@ -356,7 +394,9 @@ class _MyCartState extends State<MyCart> {
                                           );
                                         }
                                       }
-                                    }, text: "Order".tr),
+                                    }, text:
+                                    ((widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())&&
+                                        _selectedIndexState==1)? "Continue".tr:"Order".tr),
                                   )
 
                                 ],

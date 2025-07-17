@@ -43,3 +43,35 @@ class OrderErrorState extends CartStates {
 
   OrderErrorState(this.error);
 }
+
+
+class DepositForOkyOrderLoadingState extends CartStates {}
+class DepositForOkySuccessState extends CartStates {
+
+}
+class DepositForOkyOrderErrorState extends CartStates {
+  var error;
+
+  DepositForOkyOrderErrorState(this.error);
+}
+
+
+class PostImageAsFileForDepositLoadStateStates extends CartStates {}
+class PostImageAsFileForDepositSuccessState extends CartStates {
+
+}
+class PostImageAsFileForDepositOrderErrorState extends CartStates {
+  var error;
+
+  PostImageAsFileForDepositOrderErrorState(this.error);
+}
+
+class PutImageForDepositLoadStateStates extends CartStates {}
+class PutImageForDepositSuccessState extends CartStates {
+
+}
+class PutImageForDepositOrderErrorState extends CartStates {
+  var error;
+
+  PutImageForDepositOrderErrorState(this.error);
+}

@@ -1,5 +1,5 @@
 List<String>offers=[
-  "Ready",
-  "PreOrder",
+  "with_delivery",
+  "without_delivery",
 
 ];

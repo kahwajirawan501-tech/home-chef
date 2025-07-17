@@ -11,7 +11,6 @@ import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/cart/continue.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
-import 'package:home_chef/user_screen/cart/depositScreen.dart';
 import 'package:home_chef/user_screen/cart/edit_my_cart.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Address.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Component.dart';
@@ -33,7 +32,7 @@ class _MyCartForDepositState extends State<MyCartForDeposit> {
   @override
   void initState() {
     super.initState();
-    CartCubit.get(context).getDepositOrderForOky();
+    CartCubit.get(context).getDepositOrderForPaymentReceiptRaised();
   }
   @override
   Widget build(BuildContext context) {

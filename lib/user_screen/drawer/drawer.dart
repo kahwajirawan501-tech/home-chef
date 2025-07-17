@@ -109,7 +109,7 @@ class DrawerScreen extends StatelessWidget {
                       ),
 
                       Visibility(
-                          visible:role=="user"||role=="chef",
+                          visible:role=="user"||role=="chef"||role=="delivery",
                         child: buildMenuItem(image: "assets/images/addresses.png",title: "Addresses".tr, onTap: () {
                           navigateTo(context: context,widget: MyAddress(),);
                         },isSubtitle: false,isTrailing: true,subtitle: ""),

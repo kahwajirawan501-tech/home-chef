@@ -72,7 +72,7 @@ class _MyAddressState extends State<MyAddress> {
                             itemCount:DrawerCubit.get(context).address.length,
                             itemBuilder: (context, index) =>buildMenuSection(
                                 items:[ buildMenuItemAddress(address: DrawerCubit.get(context).address[index],context: context
-                            )]) ,
+                            )]),
                             separatorBuilder: (context, index) =>SizedBox(height: 4.h,) ,
                           ),
                         ),
@@ -85,13 +85,23 @@ class _MyAddressState extends State<MyAddress> {
               ),
 
             ),
-            bottomNavigationBar:  Padding(
+            bottomNavigationBar:(CacheHelper.getData(key: "role")=="delivery" &&
+                DrawerCubit.get(context).address.length==0)
+          ?   Padding(
               padding: const EdgeInsets.all(16.0),
               child: button(onPressed: () {
+
                 navigateTo(widget: AddNewAddress(),context: context);
 
               }, text: "Add new address".tr),
-            ),
+            ):(CacheHelper.getData(key: "role")=="user")?Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: button(onPressed: () {
+
+                navigateTo(widget: AddNewAddress(),context: context);
+
+              }, text: "Add new address".tr),
+            ):SizedBox(),
           ),
           if (state is GetAddressLoadStateStates||state is DeleteAddressLoadStateStates)
             Container(

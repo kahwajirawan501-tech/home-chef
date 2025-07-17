@@ -7,11 +7,13 @@ import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/network/connectivity_cubit/cubit.dart';
 import 'package:home_chef/shared/network/connectivity_cubit/state.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/services/notification_service.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/splash_screen/cubit/cubit.dart';
 import 'package:home_chef/splash_screen/cubit/states.dart';
+import 'package:home_chef/user_screen/cart/cartForDepositInHome.dart';
 import 'package:home_chef/user_screen/cart/my_cart.dart';
 import 'package:home_chef/user_screen/chef_view/chef_detail.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
@@ -114,13 +116,13 @@ class _HomeScreen1State extends State<HomeScreen1> {
                     ),
 
                     childActionsLeftPortrait: cart(onPressed: () {
-                      navigateTo(context: context,widget: MyCart());
+                      navigateTo(context: context,widget: MyCartForDeposit());
                       // NotificationService().showTestNotification();
 
 
                     },),
                     childActionsLeftLandscape: cart(onPressed: () {
-                      navigateTo(context: context,widget: MyCart());
+                     navigateTo(context: context,widget: MyCartForDeposit());
                     },width: 50.w,height: 50.h),
                     visibleRight: false,
 
@@ -193,6 +195,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                                       address:LatLng(SplashCubit.get(context).chefByCategories[index].addresses![0].lat!, SplashCubit.get(context).chefByCategories[index].addresses![0].lng!),
                                       categories:SplashCubit.get(context).chefByCategories[index].categories,
                                       description:SplashCubit.get(context).chefByCategories[index].description ,
+                                      depositThreshold: SplashCubit.get(context).chefByCategories[index].depositThreshold,
                                     ),context: context);
                                   }),
                                   itemCount:SplashCubit.get(context).chefByCategories.length+1) ,

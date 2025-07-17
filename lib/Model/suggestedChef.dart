@@ -17,6 +17,7 @@ class SuggestedChefModel {
   String? appartment;
   String? description;
   bool? available;
+ int? depositThreshold;
 
   SuggestedChefModel(
       {this.sId,
@@ -34,7 +35,7 @@ class SuggestedChefModel {
         this.address,
         this.appartment,
         this.description,
-        this.available});
+        this.available,this.depositThreshold});
 
   SuggestedChefModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -58,6 +59,7 @@ class SuggestedChefModel {
     appartment = json['appartment'];
     description = json['description'];
     available = json['available'];
+    depositThreshold=json['depositThreshold'];
   }
 
   Map<String, dynamic> toJson() {

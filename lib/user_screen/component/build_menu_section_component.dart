@@ -4,12 +4,15 @@ import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 
 Widget buildMenuSection({required List<Widget> items}) {
-  return Card(
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-    elevation: 0.0,
-    color: AppColor.boxColorProfile,
-    child: Column(
-      children: items,
+  return GestureDetector(
+
+    child: Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+      elevation: 0.0,
+      color: AppColor.boxColorProfile,
+      child: Column(
+        children: items,
+      ),
     ),
   );
 }
@@ -22,6 +25,7 @@ Widget buildMenuItem(
     subtitle:isSubtitle? Text(subtitle, style: AppTextStyles.buttonTextStyle.copyWith(color:
     AppColor.textColorProfile,fontWeight: FontWeight.normal)):null,
     trailing:isTrailing?Icon(Icons.arrow_forward_ios, size: 16.sp):null,
+
 
     onTap: onTap,
   );

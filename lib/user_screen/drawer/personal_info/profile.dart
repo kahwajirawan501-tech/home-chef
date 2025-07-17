@@ -83,7 +83,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 rowImageAndText(image:"", title: CacheHelper.getData(key: "fullName"),
 
-                    subTitle: bioUser.toString()),
+                    subTitle:CacheHelper.getData(key: "role")=="user" ?bioUser.toString():" "),
 
                 SizedBox(height: 20.h,),
                 Expanded(

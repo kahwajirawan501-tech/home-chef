@@ -27,7 +27,8 @@ class FoodDetails extends StatefulWidget {
   final String? chefName;
   final String ?idMeals;
   final String fromScreen;
-  const FoodDetails({super.key, this.name, this.photos, this.price, this.pickUp, this.delivery, this.direct, this.notdirect, this.ingredients, this.details, this.chefName, this.idMeals, required this.fromScreen});
+  final int depositThreshold;
+  const FoodDetails({super.key, this.name, this.photos, this.price, this.pickUp, this.delivery, this.direct, this.notdirect, this.ingredients, this.details, this.chefName, this.idMeals, required this.fromScreen, required this.depositThreshold});
 
   @override
   State<FoodDetails> createState() => _FooddetailsState();
@@ -42,6 +43,10 @@ class _FooddetailsState extends State<FoodDetails> {
   void initState() {
     super.initState();
     totalPrice = widget.price!;
+    // if(CacheHelper.getData(key: "depositThreshold")==null){
+    //   CacheHelper.saveData(key: "depositThreshold", value: widget.depositThreshold);
+    //
+    // }
   }
 
   void _incrementQuantity() {
@@ -69,8 +74,8 @@ class _FooddetailsState extends State<FoodDetails> {
         if (state is CartSuccessState) {
           showToast(text: "The meal has been added to the cart.".tr, state: ToastStates.SUCCESS);
           if (widget.fromScreen == "SearchScreenItemD") {
-navigateTo(context: context,widget: MyCart());
-            navigateTo(context: context,widget: MyCart());
+navigateTo(context: context,widget: MyCart(depositThreshold: widget.depositThreshold,));
+            navigateTo(context: context,widget: MyCart(depositThreshold: widget.depositThreshold,));
         } else if (widget.fromScreen == "ChefDetails") {
 
             Navigator.pop(context);
@@ -103,7 +108,7 @@ navigateTo(context: context,widget: MyCart());
                           Navigator.pop(context);
                         }
                         else{
-                          navigateTo(context: context, widget:MyCart());
+                          navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,));
                         }
                       },):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
                         if(CartCubit.get(context).cartList.isEmpty)
@@ -111,7 +116,7 @@ navigateTo(context: context,widget: MyCart());
                           Navigator.pop(context);
                         }
                         else{
-                          navigateTo(context: context, widget:MyCart());
+                          navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,));
                         }
 
                       },):Text("")

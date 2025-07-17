@@ -56,7 +56,7 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
 
 
         else if(state is UpdateDeleteDepositReceiversErrorState){
-          showToast(text:"Personal information was not updated successfully.", state: ToastStates.EROOR);
+          showToast(text:"Deposit Receivers was not updated successfully.", state: ToastStates.EROOR);
 
         }
       },
@@ -155,8 +155,13 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
             ),
             bottomNavigationBar: Padding(
               padding: const EdgeInsets.all(16.0),
-              child: button(onPressed: () {
-DepositReceiversCubit.get(context).updateDepositReceivers();
+              child: button(
+                  onPressed: () {
+                    DepositReceiversCubit.get(context).updateDepositReceivers(
+    fullName: fullName.text,
+    method: method.text,
+    phoneNumber: phoneNumber.text
+);
               }, text: "Update".tr),
             ),
           ),

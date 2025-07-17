@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:home_chef/Model/history_order.dart';
 import 'package:home_chef/shared/components/components.dart';
@@ -86,13 +87,13 @@ Navigator.pop(context);
 
                 return Card(
                   color: AppColor.boxColors,
-                  margin: EdgeInsets.symmetric(vertical: 12,horizontal: 16),
+                  margin: EdgeInsets.symmetric(vertical: 12.h,horizontal: 16.w),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12),
 
                   ),
                   elevation: 1,
                   child: Padding(
-                    padding: EdgeInsets.all(16),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 16.h),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -114,7 +115,7 @@ Navigator.pop(context);
                                 fit: BoxFit.cover,
                               ),
                             ),
-                            SizedBox(width: 8),
+                            SizedBox(width: 8.w),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +125,7 @@ Navigator.pop(context);
                                     style: AppTextStyles.textFieldStyle.copyWith(
                                       fontWeight: FontWeight.bold,
                                       color: AppColor.textColorSearch,
-                                      fontSize: 14,
+                                      fontSize: 14.spMin,
                                     ),
                                   ),
                                   Text(
@@ -139,7 +140,7 @@ Navigator.pop(context);
                             )
                           ],
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: 12.h),
                         Text("The Rating:".tr, style: AppTextStyles.textFieldStyle.copyWith(
                             fontWeight: FontWeight.bold,
                             color: AppColor.textColorSearch)),
@@ -150,7 +151,7 @@ Navigator.pop(context);
                           allowHalfRating: true,
                           itemSize: 24,
                           itemCount: 5,
-                          itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
+                          itemPadding: EdgeInsets.symmetric(horizontal: 4.0.w),
                           itemBuilder: (context, _) => Icon(Icons.star, color: AppColor.primaryColor),
                           onRatingUpdate: (rating) {
                             setState(() {
@@ -158,7 +159,7 @@ Navigator.pop(context);
                             });
                           },
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: 12.h),
                         TextField(
                           maxLines: 3,
 
@@ -186,7 +187,7 @@ Navigator.pop(context);
             ),
 
             bottomNavigationBar: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding:  EdgeInsets.symmetric(horizontal: 16.0.h,vertical: 16.0.w),
               child: button(
                   onPressed: () {
                     print(ratings); // يمكنك إرسالها إلى API هنا

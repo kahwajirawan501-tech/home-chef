@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/network/local/local_controller.dart';
@@ -51,24 +52,22 @@ class _LanguageState extends State<Language> {
             child:  SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding:  EdgeInsets.symmetric(horizontal: 12.w,vertical:12.h ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
                     Box(
-                      borderRadius: BorderRadius.circular(12),
-                      height: 80,
+                      borderRadius: BorderRadius.circular(12.r),
+                      height: 80.h,
                       widget:Padding(
-                        padding: const EdgeInsets.only(left: 12,top:12,bottom:12 ),
+                        padding:  EdgeInsets.symmetric(horizontal: 12.w,vertical:12.h ),
                         child: Row(
                           children: [
                             Image.asset("assets/images/Arabic.png"),
-                            const SizedBox(width: 12,),
-                            Text("Arabic".tr,style: TextStyle(
-
-                            ),),
+                             SizedBox(width: 12.w,),
+                            Text("Arabic".tr,style:  AppTextStyles.textFieldStyle.copyWith(fontWeight: FontWeight.bold),),
                             Spacer(),
 
                             Radio(
@@ -86,19 +85,16 @@ class _LanguageState extends State<Language> {
                           ],
                         ),
                       ),),
-                    const SizedBox(height: 12,),
                     Box(
-                      borderRadius: BorderRadius.circular(12),
-                      height: 80,
+                      borderRadius: BorderRadius.circular(12.r),
+                      height: 80.h,
                       widget:Padding(
-                        padding: const EdgeInsets.only(left: 12,top: 12,bottom:12 ),
+                        padding:  EdgeInsets.symmetric(horizontal: 12.w,vertical:12.h ),
                         child: Row(
                           children: [
                             Image.asset("assets/images/English.png"),
-                            const SizedBox(width: 12,),
-                            Text("English".tr,style: TextStyle(
-
-                            ),),
+                             SizedBox(width: 12.w,),
+                            Text("English".tr,style: AppTextStyles.textFieldStyle.copyWith(fontWeight: FontWeight.bold),),
                             Spacer(),
                             Radio(
                               activeColor: AppColor.primaryColor,
@@ -129,7 +125,7 @@ class _LanguageState extends State<Language> {
       ) ,
       bottomNavigationBar: Padding(
 
-        padding: const EdgeInsets.all(16.0),
+        padding:  EdgeInsets.symmetric(horizontal: 16.0.w,vertical: 16.0.h),
 
         child:button(
 

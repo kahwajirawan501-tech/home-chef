@@ -448,7 +448,7 @@ Widget buttonSheet({
         child: Text(
           text,
           style: TextStyle(
-            fontSize: fontSize ?? 12.sp,
+            fontSize: fontSize ?? 12.spMin,
             fontWeight: FontWeight.w500,
           ),
         ),

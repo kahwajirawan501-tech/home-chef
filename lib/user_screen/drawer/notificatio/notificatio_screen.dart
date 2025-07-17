@@ -62,7 +62,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   children: [
                      if(DrawerCubit.get(context).notification.isNotEmpty)
                     _buildNotificationCard(notification, index),
-                    Container(width:double.infinity ,height: 1.5,color:Colors.grey.shade200,),
+                    Container(width:double.infinity ,height: 1.5.h,color:Colors.grey.shade200,),
 
                     if(DrawerCubit.get(context).notification.isEmpty)
                       Center(child: Text("There are no notifications yet.".tr),)

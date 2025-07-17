@@ -53,7 +53,8 @@ class _EditeProfileState extends State<EditeProfile> {
             profileImage: DrawerCubit.get(context).image,
              fullName: fullName.text,
             phoneNumber: number.text,
-            description: bio.text
+            description: bio.text,
+              role: CacheHelper.getData(key: "role")
           );
         }
         else if(state is PostFileErrorStateStates){
@@ -167,44 +168,58 @@ class _EditeProfileState extends State<EditeProfile> {
                       },
                     ),
                     SizedBox(height: 16.h,),
-                    Text(
-                        "Bio".tr,
+                    Visibility(
+                      visible: CacheHelper.getData(key: "role")=="user" ,
+                      child: Text(
+                          "Bio".tr,
 
-                        style:AppTextStyles.textFieldStyle ),
-                    SizedBox(height: 16.h,),
-                    defaultTextFieldLog(
-                      controller: bio,
-                      type: TextInputType.text,
-                      hint: "I love ...".tr,
-                      validate: (String? value) {
-                        if (value!.isEmpty) {
-                          return "Bio must not be empty".tr;
-                        }
-
-                        return null;
-                      },
+                          style:AppTextStyles.textFieldStyle ),
                     ),
-                    SizedBox(height: 60.h,),
-                    button(onPressed: () {
-                      if(image!=null) {
-                        DrawerCubit.get(context).postImageAsFile(image!);
-                      }
-                      else{
-                        DrawerCubit.get(context).putToUpdateInformationProfile(
-                          fullName: fullName.text,
-                          description: bio.text,
-                          phoneNumber:number.text,
-                        );
+                    Visibility(
+                        visible: CacheHelper.getData(key: "role")=="user" ,
 
-                      }
+                        child: SizedBox(height: 16.h,)),
+                    Visibility(
+                      visible: CacheHelper.getData(key: "role")=="user" ,
 
-                    }, text: "Save".tr),
-                    SizedBox(height: 16.h,),
+                      child: defaultTextFieldLog(
+                        controller: bio,
+                        type: TextInputType.text,
+                        hint: "I love ...".tr,
+                        validate: (String? value) {
+                          if (value!.isEmpty) {
+                            return "Bio must not be empty".tr;
+                          }
+
+                          return null;
+                        },
+                      ),
+                    ),
+
 
                   ],
 
                 ),
               ),
+            ),
+            bottomNavigationBar:  Padding(
+              padding: const EdgeInsets.all(16.0),
+              child:button(onPressed: () {
+                if(image!=null) {
+                  DrawerCubit.get(context).postImageAsFile(image!);
+                }
+
+                else{
+                  DrawerCubit.get(context).putToUpdateInformationProfile(
+                      fullName: fullName.text,
+                      description: bio.text,
+                      phoneNumber:number.text,
+                      role: CacheHelper.getData(key: "role")
+                  );
+
+                }
+
+              }, text: "Save".tr),
             ),
           ),
           if (state is PostFileLoadStateStates||state is PutUpdateProfileLoadingState)

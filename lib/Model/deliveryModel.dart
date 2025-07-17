@@ -10,7 +10,8 @@ class DeliveryModel {
   int? iV;
   String? refreshToken;
   bool? available;
-
+  String? phoneNumber;
+  String? profileImage;
   DeliveryModel(
       {this.sId,
         this.fullName,
@@ -21,6 +22,8 @@ class DeliveryModel {
         this.categories,
         this.createdAt,
         this.iV,
+        this.phoneNumber,
+        this.profileImage,
         this.refreshToken,
         this.available});
 
@@ -31,7 +34,8 @@ class DeliveryModel {
     email = json['email'];
     role = json['role'];
     isVerify = json['isVerify'];
-
+    phoneNumber = json['phoneNumber'];
+    profileImage = json['profileImage'];
     createdAt = json['createdAt'];
     iV = json['__v'];
     refreshToken = json['refreshToken'];

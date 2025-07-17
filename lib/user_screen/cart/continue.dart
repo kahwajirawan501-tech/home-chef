@@ -6,13 +6,15 @@ import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/user_screen/cart/showDialog.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Address.dart';
 import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 
 import 'cubit/cubit.dart' show CartCubit;
 
 class Continue extends StatefulWidget {
-  const Continue({super.key});
+  final int? depositThreshold;
+  const Continue({super.key, this.depositThreshold});
 
   @override
   State<Continue> createState() => _ContinueState();
@@ -25,38 +27,40 @@ class _ContinueState extends State<Continue> {
   AddressModel? selectedAddress;
 
   List<String>deliveryType=[
-    "PickUp",
-    "delivery"
+    "with_delivery",
+    "without_delivery"
   ];
   List<String>stateType=[
     "direct",
-    "notdirect"
+    "Scheduled"
   ];
 
   int _selectedIndexDelivery=-1;
   int _selectedIndexState=-1;
+  var formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
 
-    return Padding(
-      padding:  EdgeInsets.symmetric(horizontal:32.w),
-      child: Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15.r),
-        ),
-        backgroundColor: AppColor.backgroundColor,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding:  EdgeInsets.symmetric(horizontal: 12.0.w,vertical: 12.0.h),
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15.r),
+      ),
+      backgroundColor: AppColor.backgroundColor,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding:  EdgeInsets.symmetric(horizontal: 12.0.w,vertical: 16.0.h),
+          child: Form(
+            key: formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
+                    Spacer(),
                     Container(
                       width: 40.w,
                       height: 40.h,
@@ -94,7 +98,7 @@ class _ContinueState extends State<Continue> {
                   ),
                 ),
                 SizedBox(height: 16.h,),
-                Text("State", style: AppTextStyles.buttonTextStyle.copyWith
+                Text("State".tr, style: AppTextStyles.buttonTextStyle.copyWith
                   (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                 SizedBox(height: 16.h,),
                 SizedBox(
@@ -126,15 +130,50 @@ class _ContinueState extends State<Continue> {
                           controller: date,
                           type: TextInputType.text,
                           hint: "Date".tr,
+                          enabled: false,
+                          onTap: () async {
+                            DateTime? pickedDate = await showDatePicker(
+                              builder: (context, child) {
+                                return Theme(
+                                  data: Theme.of(context).copyWith(
+                                    colorScheme: ColorScheme.light(
+                                      primary: AppColor.primaryColor, // اللون الأساسي (لون العنوان و الدوائر المختارة)
+                                      onPrimary: Colors.white, // لون النص داخل الدائرة المختارة
+                                      onSurface: Colors.black, // لون النص العادي
+                                    ),
+                                    textButtonTheme: TextButtonThemeData(
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: AppColor.primaryColor, // لون أزرار CANCEL و OK
+                                      ),
+                                    ),
+                                  ),
+                                  child: child!,
+                                );
+                              },
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime.now(), // لا يسمح بالتاريخ قبل اليوم
+                              lastDate: DateTime(2100),
+                            );
+
+                            if (pickedDate != null) {
+                              // تحويل التاريخ إلى نص بصيغة yyyy-MM-dd
+                              String formattedDate = "${pickedDate.year.toString().padLeft(4, '0')}"
+                                  "-${pickedDate.month.toString().padLeft(2, '0')}"
+                                  "-${pickedDate.day.toString().padLeft(2, '0')}";
+
+                              date.text = formattedDate;
+                            }
+                          },
                           validate: (String? value) {
                             if (value!.isEmpty) {
                               return "date must not be empty".tr;
                             }
-
                             return null;
                           },
                         ),
                       ),
+
                       SizedBox(width: 8.w,),
                       Expanded(
                         child: defaultTextFieldLog(
@@ -175,6 +214,7 @@ class _ContinueState extends State<Continue> {
                   },
                 ),
                 SizedBox(height: 16.h,),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -189,9 +229,43 @@ class _ContinueState extends State<Continue> {
                 Padding(
                   padding: const EdgeInsets.symmetric( horizontal: 16),
                   child: button(onPressed: () {
+                    if(formKey.currentState!.validate()){
+                      if (_selectedIndexState == -1) {
+                        showToast(text: "Please select the delivery method".tr, state: ToastStates.SUCCESS);
+                        return;
+                      }
 
-                  }, text: "Order".tr),
+                      if (_selectedIndexDelivery == -1) {
+                        showToast(text: "Please select the delivery method".tr, state: ToastStates.SUCCESS);
+                        return;
+                      }
+                      if(_selectedIndexState==1&&
+                          (widget.depositThreshold! >= CartCubit.get(context).returnTotalPriceForAllMeals())){//حجز
+                        CartCubit.get(context).postOrderScheduled(
+                          type: "scheduled",
+                          date: date.text,
+                          time: hour.text,
+                          address: selectedAddress!.id.toString(),
+                          deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                        );}
+                      if(_selectedIndexState==1&&
+                          (widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())){//حجز
+                        showDepositModal(context,CartCubit.get(context).returnTotalPriceForAllMeals(),widget.depositThreshold!)   ;
+
+                      }
+                      else if(_selectedIndexState==0){
+                        CartCubit.get(context).postOrderDirect(
+                          type: "direct",
+                          address: selectedAddress!.id.toString(),
+                          deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                        );
+                      }
+                    }
+                  }, text:
+                  ((widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())&&
+                      _selectedIndexState==1)? "Continue".tr:"Order".tr),
                 )
+
 
               ],
             ),
@@ -206,14 +280,17 @@ class _ContinueState extends State<Continue> {
         right: Directionality.of(context) == TextDirection.rtl ? 10.0 .w: 0.0.w, // Arabic (RTL)
         left: Directionality.of(context) == TextDirection.ltr ? 10.0.w : 0.0.w,
       ),
-      padding:  EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      padding:  EdgeInsets.symmetric(horizontal: 16.w,),
       decoration: BoxDecoration(
 
         color: isSelected ? AppColor.primaryColor : AppColor.boxColors,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: HexColor("#D9D9D9")),
       ),
-      child: Text(label, style: AppTextStyles.bodyTextStyle.copyWith(color:isSelected?AppColor.backgroundColor: AppColor.textColor1)),
+      child: Center(
+        child: Text(label, style: AppTextStyles.bodyTextStyle.
+        copyWith(color:isSelected?AppColor.backgroundColor: AppColor.textColor1)),
+      ),
     );}
 
 }
