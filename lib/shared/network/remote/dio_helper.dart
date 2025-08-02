@@ -4,7 +4,7 @@ class DioHelper{
   static init(){
     dio=Dio(
         BaseOptions(
-          baseUrl: 'http://192.168.43.142:3000/',//url project
+          baseUrl: 'http://192.168.1.104:3000/',//url project
 
           receiveDataWhenStatusError: true,
 
@@ -26,23 +26,23 @@ class DioHelper{
     return await dio.get(url,queryParameters:query,);
   }
 
-
-  static Future<Response> postData(
-      {required String url,
-        query,
-        required Map<String,dynamic>data,
-       // String lang ='en',
-       String?  token,
-      }) async {
-
-    dio.options.headers={
-
-      'Accept':'application/json',
-      "Authorization":"Bearer $token",
+  static Future<Response> postData({
+    required String url,
+    query,
+    required dynamic data, // <-- بدّل من Map إلى dynamic
+    String? token,
+  }) async {
+    dio.options.headers = {
+      'Accept': 'application/json',
+      'Authorization': 'Bearer $token',
+      // 🔥 الذكاء هنا: إذا كانت data من نوع FormData، غير نوع الـ Content-Type تلقائيًا
+      if (data is FormData)
+        'Content-Type': 'multipart/form-data'
+      else
+        'Content-Type': 'application/json',
     };
-    //Response response =await dio.post(url, queryParameters: query,data: data);
 
-    return dio.post(url, queryParameters: query,data: data);
+    return dio.post(url, queryParameters: query, data: data);
   }
 
 
@@ -190,6 +190,19 @@ return dio.patch(url,data: data);
     };
 
     return dio.put(url, queryParameters: query);
+  }
+  static Future<Response> putDataWithFormData({
+    required String url,
+    query,
+    required FormData data,
+    String? token,
+  }) async {
+    dio.options.headers = {
+      'Accept': 'application/json',
+      'Authorization': "Bearer $token",
+    };
+
+    return dio.put(url, queryParameters: query, data: data);
   }
 
 }

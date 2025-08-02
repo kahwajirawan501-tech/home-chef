@@ -36,7 +36,7 @@ dependencies:
   hexcolor:
   bloc:
   flutter_bloc:
-  dio:
+  dio: ^5.4.0
   conditional_builder_null_safety:
   shared_preferences:
   smooth_page_indicator:
@@ -64,6 +64,10 @@ dependencies:
   location:
   socket_io_client:
   connectivity_plus:
+  fl_chart:
+  dotted_border: ^2.1.0
+
+
 dev_dependencies:
   build_runner:
   hive_generator:

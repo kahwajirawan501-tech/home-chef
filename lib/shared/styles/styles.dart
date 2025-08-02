@@ -59,4 +59,16 @@ class AppTextStyles {
     fontFamily: 'Sen',
     color: AppColor.textColorSearch,
   );
+  static  TextStyle textButtonTextStyle = TextStyle(
+    fontSize: 14,
+    fontFamily: 'Sen',
+    fontWeight:FontWeight.w400,
+    color:AppColor.primaryColor ,
+  );
+  static  TextStyle titleTextStyle = TextStyle(
+    fontSize: 17,
+    fontFamily: 'Sen',
+    fontWeight:FontWeight.w400,
+    color:AppColor.textColor1 ,
+  );
 }
