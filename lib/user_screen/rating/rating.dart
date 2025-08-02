@@ -48,7 +48,7 @@ class _MealRatingScreenState extends State<MealRatingScreen> {
          Navigator.pop(context)  ;
         }
         if(state is postRatingErrorStateStates){
-          showToast(text: "An error occurred during the rating.".tr, state: ToastStates.SUCCESS);
+          showToast(text: state.message, state: ToastStates.SUCCESS);
         }
       },
       builder: (context, state) => Stack(
@@ -193,7 +193,7 @@ Navigator.pop(context);
                     print(ratings); // يمكنك إرسالها إلى API هنا
                     DrawerCubit.get(context).postRating(ratings: ratings);
                     // مثال:
-                    /*
+              /*
             [
           {
             "mealID": "6807af64a0c58699c44831c0",

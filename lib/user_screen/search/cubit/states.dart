@@ -18,9 +18,9 @@ class SuggestedChefSuccessState extends SearchStates {
 
 }
 class SuggestedChefErrorState extends SearchStates {
-  var error;
+  String message;
 
-  SuggestedChefErrorState(this.error);
+  SuggestedChefErrorState(this.message);
 }
 
 
@@ -30,7 +30,7 @@ class SearchChefOrDishesSuccessState extends SearchStates {
 
 }
 class SearchChefOrDishesErrorState extends SearchStates {
-  var error;
+  String error;
 
   SearchChefOrDishesErrorState(this.error);
 }

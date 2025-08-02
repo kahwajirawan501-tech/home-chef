@@ -61,10 +61,13 @@ class SplashCubit extends Cubit<SplashStates> {
      print("GetCategoriesSuccessState");
     }
     ).catchError((error){
-      // int statusCode = error.response?.statusCode ?? -1;
-      print("GetCategoriesErrorState");
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("GetCategoriesErrorState");
       print(error.toString());
-      emit(GetCategoriesErrorState(error));
+      emit(GetCategoriesErrorState(message));
     });
   }
 
@@ -108,15 +111,13 @@ class SplashCubit extends Cubit<SplashStates> {
       print(error.toString());
       print("PostFileErrorStateStates");
 
-      int statusCode = -1;
-      String errorMessage = "خطأ غير متوقع";
-      print(errorMessage);
-      if (error is DioError) {
-        statusCode = error.response?.statusCode ?? -1;
-        errorMessage = error.response?.data['message'] ?? "حدث خطأ أثناء رفع الملف";
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
       }
 
-      emit(UserInformationByIdErrorState(statusCode));
+      emit(UserInformationByIdErrorState(message));
     });
 
   }
@@ -139,10 +140,13 @@ class SplashCubit extends Cubit<SplashStates> {
       print("GetChefByCategoriesSuccessState");
       emit(GetChefByCategoriesSuccessState());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print(statusCode);
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
       print("GetChefByCategoriesErrorState");
-      emit(GetChefByCategoriesErrorState(error));
+      emit(GetChefByCategoriesErrorState(message));
     });
   }
 

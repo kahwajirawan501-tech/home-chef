@@ -10,18 +10,6 @@ class DepositReceiversCubit extends Cubit<DepositReceiversStates> {
 
   static DepositReceiversCubit get(context) => BlocProvider.of(context);
 
-  final List<Map<String, String>> value = [
-    {
-      "fullName": "نور احمد نفيسة",
-      "method": "الهرم",
-      "phoneNumber": "0987526374"
-    },
-    {
-      "fullName": "نور احمد نفيسة",
-      "method": "الفؤاد",
-      "phoneNumber": "0937308092"
-    }
-  ];
 
    List<DepositReceivers> deposit=[];
 
@@ -34,8 +22,9 @@ class DepositReceiversCubit extends Cubit<DepositReceiversStates> {
     print("DepositReceiversLoadingState");
 
     await  DioHelper.getData(
-        url: '',
+        url: '/user/deposit-receivers',
         token:
+        //"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MDdhZjY0YTBjNTg2OTljNDQ4MzFjMCIsImZ1bGxOYW1lIjoiTm91cnIgTmEiLCJlbWFpbCI6Im5vdXJuYWZpc2FoMjJAZ21haWwuY29tIiwicm9sZSI6ImNoZWYiLCJpYXQiOjE3NTI4NDAzMDIsImV4cCI6MTc1MjkyNjcwMn0.m3FDo8RlBJmTo8JIC-4LCdPsH2iHEs_lFyuKDXap38g"
         CacheHelper.getData(key: "accessToken")
     ).then((value) {
       print(value.data);
@@ -49,25 +38,27 @@ class DepositReceiversCubit extends Cubit<DepositReceiversStates> {
     }).catchError((error) {
       print(error.toString());
       //int statusCode = error.response?.statusCode ?? -1;
+      print(error.toString());
       print("DepositReceiversErrorState");
       emit(GetDepositReceiversErrorState(error));
     });
   }
 
   Future<void> updateDepositReceivers(
-      {required String fullName,required String method,required String phoneNumber}) async {
+      {required String fullName,required String method,required String phoneNumber,required String idDeposit}) async {
     emit(UpdateDepositReceiversLoadingState());
     print("UpdateDepositReceiversLoadingState");
 
-    await  DioHelper.postData(
-        url: '',
+    await  DioHelper.putData(
+        url: '/user/deposit-receivers/${idDeposit}',
         token:
+        //"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MDdhZjY0YTBjNTg2OTljNDQ4MzFjMCIsImZ1bGxOYW1lIjoiTm91cnIgTmEiLCJlbWFpbCI6Im5vdXJuYWZpc2FoMjJAZ21haWwuY29tIiwicm9sZSI6ImNoZWYiLCJpYXQiOjE3NTI4NDAzMDIsImV4cCI6MTc1MjkyNjcwMn0.m3FDo8RlBJmTo8JIC-4LCdPsH2iHEs_lFyuKDXap38g"
         CacheHelper.getData(key: "accessToken"),
         data: {
 
             "fullName": fullName,
             "method": method,
-            "phoneNumber":phoneNumber
+            "contactNumber":phoneNumber
 
     }
 
@@ -89,8 +80,9 @@ class DepositReceiversCubit extends Cubit<DepositReceiversStates> {
     print("DeleteDepositReceiversLoadingState");
 
     await  DioHelper.deletePost(
-        url: '',
+        url: '/user/deposit-receivers/${idDeposit}',
         token:
+        //"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MDdhZjY0YTBjNTg2OTljNDQ4MzFjMCIsImZ1bGxOYW1lIjoiTm91cnIgTmEiLCJlbWFpbCI6Im5vdXJuYWZpc2FoMjJAZ21haWwuY29tIiwicm9sZSI6ImNoZWYiLCJpYXQiOjE3NTI4NDAzMDIsImV4cCI6MTc1MjkyNjcwMn0.m3FDo8RlBJmTo8JIC-4LCdPsH2iHEs_lFyuKDXap38g"
         CacheHelper.getData(key: "accessToken"),
     ).then((value) {
       print(value.data);
@@ -105,20 +97,23 @@ class DepositReceiversCubit extends Cubit<DepositReceiversStates> {
     });
   }
 
-  Future<void> AddDepositReceivers( {required String fullName,required String method,required String phoneNumber}) async {
+  Future<void> AddDepositReceivers(
+      {required String fullName,required String method,required String phoneNumber}) async {
     emit(AddDepositReceiversLoadingState());
     print("AddDepositReceiversLoadingState");
 
     await  DioHelper.postData(
-        url: '/user/${CacheHelper.getData(key: "id")}/deposit-receivers',
+        url: '/user/deposit-receivers',
         token:
+        //"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MDdhZjY0YTBjNTg2OTljNDQ4MzFjMCIsImZ1bGxOYW1lIjoiTm91cnIgTmEiLCJlbWFpbCI6Im5vdXJuYWZpc2FoMjJAZ21haWwuY29tIiwicm9sZSI6ImNoZWYiLCJpYXQiOjE3NTI4NDAzMDIsImV4cCI6MTc1MjkyNjcwMn0.m3FDo8RlBJmTo8JIC-4LCdPsH2iHEs_lFyuKDXap38g"
 
-        CacheHelper.getData(key: "accessToken"),data:
+        CacheHelper.getData(key: "accessToken")
+        ,data:
       {
 
         "fullName": fullName,
         "method": method,
-        "phoneNumber":phoneNumber
+        "contactNumber":phoneNumber
 
 
 

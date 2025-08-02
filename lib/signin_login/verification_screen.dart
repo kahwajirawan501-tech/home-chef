@@ -33,7 +33,6 @@ class _VerificationState extends State<Verification> {
       listener: (context, state) {
         if (state is SignINConformationSuccessState) //نجاح او فشل التسجيل
             {
-          if (state.value == 201) {
 
             CacheHelper.saveData(key: 'accessToken', value: state.signInModel.accessToken);
             CacheHelper.saveData(key: 'refreshToken', value: state.signInModel.refreshToken);
@@ -46,12 +45,12 @@ class _VerificationState extends State<Verification> {
             navigateAndFinish(
                 context: context, widget:HomeScreen1 ());
 
-          }
+
         }
         if (state is SignINConformationErrorState) {
 
           showToast(
-              text: "invalid email or password".tr, state: ToastStates.EROOR);
+              text: state.message, state: ToastStates.EROOR);
         }
       },
       builder:

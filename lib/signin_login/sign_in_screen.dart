@@ -30,15 +30,15 @@ class _SignInScreenState extends State<SignInScreen> {
         listener: (context, state) {
           if (state is SignINSuccessState) //نجاح او فشل التسجيل
               {
-            if (state.value == 201) {
+
 
               navigateTo(
                   context: context, widget:Verification (email: emailController.text,));
-            }
+
           }
           if (state is SignINErrorState) {
             showToast(
-                text: "invalid email or password".tr, state: ToastStates.SUCCESS);
+                text:state.messge, state: ToastStates.SUCCESS);
           }
         },
         builder: (context, state) =>

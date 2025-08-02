@@ -54,9 +54,12 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
       print("ChefSubmitPDFSuccessState");
       emit(ChefSubmitPDFSuccessState());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("ChefSubmitPDFErrorState");
-      emit(ChefSubmitPDFErrorState(error));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("ChefSubmitPDFErrorState");
+      emit(ChefSubmitPDFErrorState(message));
     });
   }
 
@@ -96,10 +99,13 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
       print("ChefSubmitSuccessState");
       emit(ChefSubmitSuccessState());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("ChefSubmitErrorState");
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("ChefSubmitErrorState");
       print(error.toString());
-      emit(ChefSubmitErrorState(error));
+      emit(ChefSubmitErrorState(message));
     });
   }
 

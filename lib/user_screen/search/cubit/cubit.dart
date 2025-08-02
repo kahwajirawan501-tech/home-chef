@@ -12,7 +12,7 @@ class SearchCubit extends Cubit<SearchStates> {
 
   List<SuggestedChefModel> suggestedChefModel = [];
   // for get chefs by categories
-  Future<void> getChefsByCategories() async {
+  Future<void> getChefsSuggested() async {
     emit(SuggestedChefLoadingState());
     print("SuggestedChefLoadingState");
     await  DioHelper.getData(
@@ -27,10 +27,13 @@ class SearchCubit extends Cubit<SearchStates> {
       print("SuggestedChefSuccessState");
       emit(SuggestedChefSuccessState());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print(statusCode);
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
       print("SuggestedChefErrorState");
-      emit(SuggestedChefErrorState(error));
+      emit(SuggestedChefErrorState(message));
     });
   }
 
@@ -52,10 +55,13 @@ class SearchCubit extends Cubit<SearchStates> {
       print("SearchChefOrDishesSuccessState");
       emit(SearchChefOrDishesSuccessState());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print(statusCode);
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
       print("SearchChefOrDishesErrorState");
-      emit(SearchChefOrDishesErrorState(error));
+      emit(SearchChefOrDishesErrorState(message));
     });
   }
 

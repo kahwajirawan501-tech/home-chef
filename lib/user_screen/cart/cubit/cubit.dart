@@ -70,11 +70,116 @@ class CartCubit extends Cubit<CartStates> {
     required String time,
     required String address,
     required String deliveryMethod,
-
-
-
   })
   async {
+
+    List<Map<String, dynamic>> items = cartList
+        .where((meal) => meal.idMeals != null && meal.quantity != null)
+        .map((meal) => {
+      "meal": meal.idMeals!,
+      "quantity": meal.quantity!,
+      "note":meal.note
+    })
+        .toList();
+
+    emit(OrderLoadingState());
+    print("OrderLoadingState");
+
+    await  DioHelper.postData(
+        url: '/order',
+        token: CacheHelper.getData(key: "accessToken"),
+
+        data: {
+          "type":type,
+          "date":date,
+          "addressId":address,
+          "time":time,
+          "deliveryMethod":deliveryMethod
+          ,"items":items
+
+        }
+    ).then((value) {
+
+
+      print("OrderSuccessState");
+      emit(OrderSuccessState());
+
+      items.clear();
+      cartList.clear();
+    }).catchError((error) {
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
+
+      int statusCode = error.response?.statusCode ?? -1;
+      print("OrderErrorState");
+      print(error.toString());
+      emit(OrderErrorState(message));
+    });
+
+  }
+  //api  In order to request a direct order
+  Future<void> postOrderDirect({
+    required String type,
+    required String address,
+    required String deliveryMethod,
+  })
+  async {
+
+    List<Map<String, dynamic>> items = cartList
+        .where((meal) => meal.idMeals != null && meal.quantity != null)
+        .map((meal) => {
+      "meal": meal.idMeals!.toString(),
+      "quantity": meal.quantity!,
+      "note":meal.note.toString()
+    })
+        .toList();
+
+
+    emit(OrderLoadingState());
+    print("OrderLoadingState");
+
+    await  DioHelper.postData(
+        url: '/order',
+        token: CacheHelper.getData(key: "accessToken"),
+        data: {
+          "type":type,
+           "addressId":address,
+          "deliveryMethod":deliveryMethod,
+          "items":items
+        }
+    ).then((value) {
+
+      print("OrderSuccessState");
+      emit(OrderSuccessState());
+      items.clear();
+      cartList.clear();
+
+    }).catchError((error) {
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
+
+      int statusCode = error.response?.statusCode ?? -1;
+      print("OrderErrorState");
+      print(error.toString());
+      emit(OrderErrorState(message));
+    });
+
+  }
+  //api  In order to request a scheduled order
+  Future<void> postOrderScheduledWithoutDelivery({
+    required String type,
+    required String date,
+    required String time,
+    required String deliveryMethod,
+  })
+  async {
+
     List<Map<String, dynamic>> items = cartList
         .where((meal) => meal.idMeals != null && meal.quantity != null)
         .map((meal) => {
@@ -85,21 +190,16 @@ class CartCubit extends Cubit<CartStates> {
         .toList();
     emit(OrderLoadingState());
     print("OrderLoadingState");
-    print(items);
-    print(type);
-    print(date);
-    print(time);
     await  DioHelper.postData(
         url: '/order',
         token: CacheHelper.getData(key: "accessToken"),
 
         data: {
-            "type": type,
-            "date": date,
-            "time": time,
-            "addressId": address,
-            "deliveryMethod": deliveryMethod,
-            "items": items,
+          "type":type,
+          "date":date,
+          "time":time,
+          "deliveryMethod":deliveryMethod,
+          "items":items
 
         }
     ).then((value) {
@@ -111,19 +211,26 @@ class CartCubit extends Cubit<CartStates> {
       items.clear();
       cartList.clear();
     }).catchError((error) {
-      print(error.toString());
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
+
       int statusCode = error.response?.statusCode ?? -1;
       print("OrderErrorState");
-      emit(OrderErrorState(error));
+      print(error.toString());
+      emit(OrderErrorState(message));
     });
+
   }
   //api  In order to request a direct order
-  Future<void> postOrderDirect({
+  Future<void> postOrderDirectWithoutDelivery({
     required String type,
-    required String address,
     required String deliveryMethod,
   })
   async {
+
     List<Map<String, dynamic>> items = cartList
         .where((meal) => meal.idMeals != null && meal.quantity != null)
         .map((meal) => {
@@ -132,10 +239,8 @@ class CartCubit extends Cubit<CartStates> {
       "note":meal.note.toString()
     })
         .toList();
-    print(items);
-print(type);
-print(address);
-print(deliveryMethod);
+
+
     emit(OrderLoadingState());
     print("OrderLoadingState");
 
@@ -143,12 +248,10 @@ print(deliveryMethod);
         url: '/order',
         token: CacheHelper.getData(key: "accessToken"),
         data: {
-          "type": type,//with_delivery,without_delivery
-          "addressId": address,
+          "type":type,
+          "deliveryMethod":deliveryMethod,
+          "items":items
 
-          "deliveryMethod": deliveryMethod,
-         "items":items
-    ,
         }
     ).then((value) {
 
@@ -158,18 +261,24 @@ print(deliveryMethod);
       cartList.clear();
 
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
+
       print("OrderErrorState");
       print(error.toString());
-      emit(OrderErrorState(error));
+      emit(OrderErrorState(message));
     });
+
   }
 
   //Api to bring the orders that need a receipt.
 
   List<OrderForDepositModel> cartListDepositThreshold = [
   ];
-
+//state =>waiting_deposit بدها نرفع وصل
 
   Future<void> getDepositOrderForPaymentReceiptRaised()
   async {
@@ -178,7 +287,7 @@ print(deliveryMethod);
     print("DepositForOkyOrderLoadingState");
 
     await  DioHelper.getData(
-        url: '/order/waiting-deposit',
+        url: '/order/before-accept',
         token: CacheHelper.getData(key: "accessToken"),
 
     ).then((value) {
@@ -190,10 +299,16 @@ print(deliveryMethod);
 
 
     }).catchError((error) {
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
+
       //int statusCode = error.response?.statusCode ?? -1;
       print("OrderErrorState");
       print(error.toString());
-      emit(DepositForOkyOrderErrorState(error));
+      emit(DepositForOkyOrderErrorState(message));
     });
   }
 
@@ -228,15 +343,14 @@ print(deliveryMethod);
       print(error.toString());
       print("PostFileErrorStateStates");
 
-      int statusCode = -1;
-      String errorMessage = "خطأ غير متوقع";
+      String message = 'Unexpected error occurred';
 
-      if (error is DioError) {
-        statusCode = error.response?.statusCode ?? -1;
-        errorMessage = error.response?.data['message'] ?? "حدث خطأ أثناء رفع الملف";
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
       }
 
-      emit(PostImageAsFileForDepositOrderErrorState(statusCode));
+
+      emit(PostImageAsFileForDepositOrderErrorState(message));
     });
   }
 
@@ -258,16 +372,13 @@ print(deliveryMethod);
     }).catchError((error) {
       print(error.toString());
       print("PutImageForDepositOrderErrorState");
+      String message = 'Unexpected error occurred';
 
-      int statusCode = -1;
-      String errorMessage = "خطأ غير متوقع";
-
-      if (error is DioError) {
-        statusCode = error.response?.statusCode ?? -1;
-        errorMessage = error.response?.data['message'] ?? "حدث خطأ أثناء رفع صورة";
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
       }
 
-      emit(PutImageForDepositOrderErrorState(statusCode));
+      emit(PutImageForDepositOrderErrorState(message));
     });
   }
 

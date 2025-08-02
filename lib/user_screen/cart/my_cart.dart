@@ -8,6 +8,7 @@ import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/user_screen/cart/cartForDepositInHome.dart';
 import 'package:home_chef/user_screen/cart/continue.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
@@ -21,8 +22,10 @@ import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/homeScreen.dart';
 
 class MyCart extends StatefulWidget {
+
   final int? depositThreshold;
-  const MyCart({super.key,  this.depositThreshold});
+  final int ?depositPercentage;
+  const MyCart({super.key,  this.depositThreshold, this.depositPercentage});
 
   @override
   State<MyCart> createState() => _MyCartState();
@@ -55,10 +58,12 @@ class _MyCartState extends State<MyCart> {
       listener:(context, state) {
         if (state is OrderSuccessState) {
           showToast(text: "The order has been sent, please wait for a notification from the chef.".tr, state: ToastStates.SUCCESS);
-          navigateAndFinish(widget: HomeScreen1(),context: context);
+          navigateAndFinish(widget: MyCartForDeposit(),context: context);
 
         } else if (state is OrderErrorState) {
-          showToast(text: "Failed in the request".tr, state: ToastStates.SUCCESS);
+          // showToast(text: "Failed in the request".tr, state: ToastStates.SUCCESS);
+          showToast(text: state.error.toString(), state: ToastStates.SUCCESS);
+
         }
       } ,
       builder:(context, state) => WillPopScope(
@@ -79,6 +84,7 @@ class _MyCartState extends State<MyCart> {
               appBar:
               appbar(
                 color: AppColor.backgroundColorBlack,
+
                 orientation: orientation,
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,7 +128,7 @@ class _MyCartState extends State<MyCart> {
                       // <-- لون الخلفية الشفافة
 
                       context: context,
-                      builder: (context) => Continue(depositThreshold: widget.depositThreshold,),
+                      builder: (context) => Continue(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage,),
                     );              },
                   child: Text("Continue".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
@@ -327,24 +333,30 @@ class _MyCartState extends State<MyCart> {
                                   ),
                                   SizedBox(height: 16.h,),
 
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
+                                  Visibility(
+                                    visible: _selectedIndexDelivery==0,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
 
 
-                                    ],),
+                                      ],),
+                                  ),
 
-                                  SizedBox(height: 16.h,),
-                            dropdownAddress(
-                              items: DrawerCubit.get(context).address,
-                              selectedValue: selectedAddress,
-                              onChanged: (value) {
-                                setState(() {
-                                  selectedAddress = value;
-                                  print('Selected id: ${value?.id}');
-                                });
-                              },
+                                  Visibility(
+                                      visible: _selectedIndexDelivery==0,                                      child: SizedBox(height: 16.h,)),
+                                  Visibility(
+                                    visible: _selectedIndexDelivery==0,
+                                    child: dropdownAddress(
+                                items: DrawerCubit.get(context).address,
+                                selectedValue: selectedAddress,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedAddress = value;
+                                  });
+                                },
+                              ),
                             ),
                                   SizedBox(height: 16.h,),
 
@@ -372,24 +384,89 @@ class _MyCartState extends State<MyCart> {
                                           showToast(text: "Please select the delivery method".tr, state: ToastStates.SUCCESS);
                                           return;
                                         }
+
+
+
                                         if(_selectedIndexState==1&&
-                                            (widget.depositThreshold! >= CartCubit.get(context).returnTotalPriceForAllMeals())){//حجز
+                               (widget.depositThreshold! >= CartCubit.get(context).returnTotalPriceForAllMeals())
+                                            &&_selectedIndexDelivery==0){//     تواصي مع دلفري
                               CartCubit.get(context).postOrderScheduled(
                                   type: "scheduled",
                                   date: date.text,
                                   time: hour.text,
-                                  address: selectedAddress!.id.toString(),
+                                  address: selectedAddress!.id.toString() ,
                                   deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
                                   );}
+
                                         if(_selectedIndexState==1&&
-                                            (widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())){//حجز
-                                          showDepositModal(context,CartCubit.get(context).returnTotalPriceForAllMeals(),widget.depositThreshold!)   ;
+                                            (widget.depositThreshold! >= CartCubit.get(context).returnTotalPriceForAllMeals())
+                                            &&_selectedIndexDelivery==1){//تواصي مندون دلفري
+                                          CartCubit.get(context).postOrderScheduledWithoutDelivery(
+                                            type: "scheduled",
+                                            date: date.text,
+                                            time: hour.text,
+                                            deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                          );}
+
+
+
+
+                                        //تواصي مع رعبون مندون دلفري
+                                        if(_selectedIndexState==1&&
+                                            (widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())
+                                            &&_selectedIndexDelivery==1){//حجز
+                                          showDepositModal(context
+                                              ,
+                                              CartCubit.get(context).returnTotalPriceForAllMeals(),widget.depositThreshold!,
+                                            () {
+                                              CartCubit.get(context).postOrderScheduledWithoutDelivery(
+                                                type: "scheduled",
+                                                date: date.text,
+                                                time: hour.text,
+                                                deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                              );
+                                              Navigator.of(context).pop();
+
+                                            },widget.depositPercentage!,
+                                          )   ;
 
                                        }
-                                        else if(_selectedIndexState==0){
+
+                                        //تواصي مع رعبون مع دلفري
+                                        if(_selectedIndexState==1&&
+                                            (widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())
+                                            &&_selectedIndexDelivery==0){//حجز
+                                          showDepositModal(context
+                                            ,
+                                            CartCubit.get(context).returnTotalPriceForAllMeals(),widget.depositThreshold!,
+                                                () {
+                                              CartCubit.get(context).postOrderScheduled(
+                                                type: "scheduled",
+                                                date: date.text,
+                                                time: hour.text,
+                                                address:selectedAddress!.id.toString(),
+
+                                                deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                              );
+                                              Navigator.of(context).pop();
+
+                                            },widget.depositPercentage!,
+                                          )   ;
+
+                                        }
+
+
+
+                                         if(_selectedIndexState==0&&_selectedIndexDelivery==0){
                                           CartCubit.get(context).postOrderDirect(
                                             type: "direct",
                                             address: selectedAddress!.id.toString(),
+                                            deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                          );
+                                        }
+                                        if(_selectedIndexState==0&&_selectedIndexDelivery==1){
+                                          CartCubit.get(context).postOrderDirectWithoutDelivery(
+                                            type: "direct",
                                             deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
                                           );
                                         }

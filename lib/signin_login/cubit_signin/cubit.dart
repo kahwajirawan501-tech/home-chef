@@ -48,10 +48,12 @@ class SignInCubit extends Cubit<SignINStates> {
       print("SignINSuccessState");
       emit(SignINSuccessState(value: value.statusCode!));
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
       print("SignINErrorState");
-      print(statusCode);
-      emit(SignINErrorState(error,statusCode));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }         emit(SignINErrorState(message));
     });
   }
 
@@ -80,9 +82,12 @@ class SignInCubit extends Cubit<SignINStates> {
       print("SignINConformationSuccessState");
       emit(SignINConformationSuccessState(signInModel,value.statusCode!));
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("SignINConformationErrorState");
-      emit(SignINConformationErrorState(error,statusCode));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }         print("SignINConformationErrorState");
+      emit(SignINConformationErrorState(message));
     });
   }
 }

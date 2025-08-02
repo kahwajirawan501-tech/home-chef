@@ -17,7 +17,7 @@ class GetMealInformationByIdSuccessState extends ChefViewStates {
 
 }
 class GetMealInformationByIdErrorState extends ChefViewStates {
-  var error;
+  String error;
 
   GetMealInformationByIdErrorState(this.error);
 }
@@ -26,7 +26,7 @@ class GetMealsByCategoriesSuccessState extends ChefViewStates {
 
 }
 class GetMealsByCategoriesErrorState extends ChefViewStates {
-  var error;
+  String error;
 
   GetMealsByCategoriesErrorState(this.error);
 }

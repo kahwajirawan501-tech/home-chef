@@ -87,7 +87,7 @@ class _EditAddressState extends State<EditAddress> with WidgetsBindingObserver {
 
         }
         else if(state is PutUpdateLocationErrorState){
-          showToast(text:"The site has not been updated successfully.".tr, state: ToastStates.EROOR);
+          showToast(text:state.error, state: ToastStates.EROOR);
 
         }
       },

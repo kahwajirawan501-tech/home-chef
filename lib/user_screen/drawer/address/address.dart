@@ -31,8 +31,16 @@ class _MyAddressState extends State<MyAddress> {
     return BlocConsumer<DrawerCubit,DrawerStates>(
       listener: (context, state) {
         if(state is DeleteAddressSucssessfullStateStates){
+
           DrawerCubit.get(context).getAddressForUserBYId();
         }
+        if(state is DeleteAddressErrorStateStates){
+          showToast(text: state.message, state: ToastStates.SUCCESS);
+        }
+        if(state is GetAddressErrorStateStates){
+          showToast(text: state.message, state: ToastStates.SUCCESS);
+        }
+
       },
 
       builder: (context, state) => Stack(

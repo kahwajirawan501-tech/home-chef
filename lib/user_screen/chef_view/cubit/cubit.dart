@@ -28,9 +28,12 @@ class ChefViewCubit extends Cubit<ChefViewStates> {
       print("GetMealInformationByIdSuccessState");
       emit(GetMealInformationByIdSuccessState());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("GetMealInformationByIdErrorState");
-      emit(GetMealInformationByIdErrorState(error));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("GetMealInformationByIdErrorState");
+      emit(GetMealInformationByIdErrorState(message));
     });
   }
 
@@ -51,8 +54,11 @@ Future<void> getMealsByCategoriesById({required String idCategories}) async {
     print("GetMealsByCategoriesSuccessState");
     emit(GetMealsByCategoriesSuccessState());
   }).catchError((error) {
-    int statusCode = error.response?.statusCode ?? -1;
-    print("GetMealsByCategoriesErrorState");
-    emit(GetMealsByCategoriesErrorState(error));
+    String message = 'Unexpected error occurred';
+
+    if (error.response != null && error.response?.data != null) {
+      message = error.response?.data['message'] ?? message;
+    }    print("GetMealsByCategoriesErrorState");
+    emit(GetMealsByCategoriesErrorState(message));
   });
 }}

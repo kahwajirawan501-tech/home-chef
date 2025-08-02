@@ -58,7 +58,7 @@ class _EditeProfileState extends State<EditeProfile> {
           );
         }
         else if(state is PostFileErrorStateStates){
-          showToast(text: "error when image upload".tr, state: ToastStates.EROOR);
+          showToast(text: "${"error when image upload".tr}${state.message}", state: ToastStates.EROOR);
 
         }
         if(state is PutUpdateProfileSuccessState){
@@ -71,7 +71,7 @@ class _EditeProfileState extends State<EditeProfile> {
 
         }
         else if(state is PutUpdateProfileErrorState){
-          showToast(text:"Personal information was not updated successfully.".tr, state: ToastStates.EROOR);
+          showToast(text:"${"Personal information was not updated successfully.".tr}${state.error}", state: ToastStates.EROOR);
 
         }
       },

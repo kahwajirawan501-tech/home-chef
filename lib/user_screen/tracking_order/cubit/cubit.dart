@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:home_chef/shared/components/constant.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/user_screen/tracking_order/cubit/states.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
@@ -18,18 +20,24 @@ class LocationCubit extends Cubit<LocationStates> {
   StreamSubscription<LocationData>? locationSubscription;
   bool isDeliveryLocationAvailable = false;
   Timer? deliveryLocationTimeoutTimer;
+  String ?deliveryMethod;
 
   LocationCubit({
     required this.role,
     required this.userId,
     required this.requestId,
     required this.userLocation,
+    required this.deliveryMethod
   }) : super(LocationInitialStateStates()) {
     connectSocket();
     updateUserMarker(userLocation); // تثبيت موقع المستخدم
 
-    if (role == 'delivery') {
+    if (CacheHelper.getData(key: "role")== 'delivery'&&deliveryMethod=="with_delivery") {
       getCurrentLocation(); // تتبع موقع الدليفري فقط إذا هو الدليفري
+    }
+    if(role=="chef"&&deliveryMethod=="without_delivery"){
+      getCurrentLocation(); // تتبع موقع الدليفري فقط إذا هو الدليفري
+
     }
   }
 
@@ -51,7 +59,7 @@ class LocationCubit extends Cubit<LocationStates> {
         markerId: MarkerId('user_location'),
         position: pos,
         icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-        infoWindow: InfoWindow(title: 'User Location'),
+        infoWindow: InfoWindow(title: 'Order location'),
       ),
     );
     updatePolyline();
@@ -59,7 +67,10 @@ class LocationCubit extends Cubit<LocationStates> {
   }
 
   // لتحديث موقع الدليفري بعلامة زرقاء
+
   void updateDeliveryMarker(LatLng pos) {
+    if (pos.latitude == 0.0 && pos.longitude == 0.0) return; // Ignore bad data
+
     markers.removeWhere((m) => m.markerId.value == 'delivery_person');
     markers.add(
       Marker(
@@ -126,48 +137,49 @@ class LocationCubit extends Cubit<LocationStates> {
   }
 
 
-  // الحصول على موقع الجهاز (الدليفري)
+
   void getCurrentLocation() async {
-   try{
-     bool serviceEnabled = await location.serviceEnabled();
-     if (!serviceEnabled) {
-       serviceEnabled = await location.requestService();
-       if (!serviceEnabled) return;
-     }
+    try {
+      bool serviceEnabled = await location.serviceEnabled();
+      if (!serviceEnabled) {
+        serviceEnabled = await location.requestService();
+        if (!serviceEnabled) return;
+      }
 
-     PermissionStatus permissionGranted = await location.hasPermission();
-     if (permissionGranted == PermissionStatus.denied) {
-       permissionGranted = await location.requestPermission();
-       if (permissionGranted != PermissionStatus.granted) return;
-     }
+      PermissionStatus permissionGranted = await location.hasPermission();
+      if (permissionGranted == PermissionStatus.denied) {
+        permissionGranted = await location.requestPermission();
+        if (permissionGranted != PermissionStatus.granted) return;
+      }
 
-     currentLocation = await location.getLocation();
-     if (currentLocation?.latitude != null && currentLocation?.longitude != null) {
-       updateDeliveryMarker(LatLng(currentLocation!.latitude!, currentLocation!.longitude!));
-       emit(LocationUpdatedState());
-     }
+      currentLocation = await location.getLocation();
 
+      // ❌ لا تستدعي updateDeliveryMarker هنا إطلاقًا
 
-     locationSubscription =  location.onLocationChanged.listen((newLocation) {
-       if (newLocation.latitude != null && newLocation.longitude != null) {
-         currentLocation = newLocation;
-         final deliveryPos = LatLng(newLocation.latitude!, newLocation.longitude!);
-         updateDeliveryMarker(deliveryPos);
-         sendLocation(newLocation);
+      // فقط أرسل الموقع للسيرفر
+      sendLocation(currentLocation!);
 
-         mapController?.animateCamera(CameraUpdate.newLatLng(deliveryPos));
-       }
+      // استمع للتغيرات وابعث الموقع فقط
+      locationSubscription = location.onLocationChanged.listen((newLocation) {
+        if (newLocation.latitude != null && newLocation.longitude != null) {
+          currentLocation = newLocation;
 
-     });
-   }
-  catch(e) {
-  print("Error in location stream: $e");
-  }
+          final deliveryPos = LatLng(newLocation.latitude!, newLocation.longitude!);
+
+          // ❌ لا تعرض marker
+          sendLocation(newLocation);
+
+          mapController?.animateCamera(CameraUpdate.newLatLng(deliveryPos));
+        }
+      });
+    } catch (e) {
+      print("Error in location stream: $e");
+    }
   }
 
   // إرسال موقع الدليفري للسيرفر عبر Socket.io
   void sendLocation(LocationData location) {
-    if (socket != null && socket!.connected && role == 'delivery') {
+    if (socket != null && socket!.connected && ((CacheHelper.getData(key: "role")== 'delivery'&&deliveryMethod=="with_delivery")||(role=="chef"&&deliveryMethod=="without_delivery"))) {
       socket!.emit('locationUpdate', {
         'orderId': requestId,
         'lat': location.latitude,
@@ -178,7 +190,7 @@ class LocationCubit extends Cubit<LocationStates> {
 
   // الاتصال بخادم Socket.io
   void connectSocket() {
-    socket = IO.io('http://192.168.43.142:3000/', <String, dynamic>{
+    socket = IO.io('${api}/', <String, dynamic>{
       'transports': ['websocket'],
       'autoConnect': false,
     });
@@ -198,22 +210,25 @@ class LocationCubit extends Cubit<LocationStates> {
 
     // استقبال تحديثات الموقع من السيرفر
     socket!.on('locationChanged', (data) {
-      double lat = data['lat'];
-      double lng = data['lng'];
+      if (data == null || data['lat'] == null || data['lng'] == null) return;
+
+      final lat = data['lat'];
+      final lng = data['lng'];
+
+      if (lat == 0.0 && lng == 0.0) return;
+
       final deliveryPos = LatLng(lat, lng);
 
-      if (role != 'delivery') {
-        isDeliveryLocationAvailable = true;
-        deliveryLocationTimeoutTimer?.cancel();  // إلغاء المؤقت
+      isDeliveryLocationAvailable = true;
+      deliveryLocationTimeoutTimer?.cancel();
 
-        // نحن هنا المستخدم أو الشيف، لذا نحدث موقع الدليفري
-        updateDeliveryMarker(deliveryPos);
+      updateDeliveryMarker(deliveryPos);  // ✅ فقط هنا نظهر الـ marker
 
-        if (mapController != null) {
-          mapController!.animateCamera(CameraUpdate.newLatLng(deliveryPos));
-        }
-      }
+      mapController?.animateCamera(CameraUpdate.newLatLng(deliveryPos));
     });
+
+
+
   }
 
   // دالة للاتصال بالهاتف
@@ -238,7 +253,10 @@ class LocationCubit extends Cubit<LocationStates> {
 
     deliveryLocationTimeoutTimer = Timer(Duration(seconds: 10), () {
       if (!isDeliveryLocationAvailable) {
+        markers.removeWhere((m) => m.markerId.value == 'delivery_person');
+        polylines.clear();
         emit(DeliveryLocationUnavailableState());
+        emit(LocationUpdatedState());
       }
     });
   }

@@ -214,10 +214,29 @@ class MyLocal implements Translations {
       "Order arriving soon!":"تم استلام طلبك للتوصيل.",
       "An error occurred during the rating.":"حدث خطأ بالتقييم",
       "Rating order":"تقييم الطلب",
-      "The Rating:":"التقييم:"
+      "The Rating:":"التقييم:",
+      "Deposit has been updated successfully.":"تم رفع الوصل بنجاح.",
+      "Deposit was not updated successfully.":"حدث خطا اثناء رفع الوصل",
+"Reason for rejection:":" سبب الرفض :",
+"Please resend the receipt":"أعد أرسال الوصل",
+      "We are waiting for the deposit of the amount to complete the order.":"ننتظر إيداع المبلغ لإتمام الطلب.",
+"The deposit has been received and is under review.":"تم استلام الإيداع وهو قيد المراجعة.",
+      "Your request is awaiting the chef's approval.":"طلبك بانتظار موافقة الشيف.",
+"Your request is pending, waiting for direct acceptance.":"طلبك قيد الانتظار، بانتظار قبول مباشر.",
+      "Your request is scheduled and is awaiting approval.":"طلبك مجدول ويُنتظر قبوله من الشيف.",
+      "This location is not currently available for delivery in our app.":"هذا الموقع لا يتوفر توصيل له في تطبيقنا حاليا"
     },
 
     "en": {
+  "This location is not currently available for delivery in our app.":"This location is not currently available for delivery in our app.",
+
+  "Your request is scheduled and is awaiting approval.":"Your request is scheduled and is awaiting approval.",
+      "Your request is pending, waiting for direct acceptance.":"Your request is pending, waiting for direct acceptance.",
+      "Your request is awaiting the chef's approval.":"Your request is awaiting the chef's approval.",
+"The deposit has been received and is under review.":"The deposit has been received and is under review.",
+      "We are waiting for the deposit of the amount to complete the order.":"We are waiting for the deposit of the amount to complete the order.",
+      "Please resend the receipt":"Please resend the receipt",
+      "Reason for rejection:":"Reason for rejection:",
       //AvailableOrdersStyledScreen
       "Available Orders": "Available Orders",
       "Name not available": "Name not available",
@@ -425,7 +444,9 @@ class MyLocal implements Translations {
       "Order arriving soon!":"Order arriving soon!",
       "An error occurred during the rating.":"An error occurred during the rating.",
       "Rating order":"Rating order",
-      "The Rating:":"The Rating:"
+      "The Rating:":"The Rating:",
+      "Deposit has been updated successfully.":"Deposit has been updated successfully.",
+      "Deposit was not updated successfully.":"Deposit was not updated successfully.",
 
     }
   };

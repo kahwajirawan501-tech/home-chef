@@ -40,7 +40,8 @@ final double lng;
 
   final String StateOrder;
   final int indexOrder;
-  const TrackingOrderPage({super.key, required this.orderId, required this.lat, required this.lng, required this.formatted, this.chefName, this.chefProfileImage, this.deliveryFullName, this.simplifiedItems, required this.phoneNumberUser, required this.imageDelivery, required this.imageUser,required this.userName, required this.phoneNumberDelivery, required this.StateOrder, required this.indexOrder});
+ final String deliveryMethod;
+  const TrackingOrderPage({super.key, required this.orderId, required this.lat, required this.lng, required this.formatted, this.chefName, this.chefProfileImage, this.deliveryFullName, this.simplifiedItems, required this.phoneNumberUser, required this.imageDelivery, required this.imageUser,required this.userName, required this.phoneNumberDelivery, required this.StateOrder, required this.indexOrder, required this.deliveryMethod});
 
   @override
   State<TrackingOrderPage> createState() => _TrackingOrderPageState();
@@ -58,11 +59,11 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
     WidgetsBinding.instance.addObserver(this); // ✅
     currentOrderStatus = widget.StateOrder;
 
-LocationCubit.get(context).getCurrentLocation();
-    // Call the API every second
+//LocationCubit.get(context).getCurrentLocation();
     _timer = Timer.periodic(Duration(seconds: 10), (_) {
       DrawerCubit.get(context).getOrderGoing();
-    });  }
+    });
+    }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) async {
@@ -108,27 +109,10 @@ LocationCubit.get(context).getCurrentLocation();
               myLocationEnabled: true,
               myLocationButtonEnabled: true,
             ),
-            // if (state is DeliveryLocationUnavailableState)
-            //   Positioned(
-            //     top: 10,
-            //     left: 10,
-            //     right: 10,
-            //     child: Container(
-            //       padding: EdgeInsets.all(8),
-            //       color: Colors.red.withOpacity(0.8),
-            //       child: Text(
-            //         'موقع الدليفري غير متوفر حالياً.',
-            //         style: TextStyle(color: Colors.white),
-            //         textAlign: TextAlign.center,
-            //       ),
-            //     ),
-            //   ),
-
-            // السحب للأعلى لعرض التفاصيل
             DraggableScrollableSheet(
               initialChildSize: 0.2, // عند الفتح أول مرة
               minChildSize: 0.2,
-              maxChildSize: CacheHelper.getData(key: "role")=="user"? 0.85:0.2, // عند السحب الكامل
+              maxChildSize: (CacheHelper.getData(key: "role")=="user"&&widget.deliveryMethod=="with_delivery")? 0.85:0.4, // عند السحب الكامل
               builder: (context, scrollController) {
                 return Container(
                   decoration: BoxDecoration(
@@ -229,7 +213,7 @@ LocationCubit.get(context).getCurrentLocation();
                             SizedBox(height: 5.h),
 
                             Visibility(
-                              visible: CacheHelper.getData(key: "role")=="user",
+                              visible:( CacheHelper.getData(key: "role")=="user"&&widget.deliveryMethod=="with_delivery"),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
                                   colorScheme: ColorScheme.light(
@@ -306,128 +290,268 @@ LocationCubit.get(context).getCurrentLocation();
 
                             SizedBox(height: 32.h),
                             Visibility(
-                              visible: CacheHelper.getData(key: "role")=="user"&&
+                              visible: ( CacheHelper.getData(key: "role")=="user"&&widget.deliveryMethod=="with_delivery")&&
                                   (currentOrderStatus=="assignedToDelivery"||currentOrderStatus=="pickedUp"||currentOrderStatus=="delivered"),
                               child: Container(
-                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r),color: AppColor.boxColors.withOpacity(0.4),),
-
-                                child: Padding(
-                                  padding:  EdgeInsets.symmetric(horizontal: 16.0.w,vertical: 8.h),
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      CircleAvatar(
-                                        radius: 30.r,
-                                        backgroundImage: AssetImage('assets/images/driver.png'), // ضع صورة السائق هنا
-                                      ),
-                                      SizedBox(width: 5.w,),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(widget.deliveryFullName ?? 'Unknown delivery', style: AppTextStyles.searchTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColorSearch)),
-                                            // Text('Courier', style: TextStyle(color: Colors.grey)),
-
-                                          ],
-
-                                        ),
-                                      ),
-                                      Spacer(),
-                                      Row(
+                                padding: EdgeInsets.all(12.w),
+                                decoration: BoxDecoration(
+                                  color:AppColor.boxColors,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black12,
+                                      blurRadius: 8.r,
+                                      offset: Offset(0, 3),
+                                    )
+                                  ],
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 30.r,
+                                      backgroundImage: AssetImage('assets/images/driver.png'), // ضع صورة السائق هنا
+                                    ),
+                                    SizedBox(width: 12.w,),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          GestureDetector(
-                                            onTap: () {
-                                              LocationCubit.get(context).callNumber('123456789'); // ضع الرقم الذي تريده هنا
-                                            },
-                                            child: Container(
-                                              padding: EdgeInsets.symmetric(horizontal: 5.w,vertical: 5.h),
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(20.r),
-                                                color: AppColor.primaryColor,
-                                              ),
-                                              child: Icon(
-                                                Icons.phone,
-                                                color: Colors.white,
-                                                size: 30.sp,
-                                              ),
+                                          Text(
+                                            widget.deliveryFullName ?? 'Unknown delivery',
+                                            style: AppTextStyles.searchTextStyle.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16.sp,
+                                              color: AppColor.textColorSearch,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          SizedBox(height: 4.h),
+                                          Text(
+                                            "Number for communication ", // أو أي وصف توضيحي آخر
+                                            style: TextStyle(
+                                              color: Colors.grey,
+                                              fontSize: 13.sp,
                                             ),
                                           ),
-
-                                          SizedBox(width: 10.w,),
-                                          // GestureDetector(
-                                          //
-                                          //   child:  Image.asset("assets/images/Chat.png",),
-                                          //   onTap: () {
-                                          //
-                                          //   },
-                                          // ),
                                         ],
                                       ),
-                                    ],
-                                  ),
+                                    ),
+
+                                    SizedBox(width: 8.w),
+
+                                    GestureDetector(
+                                      onTap: () {
+                                        LocationCubit.get(context).callNumber(widget.phoneNumberDelivery);
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(10.r),
+                                        decoration: BoxDecoration(
+                                          color: AppColor.primaryColor,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          Icons.phone,
+                                          color: Colors.white,
+                                          size: 20.sp,
+                                        ),
+                                      ),
+                                    ),
+
+                                  ],
                                 ),
                               ),
                             ),
+
                             Visibility(
                               visible: CacheHelper.getData(key: "role")=="delivery",
                               child: Container(
-                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)
-                                  ,color: AppColor.boxColors.withOpacity(0.4),),
-
-                                child: Padding(
-                                  padding:  EdgeInsets.symmetric(horizontal: 16.0.w,vertical: 8.h),
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      CircleAvatar(
-                                        radius: 30.r,
-                                        backgroundImage: widget.imageUser!=null?NetworkImage(api+widget.imageUser!) :AssetImage(imageCopy), // صورتك هنا
-                                      ),
-                                      SizedBox(width: 5.w,),
-                                      Row(
+                                padding: EdgeInsets.all(12.w),
+                                decoration: BoxDecoration(
+                                  color:AppColor.boxColors,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black12,
+                                      blurRadius: 8.r,
+                                      offset: Offset(0, 3),
+                                    )
+                                  ],
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 30.r,
+                                      backgroundImage: widget.imageUser!=null?NetworkImage(api+widget.imageUser!) :AssetImage(imageCopy), // صورتك هنا
+                                    ),
+                                    SizedBox(width: 12.w,),
+                                    Expanded(
+                                      child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Text(widget.userName ?? 'Unknown delivery', style: AppTextStyles.searchTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColorSearch)),
-                                          // Text('Courier', style: TextStyle(color: Colors.grey)),
-
-                                        ],
-
-                                      ),
-                                      Spacer(),
-                                      Row(
-                                        children: [
-                                          GestureDetector(
-                                            onTap: () {
-                                              LocationCubit.get(context).callNumber(widget.phoneNumberUser); // ضع الرقم الذي تريده هنا
-                                            },
-                                            child: Container(
-                                              padding: EdgeInsets.symmetric(horizontal: 5.w,vertical: 5.h),
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(20.r),
-                                                color: AppColor.primaryColor,
-                                              ),
-                                              child: Icon(
-                                                Icons.phone,
-                                                color: Colors.white,
-                                                size: 20.sp,
-                                              ),
+                                          Text(
+                                            widget.userName ?? 'Unknown delivery',
+                                            style: AppTextStyles.searchTextStyle.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16.sp,
+                                              color: AppColor.textColorSearch,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          SizedBox(height: 4.h),
+                                          Text(
+                                            "Number for communication ", // أو أي وصف توضيحي آخر
+                                            style: TextStyle(
+                                              color: Colors.grey,
+                                              fontSize: 13.sp,
                                             ),
                                           ),
-
-                                          SizedBox(width: 10.w,),
-                                          // GestureDetector(
-                                          //
-                                          //   child:  Image.asset("assets/images/Chat.png",),
-                                          //   onTap: () {
-                                          //
-                                          //   },
-                                          // ),
                                         ],
                                       ),
-                                    ],
-                                  ),
+                                    ),
+
+                                    SizedBox(width: 8.w),
+
+                                    GestureDetector(
+                                      onTap: () {
+                                        LocationCubit.get(context).callNumber(widget.phoneNumberUser);
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(10.r),
+                                        decoration: BoxDecoration(
+                                          color: AppColor.primaryColor,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          Icons.phone,
+                                          color: Colors.white,
+                                          size: 20.sp,
+                                        ),
+                                      ),
+                                    ),
+                                    // Row(
+                                    //   crossAxisAlignment: CrossAxisAlignment.start,
+                                    //   children: [
+                                    //     Text(widget.userName ?? 'Unknown delivery', style: AppTextStyles.searchTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColorSearch)),
+                                    //     // Text('Courier', style: TextStyle(color: Colors.grey)),
+                                    //
+                                    //   ],
+                                    //
+                                    // ),
+                                    // Spacer(),
+                                    // Row(
+                                    //   children: [
+                                    //     GestureDetector(
+                                    //       onTap: () {
+                                    //         LocationCubit.get(context).callNumber(widget.phoneNumberUser); // ضع الرقم الذي تريده هنا
+                                    //       },
+                                    //       child: Container(
+                                    //         padding: EdgeInsets.symmetric(horizontal: 5.w,vertical: 5.h),
+                                    //         decoration: BoxDecoration(
+                                    //           borderRadius: BorderRadius.circular(20.r),
+                                    //           color: AppColor.primaryColor,
+                                    //         ),
+                                    //         child: Icon(
+                                    //           Icons.phone,
+                                    //           color: Colors.white,
+                                    //           size: 20.sp,
+                                    //         ),
+                                    //       ),
+                                    //     ),
+                                    //
+                                    //     SizedBox(width: 10.w,),
+                                    //     // GestureDetector(
+                                    //     //
+                                    //     //   child:  Image.asset("assets/images/Chat.png",),
+                                    //     //   onTap: () {
+                                    //     //
+                                    //     //   },
+                                    //     // ),
+                                    //   ],
+                                    // ),
+                                  ],
                                 ),
                               ),
+                            ),
+
+                            Visibility(
+                              visible: CacheHelper.getData(key: "role")=="user"&&widget.deliveryMethod=="without_delivery",
+                              child: Container(
+                                padding: EdgeInsets.all(12.w),
+                                decoration: BoxDecoration(
+                                  color:AppColor.boxColors,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black12,
+                                      blurRadius: 8.r,
+                                      offset: Offset(0, 3),
+                                    )
+                                  ],
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 30.r,
+                                      backgroundImage: widget.imageUser != null
+                                          ? NetworkImage(api + widget.imageUser!)
+                                          : AssetImage(imageCopy) as ImageProvider,
+                                    ),
+                                    SizedBox(width: 12.w),
+
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            widget.userName ?? 'Unknown delivery',
+                                            style: AppTextStyles.searchTextStyle.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16.sp,
+                                              color: AppColor.textColorSearch,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          SizedBox(height: 4.h),
+                                          Text(
+                                            "Number for communication ", // أو أي وصف توضيحي آخر
+                                            style: TextStyle(
+                                              color: Colors.grey,
+                                              fontSize: 13.sp,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    SizedBox(width: 8.w),
+
+                                    GestureDetector(
+                                      onTap: () {
+                                        LocationCubit.get(context).callNumber(widget.phoneNumberUser);
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(10.r),
+                                        decoration: BoxDecoration(
+                                          color: AppColor.primaryColor,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          Icons.phone,
+                                          color: Colors.white,
+                                          size: 20.sp,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
                             ),
                             // بيانات السائق
 

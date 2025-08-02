@@ -7,9 +7,9 @@ class ChefSubmitSuccessState extends ChefSubmitStates {
 
 }
 class ChefSubmitErrorState extends ChefSubmitStates {
-  var error;
+  String message;
 
-  ChefSubmitErrorState(this.error);
+  ChefSubmitErrorState(this.message);
 }
 
 class ChefSubmitPDFLoadingState extends ChefSubmitStates {}
@@ -17,9 +17,9 @@ class ChefSubmitPDFSuccessState extends ChefSubmitStates {
 
 }
 class ChefSubmitPDFErrorState extends ChefSubmitStates {
-  var error;
+  String message;
 
-  ChefSubmitPDFErrorState(this.error);
+  ChefSubmitPDFErrorState(this.message);
 }
 
 

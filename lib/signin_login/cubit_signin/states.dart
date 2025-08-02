@@ -10,9 +10,8 @@ class SignINSuccessState extends SignINStates {
   SignINSuccessState({required this.value});
 }
 class SignINErrorState extends SignINStates {
-  var error;
-  int statusCode;
-  SignINErrorState(this.error,this.statusCode);
+ String messge;
+  SignINErrorState(this.messge);
 }
 
 class SignINIsPasswordStateStates extends SignINStates {
@@ -32,7 +31,6 @@ final int value;
   SignINConformationSuccessState(this.signInModel, this.value  );
 }
 class SignINConformationErrorState extends SignINStates {
-  var error;
-  int statusCode;
-  SignINConformationErrorState(this.error,this.statusCode);
+  String message;
+  SignINConformationErrorState(this.message);
 }

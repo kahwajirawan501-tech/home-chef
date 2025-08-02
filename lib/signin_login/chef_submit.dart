@@ -62,7 +62,7 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
 
           }
           else if(state is ChefSubmitPDFErrorState){
-            showToast(text: "error when cv upload".tr, state: ToastStates.EROOR);
+            showToast(text: "${"error when cv upload".tr}${state.message}", state: ToastStates.EROOR);
 
           }
           if (state is ChefSubmitSuccessState) {
@@ -81,7 +81,7 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
           }
           if (state is ChefSubmitErrorState) {
              showToast(
-                  text: "error".tr, state: ToastStates.EROOR);
+                  text: "${"error".tr}${state.message}", state: ToastStates.EROOR);
 
           }
         },

@@ -36,7 +36,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
         }
         if (state is ForgotPasswordErrorState) {
           showToast(
-              text: "invalid email or password".tr, state: ToastStates.EROOR);
+              text: state.message, state: ToastStates.EROOR);
         }
       },
       builder: (context, state) =>

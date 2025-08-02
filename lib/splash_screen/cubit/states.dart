@@ -16,9 +16,9 @@ class GetCategoriesSuccessState extends SplashStates {
 
 }
 class GetCategoriesErrorState extends SplashStates {
-  var error;
+  String message;
 
-  GetCategoriesErrorState(this.error);
+  GetCategoriesErrorState(this.message);
 }
 
 class UserInformationByIdLoadingState extends SplashStates {}
@@ -26,9 +26,9 @@ class UserInformationByIdSuccessState extends SplashStates {
 
 }
 class UserInformationByIdErrorState extends SplashStates {
-  var error;
+  String  message;
 
-  UserInformationByIdErrorState(this.error);
+  UserInformationByIdErrorState(this.message);
 }
 
 class GetChefByCategoriesLoadingState extends SplashStates {}
@@ -36,9 +36,9 @@ class GetChefByCategoriesSuccessState extends SplashStates {
 
 }
 class GetChefByCategoriesErrorState extends SplashStates {
-  var error;
+  String  message;
 
-  GetChefByCategoriesErrorState(this.error);
+  GetChefByCategoriesErrorState(this.message);
 }
 class SplashInitial extends SplashStates {}
 
@@ -47,6 +47,6 @@ class NotificationSplashLoading extends SplashStates {}
 class NotificationSplashSuccess extends SplashStates {}
 
 class NotificationSplashFailure extends SplashStates {
-  final String error;
+   String error;
   NotificationSplashFailure(this.error);
 }

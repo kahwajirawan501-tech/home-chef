@@ -287,11 +287,13 @@ class ChefId {
   String? description;
   bool? available;
   String? fcmToken;
+  List<Addresses>? addresses;
 
   ChefId(
       {this.sId,
         this.fullName,
         this.password,
+        this.addresses,
         this.email,
         this.role,
         this.isVerify,
@@ -322,7 +324,12 @@ class ChefId {
     description = json['description'];
     available = json['available'];
     fcmToken = json['fcmToken'];
-
+    if (json['addresses'] != null) {
+      addresses = <Addresses>[];
+      json['addresses'].forEach((v) {
+        addresses!.add(new Addresses.fromJson(v));
+      });
+    }
   }
 
 }

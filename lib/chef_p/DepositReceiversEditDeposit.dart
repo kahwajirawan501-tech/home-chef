@@ -18,7 +18,8 @@ class EditeDepositReceivers extends StatefulWidget {
  final String fullName;
  final String method;
  final String phoneNumber;
-  const EditeDepositReceivers({super.key, required this.fullName, required this.method, required this.phoneNumber});
+ final String idDeposit;
+  const EditeDepositReceivers({super.key, required this.fullName, required this.method, required this.phoneNumber, required this.idDeposit});
 
   @override
   State<EditeDepositReceivers> createState() => _EditeDepositReceiversState();
@@ -158,6 +159,7 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
               child: button(
                   onPressed: () {
                     DepositReceiversCubit.get(context).updateDepositReceivers(
+                      idDeposit: widget.idDeposit,
     fullName: fullName.text,
     method: method.text,
     phoneNumber: phoneNumber.text

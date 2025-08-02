@@ -72,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
           }
 
           if (state is LoginErrorState) {
-            showToast(text: "invalid email or password".tr, state: ToastStates.SUCCESS);
+            showToast(text: state.message, state: ToastStates.SUCCESS);
 
           }
         },

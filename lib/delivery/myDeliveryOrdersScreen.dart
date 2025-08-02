@@ -178,7 +178,7 @@ class AcceptedOrdersScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      Align(
+                      Align(//Track the chef's location
                         alignment: Alignment.centerLeft,
                         child: TextButton.icon(
                           onPressed: () {
@@ -206,9 +206,13 @@ class AcceptedOrdersScreen extends StatelessWidget {
                               MaterialPageRoute(
                                 builder: (context) => BlocProvider<LocationCubit>(
                                   create: (context) => LocationCubit(requestId:order.id.toString(),
-                                      userId: userId,role: role,userLocation:
-                                      LatLng(order.items![0].meal!.chefId!.addresses![0].lat!, order.items![0].meal!.chefId!.addresses![0].lng !)  ),
+                                      deliveryMethod: order.deliveryMethod,
+                                      userId: order.items![0].meal!.chefId!.id!,role: "chef",userLocation:
+                                      LatLng(order.items![0].meal!.chefId!.addresses![0].lat!,
+                                          order.items![0].meal!.chefId!.addresses![0].lng !)  ),
                                   child: TrackingOrderPage(
+                                    deliveryMethod: order.deliveryMethod!,
+
                                     orderId:order.id.toString() ,
                                     lat:order.items![0].meal!.chefId!.addresses![0].lat! ,
                                     lng: order.items![0].meal!.chefId!.addresses![0].lng !,
@@ -217,7 +221,7 @@ class AcceptedOrdersScreen extends StatelessWidget {
                                     chefProfileImage: chefProfileImage,
                                     simplifiedItems: simplifiedItems,
 
-                                    phoneNumberUser: "0987543222",
+                                    phoneNumberUser:order.items![0].meal!.chefId!.phoneNumber! ,
                                     imageUser: order.items![0].meal!.chefId!.profileImage.toString(),
                                     userName: chefName,
 
@@ -277,8 +281,13 @@ class AcceptedOrdersScreen extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (context) => BlocProvider<LocationCubit>(
-                                  create: (context) => LocationCubit(requestId:order.id.toString(),userId: userId,role: role,userLocation:LatLng(order.address!.lat!, order.address!.lng !)  ),
+                                  create: (context) => LocationCubit(requestId:order.id.toString(),
+                                      deliveryMethod: order.deliveryMethod,
+
+                                      userId: order.user!.id!,role: "user",userLocation:LatLng(order.address!.lat!, order.address!.lng !)  ),
                                   child: TrackingOrderPage(
+                                    deliveryMethod: order.deliveryMethod!,
+
                                     orderId:order.id.toString() ,
                                     lat:order.address!.lat! ,
                                     lng:order.address!.lng !,

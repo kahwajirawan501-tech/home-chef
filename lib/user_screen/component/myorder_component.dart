@@ -33,9 +33,9 @@ Widget buildMYOrdersList(List<OrderGoing> orders,context, {required bool isOngoi
 
 Widget buildMyOrderCard(OrderGoing order, context, int index,{required bool isOngoing}) {
   Color? statusColor;
-  if (order.status == 'Completed') {
+  if (order.deliveryMethod == 'with_delivery') {
     statusColor = Colors.green;
-  } else if (order.status == 'Canceled') {
+  } else if (order.deliveryMethod == 'without_delivery') {
     statusColor = Colors.red;
   }
 String? orderAtTime=order.createdAt;
@@ -72,6 +72,11 @@ profileImage=order.deliveryPerson!.profileImage;
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          order.deliveryMethod == 'with_delivery'?Text("with delivery",
+            style: AppTextStyles.textFieldStyle.copyWith(color: statusColor),):Text("without delivery", style: AppTextStyles.textFieldStyle.copyWith(color: statusColor))
+          ,
+          SizedBox(height: 12.h),
+
           /// تفاصيل الوجبات داخل الطلب
           ...order.items!.map((item) => Padding(
             padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -124,7 +129,7 @@ profileImage=order.deliveryPerson!.profileImage;
           SizedBox(height: 12.h),
 
           /// الأزرار السفلية
-          Row(
+          order.deliveryMethod == 'with_delivery'?  Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children:
                 [
@@ -141,20 +146,35 @@ profileImage=order.deliveryPerson!.profileImage;
                     context,
                     MaterialPageRoute(
                       builder: (context) => BlocProvider<LocationCubit>(
-                        create: (context) => LocationCubit(requestId:order.sId.toString(),userId: userId,role: role,userLocation:LatLng(order.address!.lat!, order.address!.lng !)  ),
-                        child: TrackingOrderPage(orderId:order.sId.toString() ,
-                            lat:order.address!.lat! ,
-                            lng:order.address!.lng !,
-                            formatted: formatted,
-                          chefName: chefName,
-                          chefProfileImage: chefProfileImage,
-                          simplifiedItems: simplifiedItems,
+                        //LocationCubit=>يأخذ رقم الطلب
+                        //               نوع الطلب مع دلفري او لا
+                        //           ومعرف المستخدم
+                        //              الذي وضعه المستخدم  موقع التوصيل
+                        //               هذول معلومات يلي بدو يعد ب joinOrderRoom
 
+                      create: (context) => LocationCubit(requestId:order.sId.toString(),
+                            deliveryMethod: order.deliveryMethod,
+                            userId: userId,role: role,userLocation:
+                            LatLng(order.address!.lat!, order.address!.lng !)  ),
+                        child: TrackingOrderPage(
+                          deliveryMethod: order.deliveryMethod!,
+
+                          orderId:order.sId.toString() ,//معلرف الطلب
+                            lat:order.address!.lat! ,//عنوان المكان الذي يجب التوصيل اليه
+                            lng:order.address!.lng !,//
+
+                            formatted: formatted,//تاريخ الطلب
+                            chefName: chefName,//اسم الشيف
+                           chefProfileImage: chefProfileImage,//صورة الشيف
+                           simplifiedItems: simplifiedItems,//العناصر ضمن الطلب
+
+//////////////////////////////////////////////////////////////////////////////////////////////
                           phoneNumberUser:order.user!.phoneNumber?? "   ",
                           imageUser: order.user!.profileImage.toString(),
                           userName: order.user!.fullName,
+/////////////////////////////////////////////////////////////////////////////////////////////////
 
-                          deliveryFullName: deliveryFullName??" ",
+                          deliveryFullName: deliveryFullName??" ",//الشخص الذي سيوصل الطلب الى المستخدم
                           imageDelivery:profileImage??" ",
                           phoneNumberDelivery:phoneNumber??" ",
 
@@ -169,6 +189,80 @@ profileImage=order.deliveryPerson!.profileImage;
                 },
               ),
             ]
+
+          ):
+          Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children:
+              [
+                buildButton(
+                  text: "Track Order".tr,
+                  bgColor: AppColor.primaryColor,
+                  textColor: Colors.white,
+                    onPressed: () {
+                      final role = CacheHelper.getData(key: "role");
+                      final userId = CacheHelper.getData(key: "id");
+                      String? orderAtTime=order.createdAt;
+                      DateTime dateTime = DateTime.parse(orderAtTime!).toLocal(); // لضبط التوقيت المحلي
+                      String formatted = DateFormat('dd MMM, hh:mm a').format(dateTime);
+
+                      String? chefName=order.items![0].meal!.chefId!.fullName;
+                      String? chefProfileImage=order.items![0].meal!.chefId!.profileImage;
+                      String? username=order.user!.fullName;
+
+
+                      final simplifiedItems = order.items
+                          ?.where((item) => item.meal != null && item.quantity != null)
+                          .map((item) => {
+                        'name': item.meal!.name,
+                        'quantity': item.quantity,
+                      })
+                          .toList();
+                      Navigator.push(
+
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => BlocProvider<LocationCubit>(
+                            //LocationCubit=>يأخذ رقم الطلب
+                            //               نوع الطلب مع دلفري او لا
+                            //           ومعرف المستخدم
+                            //              الذي وضعه المستخدم  موقع التوصيل
+                            //               هذول معلومات يلي بدو يعد ب joinOrderRoom
+                            create: (context) => LocationCubit(
+                                requestId:order.sId.toString(),
+                               deliveryMethod: order.deliveryMethod,
+                                userId:order.items![0].meal!.chefId!.sId!,role: "chef",userLocation:
+                                LatLng(order.items![0].meal!.chefId!.addresses![0].lat!,
+                                    order.items![0].meal!.chefId!.addresses![0].lng !)  ),
+
+                            child: TrackingOrderPage(
+                              deliveryMethod: order.deliveryMethod!,
+                              orderId:order.sId.toString() ,
+                              lat:order.items![0].meal!.chefId!.addresses![0].lat! ,
+                              lng: order.items![0].meal!.chefId!.addresses![0].lng !,
+                              formatted: formatted,
+                              chefName: chefName,
+                              chefProfileImage: chefProfileImage,
+                              simplifiedItems: simplifiedItems,
+
+
+
+                              phoneNumberUser: order.items![0].meal!.chefId!.phoneNumber!,
+                              imageUser: order.items![0].meal!.chefId!.profileImage.toString(),
+                              userName: chefName,
+
+                              deliveryFullName: " ",
+                              phoneNumberDelivery: " ",
+                              imageDelivery: " ",
+                              StateOrder: order.status!,
+                              indexOrder: index,
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                ),
+              ]
 
           ),
         ],

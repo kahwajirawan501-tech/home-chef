@@ -39,7 +39,7 @@ class OrderSuccessState extends CartStates {
 
 }
 class OrderErrorState extends CartStates {
-  var error;
+  String error;
 
   OrderErrorState(this.error);
 }
@@ -50,7 +50,7 @@ class DepositForOkySuccessState extends CartStates {
 
 }
 class DepositForOkyOrderErrorState extends CartStates {
-  var error;
+  String error;
 
   DepositForOkyOrderErrorState(this.error);
 }
@@ -61,7 +61,7 @@ class PostImageAsFileForDepositSuccessState extends CartStates {
 
 }
 class PostImageAsFileForDepositOrderErrorState extends CartStates {
-  var error;
+  String error;
 
   PostImageAsFileForDepositOrderErrorState(this.error);
 }
@@ -71,7 +71,7 @@ class PutImageForDepositSuccessState extends CartStates {
 
 }
 class PutImageForDepositOrderErrorState extends CartStates {
-  var error;
+  String error;
 
   PutImageForDepositOrderErrorState(this.error);
 }

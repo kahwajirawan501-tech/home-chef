@@ -10,7 +10,7 @@ class OrderForDepositModel {
   String? createdAt;
   String? updatedAt;
   int? iV;
-
+  String ?rejectionReason;
   OrderForDepositModel(
       {this.sId,
         this.user,
@@ -22,6 +22,7 @@ class OrderForDepositModel {
         this.hiddenFromDelivery,
         this.createdAt,
         this.updatedAt,
+        this.rejectionReason,
         this.iV,
        });
 
@@ -41,6 +42,7 @@ class OrderForDepositModel {
     hiddenFromDelivery = json['hiddenFromDelivery'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    rejectionReason=json['rejectionReason'];
     iV = json['__v'];
 
   }

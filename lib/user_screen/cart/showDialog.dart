@@ -4,7 +4,10 @@ import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 
-void showDepositModal(BuildContext context, int total, int deposit) {
+void showDepositModal(BuildContext context, int total, int deposit,   VoidCallback? onPressed,
+ int depositPercentage
+
+) {
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -48,7 +51,7 @@ void showDepositModal(BuildContext context, int total, int deposit) {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("قيمة الرعبون المطلوب:", style: AppTextStyles.textFieldStyle),
-                  Text("$deposit ل.س", style: AppTextStyles.textFieldStyle.copyWith(color: AppColor.primaryColor, fontWeight: FontWeight.bold)),
+                  Text(" من الطلب  $depositPercentage % ", style: AppTextStyles.textFieldStyle.copyWith(color: AppColor.primaryColor, fontWeight: FontWeight.bold)),
                 ],
               ),
               SizedBox(height: 10.h),
@@ -72,10 +75,7 @@ void showDepositModal(BuildContext context, int total, int deposit) {
               text: 'إلغاء',
             ),
             buttonSheet(
-              onPressed: () {
-                Navigator.of(context).pop();
-                // تابع تنفيذ الطلب هنا مثل sendOrder();
-              },
+              onPressed:onPressed,
               height: 40,
               width: 80,
               color: Colors.white,

@@ -26,8 +26,9 @@ class ChefDetails extends StatefulWidget {
   final   List<Categories>? categories;
  final  address;
  final int? depositThreshold;
+ final int ?depositPercentage;
 
-  const ChefDetails({super.key, this.fullName, this.profileImage, this.description, this.categories, this.address, required this.depositThreshold});
+  const ChefDetails({super.key, this.fullName, this.profileImage, this.description, this.categories, this.address, required this.depositThreshold, this.depositPercentage});
 
   @override
   State<ChefDetails> createState() => _FooddetailsState();
@@ -52,7 +53,12 @@ class _FooddetailsState extends State<ChefDetails> {
 
     return BlocConsumer<ChefViewCubit,ChefViewStates>(
       listener: (context, state) {
-
+       if(state is GetMealInformationByIdErrorState){
+         showToast(text: state.error, state: ToastStates.SUCCESS);
+       }
+       if(state is GetMealsByCategoriesErrorState){
+         showToast(text: state.error, state: ToastStates.SUCCESS);
+       }
       },
       builder: (context, state) => WillPopScope(
         onWillPop: () async {
@@ -60,7 +66,7 @@ class _FooddetailsState extends State<ChefDetails> {
             return true; // رجوع عادي
           } else {
             // الانتقال إلى السلة بدل الرجوع
-            navigateTo(context: context, widget: MyCart(depositThreshold: widget.depositThreshold,));
+            navigateTo(context: context, widget: MyCart(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage,));
             return false; // لا ترجع، لأننا انتقلنا يدويًا
           }
         },
@@ -83,7 +89,7 @@ class _FooddetailsState extends State<ChefDetails> {
                       Navigator.pop(context);
                     }
                     else{
-                     navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,));
+                     navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage,));
                     }
                   },):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
         
@@ -92,7 +98,7 @@ class _FooddetailsState extends State<ChefDetails> {
                       Navigator.pop(context);
                     }
                     else{
-                      navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,));
+                      navigateTo(context: context, widget:MyCart(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage));
                     }
         
                   },):Text("")
@@ -244,31 +250,29 @@ class _FooddetailsState extends State<ChefDetails> {
                   ),
         
                   SizedBox(height: 16.h,),
-                  ChefViewCubit.get(context).mealsByCategoriesChef.isEmpty
-                      ? Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.fastfood_outlined, size: 64.sp, color: AppColor.textColor2),
-                        SizedBox(height: 10.h),
-                        Text("No food items found".tr, style: TextStyle(color: AppColor.textColor2)),
-                      ],
-                    ),
-                  )
-                  // رسالة بديلة
-                      :
+
                   ConditionalBuilder(
                     condition: state is !GetMealsByCategoriesLoadingState,
-                   builder: (context) => ListView.separated(
+                   builder: (context) =>ChefViewCubit.get(context).mealsByCategoriesChef.isEmpty?Center(
+                     child: Column(
+                       mainAxisSize: MainAxisSize.min,
+                       children: [
+                         Icon(Icons.fastfood_outlined, size: 64.sp, color: AppColor.textColor2),
+                         SizedBox(height: 10.h),
+                         Text("No food items found".tr, style: TextStyle(color: AppColor.textColor2)),
+                       ],
+                     ),
+                   ): ListView.separated(
                        shrinkWrap: true,
                        physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
                        itemBuilder: (context, index) =>SizedBox(height: 8.h,),
                        separatorBuilder: (context, index) =>
-                           popularItemSearchFood(food: ChefViewCubit.get(context).mealsByCategoriesChef[index]
+                           popularItemSearchFood(
+                               food: ChefViewCubit.get(context).mealsByCategoriesChef[index]
                                ,context: context,
                                orientation: orientation,
                                 chefName: widget.fullName,
-                               depositThreshold:widget.depositThreshold,
+
                              fromScreen: "ChefDetails"
                            ),
                        itemCount:ChefViewCubit.get(context).mealsByCategoriesChef.length+1),

@@ -60,10 +60,12 @@ emit(LoginLoadingState());
         value: value.statusCode!,
       ));
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
       print("LoginErrorState");
-      print(error.toString());
-      emit(LoginErrorState(error,statusCode));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }         emit(LoginErrorState(message));
     });
   }
 
@@ -78,7 +80,7 @@ emit(LoginLoadingState());
 
     await  DioHelper.postData(
         url: '/auth/forgot-password',
-        token:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MjFkZDY0ZjBkODNhZTlhZTY4ZWQzNSIsImZ1bGxOYW1lIjoicmF3YW4iLCJlbWFpbCI6ImthaHdhamlyYXdhbjUwMUBnbWFpbC5jb20iLCJyb2xlIjoiZ3Vlc3QiLCJpYXQiOjE3NDcxMjQyNDYsImV4cCI6MTc0NzIxMDY0Nn0.1dcWcAgWKMbfKTqM96Y2IrM1hu6Tj11ACW7BA628EuY", //CacheHelper.getData(key: "accessToken"),
+        token:CacheHelper.getData(key: "accessToken"), //CacheHelper.getData(key: "accessToken"),
 
         data:{
           "email" :email,
@@ -92,9 +94,12 @@ emit(LoginLoadingState());
       print("ForgotPasswordSuccessState");
       emit(ForgotPasswordSuccessState(value.statusCode));
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("ForgotPasswordErrorState");
-      emit(ForgotPasswordErrorState(error,statusCode));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }         print("ForgotPasswordErrorState");
+      emit(ForgotPasswordErrorState(message));
     });
   }
 
@@ -125,9 +130,12 @@ emit(LoginLoadingState());
       print("ResetPasswordSuccessState");
       emit(ResetPasswordSuccessState(value.statusCode));
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("ResetPasswordErrorState");
-      emit(ResetPasswordErrorState(error,statusCode));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }         print("ResetPasswordErrorState");
+      emit(ResetPasswordErrorState(message));
     });
   }
 }

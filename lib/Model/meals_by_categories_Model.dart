@@ -88,6 +88,7 @@ class ChefId {
   bool? available;
   String? fcmToken;
   int ?depositThreshold;
+  int?depositPercentage;
 
   ChefId(
       {this.sId,
@@ -105,7 +106,8 @@ class ChefId {
         this.description,
         this.available,
         this.fcmToken,
-        this.depositThreshold
+        this.depositThreshold,
+        this.depositPercentage
    });
 
   ChefId.fromJson(Map<String, dynamic> json) {
@@ -125,6 +127,7 @@ class ChefId {
     available = json['available'];
     fcmToken = json['fcmToken'];
     depositThreshold = json['depositThreshold'];
+    depositPercentage=json['depositPercentage'];
 
 
   }

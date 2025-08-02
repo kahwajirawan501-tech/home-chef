@@ -38,7 +38,7 @@ class _ChangePasswordState extends State<ChangePassword> {
         }
           if (state is ResetPasswordErrorState) {
             showToast(
-                text: "invalid email or password".tr, state: ToastStates.EROOR);
+                text: state.message, state: ToastStates.EROOR);
         }
       },
       builder: (context, state) =>

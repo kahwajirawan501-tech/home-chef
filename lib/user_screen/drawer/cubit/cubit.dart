@@ -178,11 +178,17 @@ class DrawerCubit extends Cubit<DrawerStates> {
       emit(PutUpdateProfileSuccessState(value.data));
     }).catchError((error) {
       print(error.toString());
-     // int statusCode = error.response?.statusCode ?? -1;
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
       print("PutUpdateProfileErrorState");
-      emit(PutUpdateProfileErrorState(error));
+      emit(PutUpdateProfileErrorState(message));
     });
   }
+
+
 
  //for upload image
   String image="";
@@ -214,15 +220,13 @@ class DrawerCubit extends Cubit<DrawerStates> {
       print(error.toString());
       print("PostFileErrorStateStates");
 
-      int statusCode = -1;
-      String errorMessage = "خطأ غير متوقع";
+      String message = 'Unexpected error occurred';
 
-      if (error is DioError) {
-        statusCode = error.response?.statusCode ?? -1;
-        errorMessage = error.response?.data['message'] ?? "حدث خطأ أثناء رفع الملف";
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
       }
 
-      emit(PostFileErrorStateStates(statusCode, errorMessage));
+      emit(PostFileErrorStateStates(message));
     });
   }
 
@@ -259,10 +263,14 @@ print(lat);
           print("PutUpdateLocationSuccessState");
       emit(PutUpdateLocationSuccessState(value.data));
     }).catchError((error) {
-      print(error.toString());
-      int statusCode = error.response?.statusCode ?? -1;
-      print("PutUpdateLocationErrorState");
-      emit(PutUpdateLocationErrorState(error));
+         String message = 'Unexpected error occurred';
+
+         if (error.response != null && error.response?.data != null) {
+           message = error.response?.data['message'] ?? message;
+         }
+
+         print("PutUpdateLocationErrorState");
+      emit(PutUpdateLocationErrorState(message));
     });
   }
 
@@ -292,19 +300,19 @@ print(lat);
         "labelAs": labelAs,
       },
     ).then((value) {
+      final data = value.data;
+      final deliveryAvailable = data['address']['deliveryAvailable'] as bool;
+
       print("AddAddressSucssessStateStates");
-      emit(AddAddressSucssessfullStateStates());
+      emit(AddAddressSucssessfullStateStates(deliveryAvailable:deliveryAvailable ));
     }).catchError((error) {
       print("AddAddressErrorStateStates");
-      print(error);
-      //
-      // if (error is DioException) {
-      //   int statusCode = error.response?.statusCode ?? -1;
-      //   print("Status code: $statusCode");
-      //   emit(AddAddressErrorStateStates(error as int));
-      // } else {
-      //   print("Unknown error: $error");
-        emit(AddAddressErrorStateStates(error.toString()));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
+        emit(AddAddressErrorStateStates(message));
 
     });
   }
@@ -330,11 +338,13 @@ print(CacheHelper.getData(key: "accessToken"));
       print("GetAddressSucssessfullStateStates");
       emit(GetAddressSucssessfullStateStates());
     }).catchError((error) {
-     // int statusCode = error.response?.statusCode ?? -1;
+      String message = 'Unexpected error occurred';
 
-      print(error.toString());
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
       print("GetAddressErrorStateStates");
-      emit(GetAddressErrorStateStates(error));
+      emit(GetAddressErrorStateStates(message));
     });
   }
 
@@ -355,9 +365,13 @@ print(CacheHelper.getData(key: "accessToken"));
         print("DeleteAddressSucssessStateStates");
         emit(DeleteAddressSucssessfullStateStates());
       }).catchError((error) {
-        int statusCode = error.response?.statusCode ?? -1;
+        String message = 'Unexpected error occurred';
+
+        if (error.response != null && error.response?.data != null) {
+          message = error.response?.data['message'] ?? message;
+        }
         print("DeleteAddressErrorStateStates");
-        emit(DeleteAddressErrorStateStates(error));
+        emit(DeleteAddressErrorStateStates(message));
       });
     }
   }
@@ -383,43 +397,16 @@ print(CacheHelper.getData(key: "accessToken"));
       print("GetNotificationSucssessfullStateStates");
       emit(GetNotificationSucssessfullStateStates());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("GetNotificationErrorStateStates");
-      emit(GetNotificationErrorStateStates(error));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("GetNotificationErrorStateStates");
+      emit(GetNotificationErrorStateStates(message));
     });
   }
 
-  // for get user information by id
-  // ChefModel? chefModel;
-  // UserModel? userModel;
-  // DeliveryModel? deliveryModel;
-  // Future<void> getInformationUserByIdDrawer({required String idChef,required String role}) async {
-  //   emit(UserInformationByIdLoadingState());
-  //   print("UserInformationByIdLoadingState");
-  //
-  //   await  DioHelper.getData(
-  //     url: '/user/$idChef',
-  //   ).then((value) {
-  //
-  //     print(value.data);
-  //     if (role == "chef") {
-  //       chefModel = ChefModel.fromJson(value.data);
-  //     } else if (role == "user") {
-  //       userModel = UserModel.fromJson(value.data);
-  //     } else if (role == "delivery") {
-  //       deliveryModel = DeliveryModel.fromJson(value.data);
-  //     }
-  //
-  //     print("UserInformationByIdSuccessState");
-  //     emit(UserInformationByIdSuccessState());
-  //   }).catchError((error) {
-  //     int statusCode = error.response?.statusCode ?? -1;
-  //     print("UserInformationByIdErrorState");
-  //     emit(UserInformationByIdErrorState(error));
-  //   });
-  // }
 
-//for get approved order
   List<OrderGoing>orderGoing=[];
   Future<void> getOrderGoing() async {
     emit(GetOrderGoingLoadStateStates());
@@ -438,9 +425,12 @@ print(CacheHelper.getData(key: "accessToken"));
       print("GetOrderGoingSucssessfullStateStates");
       emit(GetOrderGoingSucssessfullStateStates());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("GetOrderGoingErrorStateStates");
-      emit(GetOrderGoingErrorStateStates(error));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("GetOrderGoingErrorStateStates");
+      emit(GetOrderGoingErrorStateStates(message));
     });
   }
 
@@ -462,10 +452,13 @@ print(CacheHelper.getData(key: "accessToken"));
       print("GetOrderHistorySucssessfullStateStates");
       emit(GetOrderHistorySucssessfullStateStates());
     }).catchError((error) {
-    //  int statusCode = error.response?.statusCode ?? -1;
-      print(error.toString());
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
       print("GetOrderHistoryErrorStateStates");
-      emit(GetOrderHistoryErrorStateStates(error));
+      emit(GetOrderHistoryErrorStateStates(message));
     });
   }
 
@@ -485,9 +478,12 @@ print(CacheHelper.getData(key: "accessToken"));
       print("postRatingSucssessfullStateStates");
       emit(postRatingSucssessfullStateStates());
     }).catchError((error) {
-      int statusCode = error.response?.statusCode ?? -1;
-      print("postRatingErrorStateStates");
-      emit(postRatingErrorStateStates(error));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("postRatingErrorStateStates");
+      emit(postRatingErrorStateStates(message));
     });
   }
 
@@ -506,9 +502,12 @@ print(CacheHelper.getData(key: "accessToken"));
       emit(DeletedOrderUserSucssessfullStateStates());
     }).catchError((error) {
       print(error.toString());
-    //  int statusCode = error.response?.statusCode ?? -1;
-      print("DeletedOrderUserErrorStateStates");
-      emit(DeletedOrderUserErrorStateStates(error));
+      String message = 'Unexpected error occurred';
+
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }      print("DeletedOrderUserErrorStateStates");
+      emit(DeletedOrderUserErrorStateStates(message));
     });
   }
 

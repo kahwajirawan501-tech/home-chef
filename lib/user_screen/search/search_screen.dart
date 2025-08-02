@@ -68,6 +68,9 @@ class _SearchScreenState extends State<SearchScreen> {
 
     return BlocConsumer<SearchCubit,SearchStates>(
       listener: (context, state) {
+if(state is SuggestedChefErrorState ){
+  showToast(text: state.message, state: ToastStates.SUCCESS);
+}
 
       },
       builder: (context, state) => Scaffold(
@@ -212,6 +215,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   categories:SearchCubit.get(context).suggestedChefModel[index].categories,
                                   description:SearchCubit.get(context).suggestedChefModel[index].description ,
                                   depositThreshold: SearchCubit.get(context).suggestedChefModel[index].depositThreshold,
+                                  depositPercentage:SearchCubit.get(context).suggestedChefModel[index].depositPercentage ,
                                 ),context: context);
                               }),
                               itemCount:SearchCubit.get(context).suggestedChefModel.length+1): Center(child: Padding(

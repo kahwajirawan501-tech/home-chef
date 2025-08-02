@@ -31,7 +31,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
     Orientation orientation = MediaQuery.of(context).orientation;
     return BlocConsumer<DrawerCubit ,DrawerStates>(
       listener: (context, state) {
-
+if(state is GetNotificationErrorStateStates){
+  showToast(text: state.message, state: ToastStates.SUCCESS);
+}
       },
       builder: (context, state) => Stack(
         children: [

@@ -57,13 +57,14 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
     return BlocConsumer<DrawerCubit,DrawerStates>(
       listener:(context, state) {
         if(state is AddAddressSucssessfullStateStates){
-          showToast(text:"The address has been added successfully.".tr, state: ToastStates.SUCCESS);
+          showToast(text:state.deliveryAvailable?"The address has been added successfully.".tr:"This location is not currently available for delivery in our app.".tr, state: ToastStates.SUCCESS);
+
           Navigator.pop(context);
          DrawerCubit.get(context).getAddressForUserBYId();
 
         }
         else if(state is AddAddressErrorStateStates){
-          showToast(text:"The address was not added successfully.".tr, state: ToastStates.EROOR);
+          showToast(text:"${"The address was not added successfully.".tr}\n${state.message}", state: ToastStates.EROOR);
 
         }
       } ,

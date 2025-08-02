@@ -40,7 +40,9 @@ class _MyCartForDepositState extends State<MyCartForDeposit> {
 
     return BlocConsumer<CartCubit,CartStates>(
       listener:(context, state) {
-
+if(state is DepositForOkyOrderErrorState){
+  showToast(text: state.error, state: ToastStates.SUCCESS);
+}
       } ,
       builder:(context, state) => Stack(
         children: [
@@ -68,19 +70,21 @@ class _MyCartForDepositState extends State<MyCartForDeposit> {
               ),
 
               visibleRight:false,),
-            body: CartCubit.get(context).cartListDepositThreshold.isNotEmpty?
-            Stack(
-              children: [
-                buildDepositOrdersList(ordersItem:CartCubit.get(context).cartListDepositThreshold  ,isEdite: false),
-
-              ],
-            ):Center(child: Text("لم يتم اضافة اي طلب للحافظة",style:AppTextStyles.buttonTextStyle,)),
+            body:
+            ConditionalBuilder(
+              condition:state is! DepositForOkyOrderLoadingState ,
+                builder:(context) => CartCubit.get(context).
+                cartListDepositThreshold.isNotEmpty? buildDepositOrdersList(
+                    ordersItem:CartCubit.get(context).cartListDepositThreshold  ,isEdite: false):
+        Center(child: Text("لم يتم اضافة اي طلب للحافظة",style:AppTextStyles.buttonTextStyle,)) ,
+                fallback: (context) =>SizedBox() ,
+            )
 
 
 
 
           ),
-          if (state is OrderLoadingState)
+          if (state is DepositForOkyOrderLoadingState||state is PutImageForDepositLoadStateStates||state is PostImageAsFileForDepositLoadStateStates)
             Container(
               color: Colors.black.withOpacity(0.3),
               child: Center(

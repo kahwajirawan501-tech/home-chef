@@ -52,6 +52,15 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> with SingleTickerProvid
           DrawerCubit.get(context).getHistory();
 
         }
+        if(state is GetOrderGoingErrorStateStates){
+          showToast(text: state.message, state: ToastStates.SUCCESS);
+        }
+        if(state is GetOrderHistoryErrorStateStates){
+          showToast(text: state.message, state: ToastStates.SUCCESS);
+        }
+        if(state is DeletedOrderUserErrorStateStates){
+          showToast(text: state.massege, state: ToastStates.SUCCESS);
+        }
       },
       builder: (context, state) => Scaffold(
         backgroundColor: AppColor.backgroundColor,

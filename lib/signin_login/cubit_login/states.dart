@@ -13,9 +13,8 @@ class LoginSuccessState extends LoginStates {
 }
 
 class LoginErrorState extends LoginStates {
-  var error;
-  int statusCode;
-  LoginErrorState(this.error,this.statusCode);
+  String message;
+  LoginErrorState(this.message);
 }
 
 class LoginIsPasswordStateStates extends LoginStates {
@@ -36,9 +35,9 @@ class ForgotPasswordSuccessState extends LoginStates {
 
 }
 class ForgotPasswordErrorState extends LoginStates {
-  var error;
-  int statusCode;
-  ForgotPasswordErrorState(this.error,this.statusCode);
+  String message;
+
+  ForgotPasswordErrorState(this.message);
 }
 
 class ResetPasswordLoadingState extends LoginStates {}
@@ -49,7 +48,7 @@ class ResetPasswordSuccessState extends LoginStates {
 
 }
 class ResetPasswordErrorState extends LoginStates {
-  var error;
-  int statusCode;
-  ResetPasswordErrorState(this.error,this.statusCode);
+  String message;
+
+  ResetPasswordErrorState(this.message);
 }

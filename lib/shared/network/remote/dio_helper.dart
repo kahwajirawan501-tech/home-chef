@@ -4,7 +4,7 @@ class DioHelper{
   static init(){
     dio=Dio(
         BaseOptions(
-          baseUrl: 'http://192.168.43.142:3000/',//url project
+          baseUrl: 'http://192.168.43.143:3000/',//url project
 
           receiveDataWhenStatusError: true,
 

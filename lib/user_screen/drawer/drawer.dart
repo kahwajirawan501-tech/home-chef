@@ -29,7 +29,9 @@ class DrawerScreen extends StatelessWidget {
     String role=CacheHelper.getData(key: "role")??" ";
     return BlocConsumer<SplashCubit,SplashStates>(
       listener: (context, state) {
-
+        if(state is UserInformationByIdErrorState){
+          showToast(text: state.message, state: ToastStates.SUCCESS);
+        }
       },
       builder: (context, state) =>  Drawer(
         backgroundColor: AppColor.backgroundColor,

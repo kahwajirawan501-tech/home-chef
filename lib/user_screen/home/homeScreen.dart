@@ -94,6 +94,15 @@ class _HomeScreen1State extends State<HomeScreen1> {
           //     SplashCubit.get(context).getChefsByCategories(idCategories: idCategories);
           //   }
           // }
+          if(state is GetCategoriesErrorState){
+            showToast(text: state.message, state: ToastStates.SUCCESS);
+          }
+          if(state is GetChefByCategoriesErrorState){
+            showToast(text: state.message, state: ToastStates.SUCCESS);
+          }
+          if(state is UserInformationByIdErrorState){
+            showToast(text: state.message, state: ToastStates.SUCCESS);
+          }
         },
         builder:(context, state) {
           return  Stack(
@@ -196,6 +205,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                                       categories:SplashCubit.get(context).chefByCategories[index].categories,
                                       description:SplashCubit.get(context).chefByCategories[index].description ,
                                       depositThreshold: SplashCubit.get(context).chefByCategories[index].depositThreshold,
+                                      depositPercentage: SplashCubit.get(context).chefByCategories[index].depositPercentage,
                                     ),context: context);
                                   }),
                                   itemCount:SplashCubit.get(context).chefByCategories.length+1) ,

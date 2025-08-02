@@ -20,8 +20,8 @@ import '../component/item_food_search_component.dart' show popularItemSearchFood
 
 class SearchScreenItemD extends StatefulWidget {
   final String searchKeyword;
-  final double?depositThreshold;
-  const SearchScreenItemD({super.key, required this.searchKeyword, this.depositThreshold});
+
+  const SearchScreenItemD({super.key, required this.searchKeyword,});
 
   @override
   State<SearchScreenItemD> createState() => _SearchScreenItemDState();
@@ -38,7 +38,9 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
     return BlocConsumer<SearchCubit,SearchStates>(
       
       listener: (context, state) {
-        
+        if(state is SearchChefOrDishesErrorState){
+          showToast(text: state.error, state: ToastStates.SUCCESS);
+        }
       },
       builder: (context, state) => Stack(
         children: [
@@ -73,26 +75,6 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
                         Navigator.pop(context);
                       },):Text("")
                   ),
-                  // childActionsRightPortrait: filter(onTap: () {
-                  //
-                  //   showDialog(
-                  //     barrierColor: HexColor("#646982").withOpacity(0.7),
-                  //     // <-- لون الخلفية الشفافة
-                  //
-                  //     context: context,
-                  //     builder: (context) => const FilterScreen(),
-                  //   );            },),//filter
-                  // childActionsRightLandscape:filter(onTap: () {
-                  //
-                  //   showDialog(
-                  //     barrierColor: HexColor("#646982").withOpacity(0.7),
-                  //     // <-- لون الخلفية الشفافة
-                  //
-                  //     context: context,
-                  //     builder: (context) => const FilterScreen(),
-                  //   );            },height: 50.h,width: 50.h) ,//filter
-                  // childActionsLeftPortrait:search() ,//search
-                  // childActionsLeftLandscape:search(height: 50.h,width: 50.h), //search
                   visibleRight: false),
 
               body: Padding(
@@ -117,7 +99,8 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
                              separatorBuilder: (context, index) =>popularItemSearchFood
                                (food:SearchCubit.get(context).searchMeals[index],context: context
                                  ,orientation: orientation, chefName: null,
-                                 fromScreen:"SearchScreenItemD" ,depositThreshold: widget.depositThreshold),
+                                 fromScreen:"SearchScreenItemD" ,
+                                ),
                              itemCount: SearchCubit.get(context).searchMeals.length+1),
 
 
