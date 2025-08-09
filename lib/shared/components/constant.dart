@@ -7,3 +7,6 @@ String? phoneNumberUser="";
 String ?imageProfile;
 String imageCopy="assets/images/Image.png";
 
+String? accessToken="";
+String? refreshToken="";
+String? chefId="";

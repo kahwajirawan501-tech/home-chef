@@ -5,7 +5,7 @@ import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 
-void navigateTo({context,widget})=>Navigator.push(//الصفحات لسا معي اذا عملت باك
+navigateTo({context,widget})=>Navigator.push(//الصفحات لسا معي اذا عملت باك
     context
     , MaterialPageRoute(
   builder: (context)=>widget,
@@ -456,3 +456,97 @@ Widget buttonSheet({
     );
 
 
+
+
+Widget defaultTextFieldItem({
+  required TextEditingController controller,
+  required TextInputType type,
+  Function? onSubmit,
+  Function? onChange,
+  bool isPassword = false,
+  required validate,
+  String? label,
+  String? hint,
+  IconData? prefix,
+  IconData? suffix,
+  Function? suffixPressed,
+  HexColor? color,
+  double? width,
+  double? height,
+  double? hightt,
+}) => SizedBox(
+  height: height ?? 60.0, // إضافة قيمة افتراضية للطول إذا لم يتم تحديده
+  width: width ?? double.infinity, // إضافة قيمة افتراضية للعرض إذا لم يتم تحديده
+  child: TextFormField(
+    controller: controller,
+    keyboardType: type,
+    obscureText: isPassword,
+    cursorColor: color,
+    validator: validate,
+    maxLines: null, // تمكين النص من التمدد عبر الأسطر
+    textAlign: TextAlign.start, // النص سيظهر من بداية الـ TextField
+    decoration: InputDecoration(
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(
+          color: HexColor("#E8EAED"),
+        ),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(
+          color: HexColor("#E8EAED"),
+          width: 1.5,
+        ),
+      ),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: 20.0,  // المسافة الجانبية للنص داخل الحقل
+        vertical: 12.0,  // المسافة الرأسية للنص في المربع
+      ),
+      hintStyle: AppTextStyles.buttonTextStyle.copyWith(
+        color: HexColor("#9C9BA6"),
+        fontWeight: FontWeight.normal,
+        overflow: TextOverflow.fade,
+      ),
+      alignLabelWithHint: false,
+      filled: true,
+      fillColor: color,
+      labelText: label,
+      hintText: hint,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      suffixIcon: suffix != null
+          ? IconButton(
+        onPressed: () {
+          if (suffixPressed != null) suffixPressed!();
+        },
+        icon: Icon(suffix, color: Colors.black),
+      )
+          : null,
+    ),
+  ),
+);
+Widget defaultTextButton({
+  required VoidCallback? function,
+  required String text,
+  required Color color,
+}) => TextButton(
+  onPressed: function,
+  child: Text(text, style: AppTextStyles.textButtonTextStyle),
+);
+
+
+Widget defaultIconButton({
+  required VoidCallback? function,
+  required HexColor color,
+  required Icon icon,
+}) => Container(
+  padding: EdgeInsets.only(left: 8),
+  width: 45,
+  height: 45,
+  clipBehavior: Clip.antiAliasWithSaveLayer,
+  decoration: ShapeDecoration(shape: CircleBorder(), color: color),
+
+  child: Center(child: IconButton(onPressed: function, icon: icon)),
+);

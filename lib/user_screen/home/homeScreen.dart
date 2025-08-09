@@ -196,7 +196,8 @@ class _HomeScreen1State extends State<HomeScreen1> {
                                   shrinkWrap: true,
                                   physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
                                   itemBuilder: (context, index) =>SizedBox(height: 8.h,),
-                                  separatorBuilder: (context, index) => chefCardRow(chef:SplashCubit.get(context).chefByCategories[index],context: context,onTap:  () {
+                                  separatorBuilder: (context, index) =>
+                                      chefCardRow(chef:SplashCubit.get(context).chefByCategories[index],context: context,onTap:  () {
                                     navigateTo(widget:
                                     ChefDetails(
                                       fullName: SplashCubit.get(context).chefByCategories[index].fullName,
@@ -206,6 +207,8 @@ class _HomeScreen1State extends State<HomeScreen1> {
                                       description:SplashCubit.get(context).chefByCategories[index].description ,
                                       depositThreshold: SplashCubit.get(context).chefByCategories[index].depositThreshold,
                                       depositPercentage: SplashCubit.get(context).chefByCategories[index].depositPercentage,
+                                        averageRating:SplashCubit.get(context).chefByCategories[index].averageRating,
+                                      idChef:SplashCubit.get(context).chefByCategories[index].sId ,
                                     ),context: context);
                                   }),
                                   itemCount:SplashCubit.get(context).chefByCategories.length+1) ,
