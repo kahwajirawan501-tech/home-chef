@@ -235,7 +235,7 @@ class _ChefSubmitScreenState extends State<ChefSubmitScreen> {
                                       style: AppTextStyles.textFieldStyle),
                                    SizedBox(height: 8.h),
 
-                                  dropdownComponent(items: ["female","male"], onChanged: (value) {
+                                  dropdownComponent(items: ["female".tr,"male".tr], onChanged: (value) {
                                    setState(() {
                                      gender=value;
                                    });

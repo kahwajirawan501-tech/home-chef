@@ -14,6 +14,7 @@ import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
 import 'package:home_chef/user_screen/cart/edit_my_cart.dart';
 import 'package:home_chef/user_screen/cart/showDialog.dart';
+import 'package:home_chef/user_screen/cart/utils.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Address.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Component.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
@@ -36,16 +37,6 @@ class _MyCartState extends State<MyCart> {
   var date=TextEditingController();
   var hour=TextEditingController();
   TimeOfDay? selectedTime;
-
-  List<String>deliveryType=[
-    "with_delivery",
-    "without_delivery"
-  ];
-  List<String>stateType=[
-    "direct",
-    "Scheduled"
-  ];
-
 
   int _selectedIndexDelivery=-1;
   int _selectedIndexState=-1;
@@ -181,7 +172,7 @@ class _MyCartState extends State<MyCart> {
                                     (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                                   SizedBox(height: 16.h,),
                                   SizedBox(
-                                    height: 40.h,
+                                    height: 45.h,
 
                                     child: ListView.separated(
                                       scrollDirection: Axis.horizontal,
@@ -192,8 +183,8 @@ class _MyCartState extends State<MyCart> {
                                               _selectedIndexDelivery = index; // تحديد العنصر عند الضغط عليه
                                             });
                                           },
-                                          child: _deliveryTypeChip(deliveryType[index], context,isSelected: _selectedIndexDelivery == index)) ,
-                                      itemCount: deliveryType.length,
+                                          child: _deliveryTypeChip(typeLabel(typeKeys[index]), context,isSelected: _selectedIndexDelivery == index)) ,
+                                      itemCount: typeKeys.length,
                                     ),
                                   ),
                                   SizedBox(height: 16.h,),
@@ -201,7 +192,7 @@ class _MyCartState extends State<MyCart> {
                                     (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                                   SizedBox(height: 16.h,),
                                   SizedBox(
-                                    height: 40.h,
+                                    height: 45.h,
 
                                     child: ListView.separated(
                                       scrollDirection: Axis.horizontal,
@@ -212,8 +203,8 @@ class _MyCartState extends State<MyCart> {
                                               _selectedIndexState = index; // تحديد العنصر عند الضغط عليه
                                             });
                                           },
-                                          child: _deliveryTypeChip(stateType[index], context,isSelected: _selectedIndexState == index)) ,
-                                      itemCount: stateType.length,
+                                          child: _deliveryTypeChip(typeLabelState(typeKeysState[index]), context,isSelected: _selectedIndexState == index)) ,
+                                      itemCount: typeKeysState.length,
                                     ),
                                   ),
 
@@ -395,7 +386,7 @@ class _MyCartState extends State<MyCart> {
                                   date: date.text,
                                   time: hour.text,
                                   address: selectedAddress!.id.toString() ,
-                                  deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                  deliveryMethod:typeKeys[_selectedIndexDelivery],
                                   );}
 
                                         if(_selectedIndexState==1&&
@@ -405,7 +396,7 @@ class _MyCartState extends State<MyCart> {
                                             type: "scheduled",
                                             date: date.text,
                                             time: hour.text,
-                                            deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                            deliveryMethod:typeKeys[_selectedIndexDelivery],
                                           );}
 
 
@@ -423,7 +414,7 @@ class _MyCartState extends State<MyCart> {
                                                 type: "scheduled",
                                                 date: date.text,
                                                 time: hour.text,
-                                                deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                                deliveryMethod:typeKeys[_selectedIndexDelivery],
                                               );
                                               Navigator.of(context).pop();
 
@@ -446,7 +437,7 @@ class _MyCartState extends State<MyCart> {
                                                 time: hour.text,
                                                 address:selectedAddress!.id.toString(),
 
-                                                deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                                deliveryMethod:typeKeys[_selectedIndexDelivery],
                                               );
                                               Navigator.of(context).pop();
 
@@ -461,13 +452,13 @@ class _MyCartState extends State<MyCart> {
                                           CartCubit.get(context).postOrderDirect(
                                             type: "direct",
                                             address: selectedAddress!.id.toString(),
-                                            deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                            deliveryMethod:typeKeys[_selectedIndexDelivery],
                                           );
                                         }
                                         if(_selectedIndexState==0&&_selectedIndexDelivery==1){
                                           CartCubit.get(context).postOrderDirectWithoutDelivery(
                                             type: "direct",
-                                            deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                                            deliveryMethod:typeKeys[_selectedIndexDelivery],
                                           );
                                         }
                                       }
@@ -485,7 +476,7 @@ class _MyCartState extends State<MyCart> {
                     },
                   ),
                 ],
-              ):Center(child: Text("لم يتم اضافة اي طلب للحافظة",style:AppTextStyles.buttonTextStyle,)),
+              ):Center(child: Text( "No request has been added to the wallet.".tr,style:AppTextStyles.buttonTextStyle,)),
 
 
 
@@ -510,6 +501,7 @@ class _MyCartState extends State<MyCart> {
         left: Directionality.of(context) == TextDirection.ltr ? 10.0.w : 0.0.w,
       ),
       padding:  EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      alignment: Alignment.center,
       decoration: BoxDecoration(
 
         color: isSelected ? AppColor.primaryColor : AppColor.boxColors,

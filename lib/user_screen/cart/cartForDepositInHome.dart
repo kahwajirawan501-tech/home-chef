@@ -76,7 +76,7 @@ if(state is DepositForOkyOrderErrorState){
                 builder:(context) => CartCubit.get(context).
                 cartListDepositThreshold.isNotEmpty? buildDepositOrdersList(
                     ordersItem:CartCubit.get(context).cartListDepositThreshold  ,isEdite: false):
-        Center(child: Text("لم يتم اضافة اي طلب للحافظة",style:AppTextStyles.buttonTextStyle,)) ,
+        Center(child: Text("No request has been added to the wallet.".tr,style:AppTextStyles.buttonTextStyle,)) ,
                 fallback: (context) =>SizedBox() ,
             )
 

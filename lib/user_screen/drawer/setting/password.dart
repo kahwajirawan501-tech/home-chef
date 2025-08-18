@@ -151,7 +151,7 @@ class _PassWordScreenState extends State<PassWordScreen> {
 
                     }
                   }
-                }, text: "Update"),
+                }, text: "Update".tr),
               ),
             ),
 

@@ -42,7 +42,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
 
 
         else if(state is DeleteDepositReceiversErrorState){
-          showToast(text:"Deposit Receivers was not Delete successfully.", state: ToastStates.EROOR);
+          showToast(text:"The account was not deleted successfully.".tr, state: ToastStates.EROOR);
 
         }
       },
@@ -53,7 +53,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Deposit Receivers",style: AppTextStyles.searchTextStyle,),
+                  Text("Deposit Receivers".tr,style: AppTextStyles.searchTextStyle,),
                 ],
               ), context: context,
               leadingWidget: Builder(
@@ -84,7 +84,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
                                         title:"Full Name".tr,onTap: () {},
                                         subtitle:DepositReceiversCubit.get(context).deposit[index].fullName!,
                                         isSubtitle: true,isTrailing: false,),
-                                    buildMenuItem(image: "assets/images/user.png",title:  "Method",onTap:  () {}
+                                    buildMenuItem(image: "assets/images/user.png",title:  "Method".tr,onTap:  () {}
                                         ,subtitle:DepositReceiversCubit.get(context).deposit[index].method!
                                         ,isSubtitle: true,isTrailing: false),
                                     buildMenuItem(image: "assets/images/phone.png",title:  "Phone Number".tr,onTap:() {}

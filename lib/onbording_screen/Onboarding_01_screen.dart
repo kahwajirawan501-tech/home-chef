@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/onbording_screen/onbording_data.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
@@ -94,7 +95,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     }
                   }
                         },
-                        child:  Text("Skip",style: AppTextStyles.bodyTextStyle,),
+                        child:  Text("Skip".tr,style: AppTextStyles.bodyTextStyle,),
                       ),
                     ],
                   ),

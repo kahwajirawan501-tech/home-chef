@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocode/geocode.dart';
+import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:home_chef/delivery/cubit/states.dart';
 import 'package:home_chef/delivery/model/acceptOrder.dart';
@@ -80,7 +81,7 @@ Future<void> putAcceptOrder({required String idOrder}) async {
       token: CacheHelper.getData(key: "accessToken")
 ,
     data: {
-  "deliveryPersonId": "6823afa347b99e37caea883f"
+  "deliveryPersonId": CacheHelper.getData(key: "id")
   }
   ).then((value) {
     print(value.data);
@@ -132,7 +133,7 @@ Future<void> putMarkDeliveredOrder({required String idOrder}) async {
       token: CacheHelper.getData(key: "accessToken")
       ,
       data: {
-        "deliveryPersonId": idOrder
+        "deliveryPersonId": CacheHelper.getData(key: "id")
       }
   ).then((value) {
     print(value.data);
@@ -199,9 +200,9 @@ Future<String> getDetailedAddressFromLatLng(LatLng position) async {
 
       // ندمج الأجزاء المتوفرة فقط
       final parts = [
-        if (houseNumber != null) "بناء رقم $houseNumber",
-        if (road != null) "شارع $road",
-        if (neighbourhood != null) "جوار $neighbourhood",
+        if (houseNumber != null) "${"Building number".tr}$houseNumber",
+        if (road != null) "${"Street".tr}$road",
+        if (neighbourhood != null) "${"Neighbor".tr}$neighbourhood",
         if (suburb != null) "$suburb",
         if (city != null) "$city",
         if (state != null) "$state",

@@ -61,6 +61,7 @@ emit(LoginLoadingState());
       ));
     }).catchError((error) {
       print("LoginErrorState");
+      print(error.toString());
       String message = 'Unexpected error occurred';
 
       if (error.response != null && error.response?.data != null) {

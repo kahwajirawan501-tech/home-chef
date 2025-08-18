@@ -57,7 +57,7 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
 
 
         else if(state is UpdateDeleteDepositReceiversErrorState){
-          showToast(text:"Deposit Receivers was not updated successfully.", state: ToastStates.EROOR);
+          showToast(text:"The account has not been updated successfully.".tr, state: ToastStates.EROOR);
 
         }
       },
@@ -71,7 +71,7 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Edit Deposit Receivers",style: AppTextStyles.searchTextStyle,),
+                    Text("Edit Deposit Receivers".tr,style: AppTextStyles.searchTextStyle,),
 
                   ],
                 ), context: context,

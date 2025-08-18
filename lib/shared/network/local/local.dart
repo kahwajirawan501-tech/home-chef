@@ -224,10 +224,141 @@ class MyLocal implements Translations {
       "Your request is awaiting the chef's approval.":"طلبك بانتظار موافقة الشيف.",
 "Your request is pending, waiting for direct acceptance.":"طلبك قيد الانتظار، بانتظار قبول مباشر.",
       "Your request is scheduled and is awaiting approval.":"طلبك مجدول ويُنتظر قبوله من الشيف.",
-      "This location is not currently available for delivery in our app.":"هذا الموقع لا يتوفر توصيل له في تطبيقنا حاليا"
+      "This location is not currently available for delivery in our app.":"هذا الموقع لا يتوفر توصيل له في تطبيقنا حاليا",
+     "Your journey to the delicious bite begins here": "رحلتك نحو اللقمة الشهية تبدأ هنا",
+      "Search meal, chef":"ابحث عن الوجبات، الشيف",
+      "The previous research":"البحث السابق",
+      "Suggested meals":"وجبات مقترحة",
+      "meal":"وجبة",
+      "home":"منزل",
+      "work":"مكان عمل ",
+      "other":"مكان آخر",
+      "With_delivery":"مع توصيل",
+      "Without_delivery":"من دون توصيل",
+      "Direct":"مباشر",
+      "Scheduled":"تواصي",
+      "The account was not deleted successfully.":"لم يتم حذف الحساب بنجاح",
+      "Deposit Receivers":"مستلمو الإيداع",
+    "Method":  "طريقة",
+      "The account was not added successfully.": "لم يتم اضافة الحساب بنجاح",
+      "Add Deposit Receivers":"ضافة مستلم إيداع",
+      "The account has not been updated successfully.":"لم يتم تحديث الحساب بنجاح",
+      "Edit Deposit Receivers":"تعديل مستلمي الإيداع",
+    "Building number" : " بناء رقم",
+      "Street":"شارع ",
+      "Neighbor":"جوار",
+      "Skip":"تجاوز",
+"female":"أنثى",
+      "male":"ذكر",
+      "No request has been added to the wallet.":"لم يتم اضافة اي طلب للحافظة",
+      "Your request requires a deposit.":"طلبك يحتاج إلى رعبون",
+      "Since this order is a recommendation and its price exceeds the allowed "
+          "limit without a deposit, an advance payment must be made before preparations begin.":
+      "نظرًا لأن هذا الطلب تواصي وسعره يتجاوز الحد المسموح بدون رعبون، يجب دفع دفعة مقدّمة قبل بدء التحضير.",
+"Total demand:":"إجمالي الطلب:",
+"The value of the required down payment:":"قيمة الرعبون المطلوب:",
+      "from the request":" من الطلب  ",
+      "Your request will be sent to the chef for approval, and then please "
+          "upload a picture of the payment receipt.":"سيتم إرسال طلبك إلى الطاهي للموافقة، وبعدها يُرجى رفع صورة إيصال الدفع.",
+"Cancellation":"إلغاء",
+      "Confirmation":"تأكيد",
+      "with delivery":"مع توصيل",
+      "without delivery":" من دون توصيل",
+      "Write your comment...":"اكتب تعليقك...",
+"Add at least one rating":"أضِف تقييمًا واحدًا على الأقل",
+      "Send Rating":"إرسال التقييم",
+      "Unknown delivery":"توصيل غير معروف",
+      "Number for communication ":"رقم للتواصل",
+      "So the site is rejected.":"إذن الموقع مرفوض",
+      "Please allow the app to access the location.":"يرجى السماح للتطبيق بالوصول إلى الموقع.",
+      "Okay":"حسناً",
+      "So the site is always rejected.":"إذن الموقع مرفوض دائمًا",
+      "Please adjust the access permissions for the site in the app settings.":"يرجى تعديل صلاحية الوصول للموقع من إعدادات التطبيق."
+      ,"Open settings":"فتح الإعدادات",
+      "The site service is not activated.":"خدمة الموقع غير مفعلة",
+      "Please activate the location service from the device settings.":"يرجى تفعيل خدمة الموقع من إعدادات الجهاز",
+     "Cancel" :"إلغاء",
+      "Update":"تحديث",
+
     },
 
     "en": {
+      "Update":"Update",
+      "Cancel":"Cancel",
+      "Please activate the location service from the device settings.":"Please activate the location service from the device settings.",
+      "The site service is not activated.":"The site service is not activated.",
+      "Open settings":"Open settings",
+      "Please adjust the access permissions for the site in the app settings.":"Please adjust the access permissions for the site in the app settings.",
+      "So the site is always rejected.":"So the site is always rejected.",
+      "Okay":"Okay",
+      "Please allow the app to access the location.":"Please allow the app to access the location.",
+      "So the site is rejected.":"So the site is rejected.",
+      "Number for communication ":"Number for communication ",
+      "Unknown delivery":"Unknown delivery",
+
+      "Send Rating":"Send Rating",
+
+  "Add at least one rating":"Add at least one rating",
+
+      "Write your comment...":"Write your comment...",
+
+      "without delivery":"without delivery",
+      "with delivery":"with delivery",
+
+      "Confirmation":"Confirmation",
+      "Cancellation":"Cancellation",
+
+      "Your request will be sent to the chef for approval,"
+          " and then please upload a picture of the payment receipt.":"Your request will be sent to the chef for approval, and then please upload a picture of the payment receipt.",
+      "from the request":"from the request",
+
+      "The value of the required down payment:":"The value of the required down payment:",
+
+      "Total demand:":"Total demand:",
+
+      "Since this order is a recommendation and its price exceeds the allowed limit without a deposit, an advance payment must be made before preparations begin.":"Since this order is a recommendation and its price exceeds the allowed limit without a deposit, an advance payment must be made before preparations begin.",
+
+      "Your request requires a deposit.":"Your request requires a deposit",
+
+      "No request has been added to the wallet.":"No request has been added to the wallet.",
+
+  "female":"female",
+      "male":"male",
+
+      "Skip":"Skip",
+
+      "Neighbor":"Neighbor",
+
+  "Street":"Street ",
+
+      "Building number" : "Building number",
+
+      "Edit Deposit Receivers":"Edit Deposit Receivers",
+
+      "The account has not been updated successfully.":"The account has not been updated successfully.",
+
+      "Add Deposit Receivers":"Add Deposit Receivers",
+  "The account was not added successfully.": "The account was not added successfully.",
+
+  "Method":  "Method",
+      "Deposit Receivers":"Deposit Receivers",
+      "The account was not deleted successfully.":"The account was not deleted successfully.",
+      "home":"home",
+      "work":"work ",
+      "other":"other",
+  "With_delivery":"With_delivery",
+  "Without_delivery":"Without_delivery",
+  "Direct":"Direct",
+  "Scheduled":"Scheduled",
+      "Your journey to the delicious bite begins here": "Your journey to the delicious bite begins here"
+
+      ,
+      "meal":"meal",
+
+      "Suggested meals":"Suggested meals",
+      "Search meal, chef":"Search meal, chef",
+  "The previous research":"The previous research"
+,
   "This location is not currently available for delivery in our app.":"This location is not currently available for delivery in our app.",
 
   "Your request is scheduled and is awaiting approval.":"Your request is scheduled and is awaiting approval.",

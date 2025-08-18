@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -219,7 +220,7 @@ Widget textFieldSearch({
   onSubmitted:onSubmitted ,
   // يتم استدعاؤها عند تغيير النص
   decoration: InputDecoration(
-    hintText: "Search dishes, chef",
+    hintText: "Search meal, chef".tr,
     hintStyle: AppTextStyles.buttonTextStyle.copyWith(
       color: AppColor.appBarColors,
       fontWeight: FontWeight.normal,

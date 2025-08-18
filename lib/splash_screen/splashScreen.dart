@@ -62,13 +62,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 context,
                 MaterialPageRoute(builder: (context) => DeliveryHomeScreen()),
               );
-            }else{
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => HomeScreen1()),
-              );
             }
           }
+        }else{
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => HomeScreen1()),
+          );
         }
 
       }

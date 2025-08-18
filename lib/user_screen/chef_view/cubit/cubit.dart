@@ -40,12 +40,12 @@ class ChefViewCubit extends Cubit<ChefViewStates> {
 
 // for get meals by idCategories
   List<MealsByCategoriesModel>mealsByCategoriesChef=[];
-Future<void> getMealsByCategoriesById({required String idCategories}) async {
+Future<void> getMealsByCategoriesById({required String idCategories ,required String idChef}) async {
   emit(GetMealsByCategoriesLoadingState());
   print("GetMealsByCategoriesLoadingState");
 
   await  DioHelper.getData(
-    url: '/meals/category/$idCategories',
+    url: '/meals/by-category?categoryId=${idCategories}&chefId=${idChef}',
   ).then((value) {
     print(value.data);
     mealsByCategoriesChef = List<MealsByCategoriesModel>.from(
@@ -56,9 +56,16 @@ Future<void> getMealsByCategoriesById({required String idCategories}) async {
   }).catchError((error) {
     String message = 'Unexpected error occurred';
 
-    if (error.response != null && error.response?.data != null) {
-      message = error.response?.data['message'] ?? message;
-    }    print("GetMealsByCategoriesErrorState");
+    if (error is DioError) {
+      if (error.response != null && error.response?.data != null) {
+        message = error.response?.data['message'] ?? message;
+      }
+    } else {
+      print('Non-Dio error: $error');
+    }
+
+    print("GetMealsByCategoriesErrorState");
     emit(GetMealsByCategoriesErrorState(message));
-  });
+  }
+  );
 }}

@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get/get.dart ' as t;
 import 'package:home_chef/Model/addressModel.dart';
 import 'package:home_chef/Model/chefModel.dart';
 import 'package:home_chef/Model/deliveryModel.dart';
@@ -35,6 +36,30 @@ class DrawerCubit extends Cubit<DrawerStates> {
     getCurrentLocation(context); // استدعاء جلب الموقع فور إنشاء الخريطة
   }
 
+  bool _isLocationDialogOpen = false;
+
+  Future<void> _showSingleDialog({
+    required BuildContext context,
+    required Widget dialog,
+  }) async {
+    if (_isLocationDialogOpen) return;
+    _isLocationDialogOpen = true;
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      useRootNavigator: true, // مهم حتى يغلق أي Dialog على مستوى الـ root
+      builder: (_) => dialog,
+    );
+
+    _isLocationDialogOpen = false;
+  }
+
+  void _closeAnyDialog(BuildContext context) {
+    if (Navigator.of(context, rootNavigator: true).canPop()) {
+      Navigator.of(context, rootNavigator: true).pop();
+    }
+  }
 
 
   Future<void> getCurrentLocation(BuildContext context) async {
@@ -43,98 +68,95 @@ class DrawerCubit extends Cubit<DrawerStates> {
 
     emit(LocationLoadState());
 
-    // التحقق من تفعيل خدمة الموقع
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      // إظهار Dialog لطلب تفعيل الموقع
-      await showDialog(
-
-        context: context,
-        builder: (context) => AlertDialog(
-          backgroundColor: AppColor.backgroundColor,
-          title: Text("خدمة الموقع غير مفعلة"),
-          content: Text("يرجى تفعيل خدمة الموقع من إعدادات الجهاز."),
-          actions: [
-            TextButton(
-              onPressed: () async {
-                Navigator.pop(context); // إغلاق الـDialog
-
-                await Geolocator.openLocationSettings(); // فتح إعدادات الموقع]
-
-              },
-              child: Text("فتح الإعدادات",style:AppTextStyles.appBarTextStyle,),
-            ),
-            TextButton(
-              onPressed: () async {
-                Navigator.pop(context);
-                Navigator.pop(context);
-                // إغلاق الـDialog
-              },
-              child: Text("إلغاء",style:AppTextStyles.appBarTextStyle,),
-            ),
-          ],
-        ),
-      );
-      return;
-    }
-
-    // التحقق من الصلاحيات
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
+    try {
+      // التحقق من الصلاحيات
+      permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
-        // إظهار Dialog لطلب الإذن
-        await showDialog(
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          await _showSingleDialog(
+            context: context,
+            dialog: AlertDialog(
+              title: Text("So the site is rejected.".tr),
+              content: Text("Please allow the app to access the location.".tr),
+              actions: [
+                TextButton(
+                  onPressed: () => _closeAnyDialog(context),
+                  child: Text("Okay".tr),
+                ),
+              ],
+            ),
+          );
+          emit(LocationErrorState("permission_denied"));
+          return;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        await _showSingleDialog(
           context: context,
-          builder: (context) => AlertDialog(
-            title: Text("إذن الموقع مرفوض"),
-            content: Text("يرجى السماح للتطبيق بالوصول إلى الموقع."),
+          dialog: AlertDialog(
+            title: Text("So the site is always rejected.".tr),
+            content: Text("Please adjust the access permissions for the site in the app settings.".tr),
             actions: [
               TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text("حسناً"),
+                onPressed: () async {
+                  _closeAnyDialog(context);
+                  await Geolocator.openAppSettings();
+                },
+                child: Text("Open settings".tr),
               ),
             ],
           ),
         );
+        emit(LocationErrorState("permission_denied_forever"));
         return;
       }
-    }
 
-    if (permission == LocationPermission.deniedForever) {
-      // إظهار Dialog يطلب من المستخدم تعديل الصلاحية من إعدادات التطبيق
-      await showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text("إذن الموقع مرفوض دائمًا"),
-          content: Text("يرجى تعديل صلاحية الوصول للموقع من إعدادات التطبيق."),
-          actions: [
-            TextButton(
-              onPressed: () async {
-                Navigator.pop(context);
-                await Geolocator.openAppSettings(); // فتح إعدادات التطبيق
-              },
-              child: Text("فتح الإعدادات"),
-            ),
-          ],
-        ),
+      // التحقق من تفعيل خدمة الموقع
+      serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        await _showSingleDialog(
+          context: context,
+          dialog: AlertDialog(
+            backgroundColor: AppColor.backgroundColor,
+            title: Text("The site service is not activated.".tr),
+            content: Text("Please activate the location service from the device settings.".tr),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  _closeAnyDialog(context);
+                  await Geolocator.openLocationSettings();
+                },
+                child: Text("Open settings".tr, style: AppTextStyles.appBarTextStyle),
+              ),
+              TextButton(
+                onPressed: () => _closeAnyDialog(context),
+                child: Text("Cancel".tr, style: AppTextStyles.appBarTextStyle),
+              ),
+            ],
+          ),
+        );
+        emit(LocationErrorState("service_disabled"));
+        return;
+      }
+
+      // جلب الموقع
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
       );
-      return;
-    }
 
-    // جلب الموقع
-    Position position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
-    );
+      selectedLocation = LatLng(position.latitude, position.longitude);
+      emit(LocationUpdatedState());
 
-    selectedLocation = LatLng(position.latitude, position.longitude);
-    emit(LocationUpdatedState());
-
-    // تحريك الكاميرا إلى الموقع الحالي
-    if (mapController != null) {
-      mapController!.animateCamera(
-        CameraUpdate.newLatLngZoom(selectedLocation!, 14),
-      );
+      // تحريك الكاميرا
+      if (mapController != null) {
+        mapController!.animateCamera(
+          CameraUpdate.newLatLngZoom(selectedLocation!, 14),
+        );
+      }
+    } catch (e) {
+      emit(LocationErrorState(e.toString()));
     }
   }
 
@@ -466,15 +488,12 @@ print(CacheHelper.getData(key: "accessToken"));
     emit(postRatingLoadStateStates());
     print("postRatingLoadStateStates");
 
-    await  DioHelper.postDataUser(
-      url: '/review',
-      query: ratings,
+    await  DioHelper.postData(
+      url: '/review/batch',
+      data: {'reviews': ratings},              // << here
       token: CacheHelper.getData(key: "accessToken"),
     ).then((value) {
       print(value.data);
-
-
-
       print("postRatingSucssessfullStateStates");
       emit(postRatingSucssessfullStateStates());
     }).catchError((error) {

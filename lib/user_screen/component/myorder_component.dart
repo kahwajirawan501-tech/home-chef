@@ -72,8 +72,8 @@ profileImage=order.deliveryPerson!.profileImage;
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          order.deliveryMethod == 'with_delivery'?Text("with delivery",
-            style: AppTextStyles.textFieldStyle.copyWith(color: statusColor),):Text("without delivery", style: AppTextStyles.textFieldStyle.copyWith(color: statusColor))
+          order.deliveryMethod == 'with_delivery'?Text("with delivery".tr,
+            style: AppTextStyles.textFieldStyle.copyWith(color: statusColor),):Text("without delivery".tr, style: AppTextStyles.textFieldStyle.copyWith(color: statusColor))
           ,
           SizedBox(height: 12.h),
 
@@ -200,15 +200,13 @@ profileImage=order.deliveryPerson!.profileImage;
                   bgColor: AppColor.primaryColor,
                   textColor: Colors.white,
                     onPressed: () {
-                      final role = CacheHelper.getData(key: "role");
-                      final userId = CacheHelper.getData(key: "id");
+
                       String? orderAtTime=order.createdAt;
                       DateTime dateTime = DateTime.parse(orderAtTime!).toLocal(); // لضبط التوقيت المحلي
                       String formatted = DateFormat('dd MMM, hh:mm a').format(dateTime);
 
                       String? chefName=order.items![0].meal!.chefId!.fullName;
                       String? chefProfileImage=order.items![0].meal!.chefId!.profileImage;
-                      String? username=order.user!.fullName;
 
 
                       final simplifiedItems = order.items

@@ -100,6 +100,11 @@ class LocationUpdatedState extends DrawerStates {
 class LocationLoadState extends DrawerStates {
 
 }
+class LocationErrorState extends DrawerStates {
+String ms;
+LocationErrorState(this.ms);
+}
+
 
 
 class PutUpdateLocationLoadingState extends DrawerStates {}

@@ -11,7 +11,8 @@ import 'package:home_chef/user_screen/food_details/foodDetails.dart';
 
 Widget popularItemSearchFood(
     {required MealsByCategoriesModel food,
-      required BuildContext context,required orientation,required chefName,
+
+      required BuildContext context,required orientation,required chefName,required chefAverageRating,
       required fromScreen}) {
   return InkWell(
     onTap: () {
@@ -30,6 +31,8 @@ Widget popularItemSearchFood(
         fromScreen: fromScreen,
           depositThreshold:food.chefId!.depositThreshold!,
           depositPercentage:food.chefId!.depositPercentage!,
+        averageRating: food.averageRating!,
+        chefAverageRating: chefAverageRating,
 
       ));
 
@@ -122,7 +125,7 @@ Widget popularItemSearchFood(
                   Row(
                     children: [
                       Icon(Icons.star_border_outlined, size: 15.spMin, color: AppColor.primaryColor),
-                      Text("4.5",overflow: TextOverflow.ellipsis,
+                      Text(food.averageRating.toString()??" ",overflow: TextOverflow.ellipsis,
                         maxLines: 1, style:AppTextStyles.appBarTextStyle.copyWith
                           (color: AppColor.textColorCategories),),
                       SizedBox(width: 4.w,),
@@ -138,7 +141,26 @@ Widget popularItemSearchFood(
 
                   Row(
                     children: [
+                      // IconButton(
+                      //   padding: EdgeInsets.zero,
+                      //   constraints: const BoxConstraints(), // لتصغير مساحة الزر
+                      //   icon: Icon(Icons.mode_comment_outlined,
+                      //       size: 25.spMin, color: AppColor.primaryColor),
+                      //   onPressed: () {
+                      //     // افتح صفحة/مودال التعليقات
+                      //     // navigateTo(...); أو showModalBottomSheet(...);
+                      //   },
+                      // ),
+                      // SizedBox(width: 4.w),
+                      // Text(
+                      //   '${food.commentsCount ?? 0}', // إن وجد لديك عدّاد
+                      //   style: AppTextStyles.appBarTextStyle
+                      //       .copyWith(color: AppColor.textColorCategories),
+                      // ),
+
                       Spacer(),
+                      // زر التعليقات
+
                       CircleAvatar(
                         backgroundColor: AppColor.primaryColor,
                         radius: 14.r,

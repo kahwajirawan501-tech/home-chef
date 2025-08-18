@@ -20,6 +20,7 @@ class ChefByCategoriesModel {
  List< Addresses>? addresses;
   int ?depositThreshold;
   int ?depositPercentage;
+  double ?averageRating;
 
   ChefByCategoriesModel(
       {this.sId,
@@ -36,7 +37,7 @@ class ChefByCategoriesModel {
         this.phoneNumber,
         this.appartment,
         this.description,
-        this.available,this.addresses,this.depositThreshold,this.depositPercentage});
+        this.available,this.addresses,this.depositThreshold,this.depositPercentage,this.averageRating});
 
   ChefByCategoriesModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -67,6 +68,8 @@ class ChefByCategoriesModel {
     }
     depositThreshold=json['depositThreshold'];
     depositPercentage=json['depositPercentage'];
+    averageRating=json["averageRating"];
+
   }
 
 }

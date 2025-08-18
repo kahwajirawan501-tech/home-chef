@@ -31,7 +31,7 @@ class _MealRatingScreenState extends State<MealRatingScreen> {
     // تجهيز قائمة التقييمات بناءً على العناصر القادمة
     ratings = widget.items.map((item) {
       return {
-        'mealID': item.meal?.sId ?? '',
+        'mealId': item.meal?.sId ?? '',
         'rating': 0.0,
         'comment': '',
       };
@@ -164,7 +164,7 @@ Navigator.pop(context);
                           maxLines: 3,
 
                           decoration: InputDecoration(
-                            labelText: "اكتب تعليقك...",
+                            labelText: "Write your comment...".tr,
                             contentPadding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                             labelStyle: AppTextStyles.appBarTextStyle.copyWith(color: AppColor.textColorSearch),
                             enabledBorder: OutlineInputBorder(
@@ -190,22 +190,32 @@ Navigator.pop(context);
               padding:  EdgeInsets.symmetric(horizontal: 16.0.h,vertical: 16.0.w),
               child: button(
                   onPressed: () {
-                    print(ratings); // يمكنك إرسالها إلى API هنا
-                    DrawerCubit.get(context).postRating(ratings: ratings);
-                    // مثال:
-              /*
-            [
-          {
-            "mealID": "6807af64a0c58699c44831c0",
-            "rating": 5,
-            "comment": "Delicious!"
-          },
-          ...
-            ]
-            */
-                  },
+                    // حضّر البودي كما يطلب الـ API
+                    final reviews = ratings
+                        .where((r) => (r['mealId'] as String).isNotEmpty && (r['rating'] as double) > 0)
+                        .map((r) {
+                      final map = {
+                        'mealId': r['mealId'],
+                        // إذا الـ API يريد Integer:
+                        'rating': (r['rating'] as double).round(),
+                      };
 
-                  text: "Send Rating"
+                      final comment = (r['comment'] ?? '').toString().trim();
+                      if (comment.isNotEmpty) map['comment'] = comment; // التعليق اختياري
+
+                      return map;
+                    }).toList();
+
+                    if (reviews.isEmpty) {
+                      showToast(text: "Add at least one rating".tr, state: ToastStates.WARNING);
+                      return;
+                    }
+
+                    DrawerCubit.get(context).postRating(ratings: reviews);
+                  }
+                  ,
+
+                  text: "Send Rating".tr
               ),
             ),
           ),

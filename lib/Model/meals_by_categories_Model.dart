@@ -13,6 +13,7 @@ class MealsByCategoriesModel {
   String? details;
   String? createdAt;
   String? updatedAt;
+  double? averageRating;
 
 
   MealsByCategoriesModel(
@@ -30,6 +31,7 @@ class MealsByCategoriesModel {
         this.details,
         this.createdAt,
         this.updatedAt,
+        this.averageRating
         });
 
   MealsByCategoriesModel.fromJson(Map<String, dynamic> json) {
@@ -50,6 +52,13 @@ class MealsByCategoriesModel {
     details = json['details'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    averageRating = json['averageRating'] != null
+        ? (json['averageRating'] is int
+        ? (json['averageRating'] as int).toDouble()
+        : (json['averageRating'] is double
+        ? json['averageRating']
+        : double.tryParse(json['averageRating'].toString())))
+        : 0.0;
 
   }
 
@@ -89,7 +98,7 @@ class ChefId {
   String? fcmToken;
   int ?depositThreshold;
   int?depositPercentage;
-
+double?averageChefRating;
   ChefId(
       {this.sId,
         this.fullName,
@@ -107,7 +116,8 @@ class ChefId {
         this.available,
         this.fcmToken,
         this.depositThreshold,
-        this.depositPercentage
+        this.depositPercentage,
+        this.averageChefRating
    });
 
   ChefId.fromJson(Map<String, dynamic> json) {
@@ -128,6 +138,13 @@ class ChefId {
     fcmToken = json['fcmToken'];
     depositThreshold = json['depositThreshold'];
     depositPercentage=json['depositPercentage'];
+    averageChefRating = json['averageChefRating'] != null
+        ? (json['averageChefRating'] is int
+        ? (json['averageChefRating'] as int).toDouble()
+        : (json['averageChefRating'] is double
+        ? json['averageChefRating']
+        : double.tryParse(json['averageChefRating'].toString())))
+        : 0.0;
 
 
   }

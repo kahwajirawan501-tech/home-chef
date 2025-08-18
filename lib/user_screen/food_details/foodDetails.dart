@@ -29,7 +29,13 @@ class FoodDetails extends StatefulWidget {
   final String fromScreen;
   final int depositThreshold;
   final int depositPercentage;
-  const FoodDetails({super.key, this.name, this.photos, this.price, this.pickUp, this.delivery, this.direct, this.notdirect, this.ingredients, this.details, this.chefName, this.idMeals, required this.fromScreen, required this.depositThreshold, required this.depositPercentage});
+  final double averageRating;
+  final double chefAverageRating;
+  const FoodDetails({super.key,
+    this.name, this.photos, this.price,
+    this.pickUp, this.delivery, this.direct, this.notdirect,
+    this.ingredients, this.details, this.chefName, this.idMeals, required this.fromScreen,
+    required this.depositThreshold, required this.depositPercentage,required this.averageRating,required this.chefAverageRating});
 
   @override
   State<FoodDetails> createState() => _FooddetailsState();
@@ -75,9 +81,15 @@ class _FooddetailsState extends State<FoodDetails> {
         if (state is CartSuccessState) {
           showToast(text: "The meal has been added to the cart.".tr, state: ToastStates.SUCCESS);
           if (widget.fromScreen == "SearchScreenItemD") {
-navigateTo(context: context,widget: MyCart(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage));
-            navigateTo(context: context,widget: MyCart(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage));
-        } else if (widget.fromScreen == "ChefDetails") {
+navigateTo(context: context,widget: MyCart(depositThreshold: widget.depositThreshold
+    ,depositPercentage: widget.depositPercentage));
+             }//SearchScreen
+          else if(widget.fromScreen == "SearchScreen"){
+            navigateTo(context: context,
+                widget: MyCart(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage));
+
+          }
+          else if (widget.fromScreen == "ChefDetails") {
 
             Navigator.pop(context);
 
@@ -167,7 +179,7 @@ navigateTo(context: context,widget: MyCart(depositThreshold: widget.depositThres
                           );
 
                           CartCubit.get(context).addMealToCart(meal);
-                        }, text: "Add to cart"),
+                        }, text: "Add to cart".tr),
                       )
 
                     ],
@@ -208,7 +220,7 @@ navigateTo(context: context,widget: MyCart(depositThreshold: widget.depositThres
                                 children: [
                                   Icon(Icons.star_border_outlined, size: 20.spMin, color: AppColor.primaryColor),
                                   SizedBox(width: 4.w,),
-                                  Text("6.9", style: AppTextStyles.bodyTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColor1),), // استخدام "range" من الـ Map
+                                  Text(widget.chefAverageRating.toString(), style: AppTextStyles.bodyTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColor1),), // استخدام "range" من الـ Map
 
                                 ],
                               ),

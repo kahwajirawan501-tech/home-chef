@@ -1,7 +1,9 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:home_chef/Model/chef_by_categories_Model.dart';
 import 'package:home_chef/Model/meals_by_categories_Model.dart';
 import 'package:home_chef/Model/suggestedChef.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/user_screen/search/cubit/states.dart';
 
@@ -10,18 +12,19 @@ class SearchCubit extends Cubit<SearchStates> {
 
   static SearchCubit get(context) => BlocProvider.of(context);
 
-  List<SuggestedChefModel> suggestedChefModel = [];
+  List<MealsByCategoriesModel> suggestedMealsModel = [];
   // for get chefs by categories
   Future<void> getChefsSuggested() async {
     emit(SuggestedChefLoadingState());
     print("SuggestedChefLoadingState");
     await  DioHelper.getData(
-      url: '/',
+      url: '/meals/suggestions',
+      token: CacheHelper.getData(key: "accessToken"),
 
     ).then((value) {
 
-      suggestedChefModel = List<SuggestedChefModel>.from(
-        value.data.map((item) => SuggestedChefModel.fromJson(item)),
+      suggestedMealsModel = List<MealsByCategoriesModel>.from(
+        value.data.map((item) => MealsByCategoriesModel.fromJson(item)),
       );
 
       print("SuggestedChefSuccessState");
@@ -37,21 +40,33 @@ class SearchCubit extends Cubit<SearchStates> {
     });
   }
 
-  List<MealsByCategoriesModel>searchMeals=[];
 
-  Future<void> getSearch({required searchText}) async {
+
+  List<MealsByCategoriesModel>searchMeals=[];
+  List<ChefByCategoriesModel>searchChef=[];
+  Future<void> getSearch({required searchText,required String type}) async {
       searchMeals.clear();
     emit(SearchChefOrDishesLoadingState());
     print("SearchChefOrDishesLoadingState");
     await  DioHelper.getData(
       url: '/meals/search',
       query: {
-        'q': searchText, // ✅ هذا هو المفتاح المهم
+        'query': searchText,
+        'type':type
+
+        // ✅ هذا هو المفتاح المهم
       },
     ).then((value) {
+      if(type=="meal")
       searchMeals = List<MealsByCategoriesModel>.from(
         value.data.map((item) => MealsByCategoriesModel.fromJson(item)),
       );
+      if(type=="chef")
+      {
+        searchChef = List<ChefByCategoriesModel>.from(
+          value.data.map((item) => ChefByCategoriesModel.fromJson(item)),
+        );
+      }
       print("SearchChefOrDishesSuccessState");
       emit(SearchChefOrDishesSuccessState());
     }).catchError((error) {

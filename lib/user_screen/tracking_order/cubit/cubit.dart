@@ -33,10 +33,10 @@ class LocationCubit extends Cubit<LocationStates> {
     updateUserMarker(userLocation); // تثبيت موقع المستخدم
 
     if (CacheHelper.getData(key: "role")== 'delivery'&&deliveryMethod=="with_delivery") {
-      getCurrentLocation(); // تتبع موقع الدليفري فقط إذا هو الدليفري
+      getCurrentLocation(); //موقع دلفري
     }
     if(role=="chef"&&deliveryMethod=="without_delivery"){
-      getCurrentLocation(); // تتبع موقع الدليفري فقط إذا هو الدليفري
+      getCurrentLocation(); //موقع المستخدم
 
     }
   }
@@ -51,7 +51,7 @@ class LocationCubit extends Cubit<LocationStates> {
   Set<Marker> markers = {};
   Set<Polyline> polylines = {};
 
-  // لتثبيت موقع المستخدم (ثابت) بعلامة حمراء
+  // لتثبيت موقع المستخدم (ثابت)
   void updateUserMarker(LatLng pos) {
     markers.removeWhere((m) => m.markerId.value == 'user_location');
     markers.add(
@@ -66,8 +66,7 @@ class LocationCubit extends Cubit<LocationStates> {
     emit(LocationUpdatedState());
   }
 
-  // لتحديث موقع الدليفري بعلامة زرقاء
-
+  // لتحديث موقع الدليفري
   void updateDeliveryMarker(LatLng pos) {
     if (pos.latitude == 0.0 && pos.longitude == 0.0) return; // Ignore bad data
 
@@ -84,7 +83,6 @@ class LocationCubit extends Cubit<LocationStates> {
     emit(LocationUpdatedState());
   }
 
-  // تحديث الخط (Polyline) بين المستخدم والدليفري
   Future<void> updatePolyline() async {
     final hasUserMarker = markers.any((m) => m.markerId.value == 'user_location');
     final hasDeliveryMarker = markers.any((m) => m.markerId.value == 'delivery_person');
@@ -98,7 +96,6 @@ class LocationCubit extends Cubit<LocationStates> {
       polylines.clear();
 
       if (distance > 50) {
-        // جرب تجيب المسار من Google Directions
         final points = await getRouteCoordinates(
           deliveryMarker.position,
           userMarker.position,
@@ -122,8 +119,8 @@ class LocationCubit extends Cubit<LocationStates> {
             patterns: [PatternItem.dash(10), PatternItem.gap(5)],
           ));
         }
-      } else {
-        // المسافة صغيرة جدًا، ارسم خط مباشر
+      }
+      else {
         polylines.add(Polyline(
           polylineId: PolylineId('short_direct_route'),
           points: [deliveryMarker.position, userMarker.position],
@@ -140,11 +137,6 @@ class LocationCubit extends Cubit<LocationStates> {
 
   void getCurrentLocation() async {
     try {
-      bool serviceEnabled = await location.serviceEnabled();
-      if (!serviceEnabled) {
-        serviceEnabled = await location.requestService();
-        if (!serviceEnabled) return;
-      }
 
       PermissionStatus permissionGranted = await location.hasPermission();
       if (permissionGranted == PermissionStatus.denied) {
@@ -152,21 +144,27 @@ class LocationCubit extends Cubit<LocationStates> {
         if (permissionGranted != PermissionStatus.granted) return;
       }
 
+      bool serviceEnabled = await location.serviceEnabled();
+      if (!serviceEnabled) {
+        serviceEnabled = await location.requestService();
+        if (!serviceEnabled) return;
+      }
+
+
+
       currentLocation = await location.getLocation();
 
-      // ❌ لا تستدعي updateDeliveryMarker هنا إطلاقًا
 
       // فقط أرسل الموقع للسيرفر
       sendLocation(currentLocation!);
 
-      // استمع للتغيرات وابعث الموقع فقط
+      // تستمع لأي تغيّر في الموقع باستخدام
       locationSubscription = location.onLocationChanged.listen((newLocation) {
         if (newLocation.latitude != null && newLocation.longitude != null) {
           currentLocation = newLocation;
 
           final deliveryPos = LatLng(newLocation.latitude!, newLocation.longitude!);
 
-          // ❌ لا تعرض marker
           sendLocation(newLocation);
 
           mapController?.animateCamera(CameraUpdate.newLatLng(deliveryPos));
@@ -222,7 +220,7 @@ class LocationCubit extends Cubit<LocationStates> {
       isDeliveryLocationAvailable = true;
       deliveryLocationTimeoutTimer?.cancel();
 
-      updateDeliveryMarker(deliveryPos);  // ✅ فقط هنا نظهر الـ marker
+      updateDeliveryMarker(deliveryPos);  //
 
       mapController?.animateCamera(CameraUpdate.newLatLng(deliveryPos));
     });
@@ -246,6 +244,7 @@ class LocationCubit extends Cubit<LocationStates> {
     socket?.disconnect();
     return super.close();
   }
+
   void startDeliveryLocationTimeout() {
     isDeliveryLocationAvailable = false;
 
@@ -262,7 +261,8 @@ class LocationCubit extends Cubit<LocationStates> {
   }
 
 
-  Future<List<LatLng>> getRouteCoordinates(LatLng origin, LatLng destination) async {
+  Future<List<LatLng>> getRouteCoordinates
+      (LatLng origin, LatLng destination) async {
     try {
       final response = await DioHelper.getData(
         url: 'https://maps.googleapis.com/maps/api/directions/json',

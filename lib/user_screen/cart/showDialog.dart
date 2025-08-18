@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
@@ -23,7 +24,7 @@ void showDepositModal(BuildContext context, int total, int deposit,   VoidCallba
               Icon(Icons.lock, size: 40.spMin, color: AppColor.primaryColor),
               SizedBox(height: 10.h),
               Text(
-                'طلبك يحتاج إلى رعبون',
+                "Your request requires a deposit.".tr,
                 style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.textColor1),
                 textAlign: TextAlign.center,
               ),
@@ -34,7 +35,7 @@ void showDepositModal(BuildContext context, int total, int deposit,   VoidCallba
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'نظرًا لأن هذا الطلب تواصي وسعره يتجاوز الحد المسموح بدون رعبون، يجب دفع دفعة مقدّمة قبل بدء التحضير.',
+                "Since this order is a recommendation and its price exceeds the allowed limit without a deposit, an advance payment must be made before preparations begin.".tr,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.textFieldStyle,
               ),
@@ -42,21 +43,21 @@ void showDepositModal(BuildContext context, int total, int deposit,   VoidCallba
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("إجمالي الطلب:", style: AppTextStyles.textFieldStyle),
-                  Text("$total ل.س", style: AppTextStyles.textFieldStyle.copyWith(fontWeight: FontWeight.bold)),
+                  Text("Total demand:".tr, style: AppTextStyles.textFieldStyle),
+                  Text("$total${"S.P".tr}", style: AppTextStyles.textFieldStyle.copyWith(fontWeight: FontWeight.bold)),
                 ],
               ),
               SizedBox(height: 6.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("قيمة الرعبون المطلوب:", style: AppTextStyles.textFieldStyle),
-                  Text(" من الطلب  $depositPercentage % ", style: AppTextStyles.textFieldStyle.copyWith(color: AppColor.primaryColor, fontWeight: FontWeight.bold)),
+                  Text("The value of the required down payment:".tr, style: AppTextStyles.textFieldStyle),
+                  Text("${"from the request".tr}$depositPercentage % ", style: AppTextStyles.textFieldStyle.copyWith(color: AppColor.primaryColor, fontWeight: FontWeight.bold)),
                 ],
               ),
               SizedBox(height: 10.h),
               Text(
-                'سيتم إرسال طلبك إلى الطاهي للموافقة، وبعدها يُرجى رفع صورة إيصال الدفع.',
+                "Your request will be sent to the chef for approval, and then please upload a picture of the payment receipt.".tr,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.textFieldStyle,
               ),
@@ -72,7 +73,7 @@ void showDepositModal(BuildContext context, int total, int deposit,   VoidCallba
               width: 80,
               color: AppColor.textColor1,
               colorBackground: AppColor.boxColors,
-              text: 'إلغاء',
+              text: 'Cancellation'.tr,
             ),
             buttonSheet(
               onPressed:onPressed,
@@ -80,7 +81,7 @@ void showDepositModal(BuildContext context, int total, int deposit,   VoidCallba
               width: 80,
               color: Colors.white,
               colorBackground: AppColor.primaryColor,
-              text: 'تأكيد',
+              text: 'Confirmation'.tr,
             ),
           ],
         ),

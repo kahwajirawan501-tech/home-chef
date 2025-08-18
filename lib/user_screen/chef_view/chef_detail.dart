@@ -21,14 +21,18 @@ import 'package:home_chef/user_screen/component/item_food_search_component.dart'
 
 class ChefDetails extends StatefulWidget {
   final  String? fullName;
+  final String?idChef;
   final   String? profileImage;
   final String? description;
   final   List<Categories>? categories;
  final  address;
  final int? depositThreshold;
  final int ?depositPercentage;
-
-  const ChefDetails({super.key, this.fullName, this.profileImage, this.description, this.categories, this.address, required this.depositThreshold, this.depositPercentage});
+final double?averageRating;
+  const ChefDetails({super.key,
+    this.fullName, this.profileImage,
+    this.description, this.categories,
+    this.address, required this.depositThreshold, this.depositPercentage,this.averageRating,required this.idChef});
 
   @override
   State<ChefDetails> createState() => _FooddetailsState();
@@ -42,7 +46,7 @@ class _FooddetailsState extends State<ChefDetails> {
     super.initState();
 
     _selectedCategory= widget.categories![0].name.toString();
-    ChefViewCubit.get(context).getMealsByCategoriesById(idCategories: widget.categories![0].sId.toString());
+    ChefViewCubit.get(context).getMealsByCategoriesById(idCategories: widget.categories![0].sId.toString(),idChef: widget.idChef.toString());
 
   }
 
@@ -176,7 +180,7 @@ class _FooddetailsState extends State<ChefDetails> {
                                 children: [
                                   Icon(Icons.star_border_outlined, size: 20.spMin, color: AppColor.primaryColor),
                                   SizedBox(width: 4.w,),
-                                  Text("6.9", style: AppTextStyles.bodyTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColor1),), // استخدام "range" من الـ Map
+                                  Text(widget.averageRating.toString()??" ", style: AppTextStyles.bodyTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColor1),), // استخدام "range" من الـ Map
         
                                 ],
                               ),
@@ -218,7 +222,7 @@ class _FooddetailsState extends State<ChefDetails> {
                       children: [
                         Icon(Icons.star_border_outlined, size: 20.sp, color: AppColor.primaryColor),
                         SizedBox(width: 4.w,),
-                        Text("6.9", style: AppTextStyles.bodyTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColor1),), // استخدام "range" من الـ Map
+                        Text(widget.averageRating.toString()??" ", style: AppTextStyles.bodyTextStyle.copyWith(fontWeight: FontWeight.bold,color: AppColor.textColor1),), // استخدام "range" من الـ Map
         
                       ],
                     ),
@@ -234,7 +238,8 @@ class _FooddetailsState extends State<ChefDetails> {
                             setState(() {
                               _selectedIndex = index;
                               _selectedCategory=widget.categories![index].name.toString();
-                              ChefViewCubit.get(context).getMealsByCategoriesById(idCategories: widget.categories![index].sId.toString());
+                              ChefViewCubit.get(context).getMealsByCategoriesById(
+                                  idCategories: widget.categories![index].sId.toString(),idChef:  widget.idChef.toString());
                             });
                           },
                           child: category(label:widget.categories![index].name.toString(),
@@ -272,6 +277,7 @@ class _FooddetailsState extends State<ChefDetails> {
                                ,context: context,
                                orientation: orientation,
                                 chefName: widget.fullName,
+                             chefAverageRating:ChefViewCubit.get(context).mealsByCategoriesChef[index].chefId!.averageChefRating,
 
                              fromScreen: "ChefDetails"
                            ),

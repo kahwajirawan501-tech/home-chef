@@ -59,7 +59,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
     WidgetsBinding.instance.addObserver(this); // ✅
     currentOrderStatus = widget.StateOrder;
 
-//LocationCubit.get(context).getCurrentLocation();
+  //To update the order status
     _timer = Timer.periodic(Duration(seconds: 10), (_) {
       DrawerCubit.get(context).getOrderGoing();
     });
@@ -97,7 +97,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
           Stack(
           children: [
             GoogleMap(
-              initialCameraPosition: CameraPosition(
+                initialCameraPosition: CameraPosition(
                 target: LocationCubit.get(context).userLocation,  // موقع المستخدم الثابت (مثلاً مكان التوصيل)
                 zoom: 14,  // مستوى تقريب متوسط
               ),
@@ -144,17 +144,8 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Center(
-                              child: Container(
-                                width: 50.w,
-                                height: 5.h,
-                                decoration: BoxDecoration(
-                                  color: HexColor("#D8E3ED"),
+                            _buildHandleBar(),
 
-                                  borderRadius: BorderRadius.circular(10.r),
-                                ),
-                              ),
-                            ),
                             Visibility(
                                 visible: CacheHelper.getData(key: "role")=="user",
                                 child: SizedBox(height: 20.h)),
@@ -318,7 +309,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            widget.deliveryFullName ?? 'Unknown delivery',
+                                            widget.deliveryFullName ?? "Unknown delivery".tr,
                                             style: AppTextStyles.searchTextStyle.copyWith(
                                               fontWeight: FontWeight.bold,
                                               fontSize: 16.sp,
@@ -329,7 +320,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
                                           ),
                                           SizedBox(height: 4.h),
                                           Text(
-                                            "Number for communication ", // أو أي وصف توضيحي آخر
+                                            "Number for communication ".tr, // أو أي وصف توضيحي آخر
                                             style: TextStyle(
                                               color: Colors.grey,
                                               fontSize: 13.sp,
@@ -392,7 +383,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            widget.userName ?? 'Unknown delivery',
+                                            widget.userName ?? "Unknown delivery".tr,
                                             style: AppTextStyles.searchTextStyle.copyWith(
                                               fontWeight: FontWeight.bold,
                                               fontSize: 16.sp,
@@ -403,7 +394,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
                                           ),
                                           SizedBox(height: 4.h),
                                           Text(
-                                            "Number for communication ", // أو أي وصف توضيحي آخر
+                                            "Number for communication ".tr, // أو أي وصف توضيحي آخر
                                             style: TextStyle(
                                               color: Colors.grey,
                                               fontSize: 13.sp,
@@ -508,7 +499,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            widget.userName ?? 'Unknown delivery',
+                                            widget.userName ?? "Unknown delivery".tr,
                                             style: AppTextStyles.searchTextStyle.copyWith(
                                               fontWeight: FontWeight.bold,
                                               fontSize: 16.sp,
@@ -519,7 +510,7 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
                                           ),
                                           SizedBox(height: 4.h),
                                           Text(
-                                            "Number for communication ", // أو أي وصف توضيحي آخر
+                                            "Number for communication ".tr, // أو أي وصف توضيحي آخر
                                             style: TextStyle(
                                               color: Colors.grey,
                                               fontSize: 13.sp,
@@ -583,4 +574,15 @@ class _TrackingOrderPageState extends State<TrackingOrderPage>with WidgetsBindin
       ),
     );
   }
+
+  Widget _buildHandleBar() => Center(
+    child: Container(
+      width: 50.w,
+      height: 5.h,
+      decoration: BoxDecoration(
+        color: HexColor("#D8E3ED"),
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+    ),
+  );
 }

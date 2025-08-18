@@ -14,11 +14,13 @@ import 'package:home_chef/chef/profile/cubit.dart';
 
 import 'package:home_chef/shared/network/connectivity_cubit/cubit.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
+import 'package:home_chef/shared/network/local/local.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/shared/services/notification_service.dart';
 import 'package:home_chef/signin_login/cubit_chef/cubit.dart';
 
 import 'package:home_chef/splash_screen/cubit/cubit.dart';
+import 'package:home_chef/splash_screen/splashScreen.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/chef_view/cubit/cubit.dart';
 import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
@@ -118,9 +120,9 @@ class MyApp extends StatelessWidget {
           child: GetMaterialApp(
             debugShowCheckedModeBanner: false,
             //  fallbackLocale: Locale('en', 'US'),
-            locale: Locale('en'),
-            //  translations: MyLocal(),
-            home: LoginScreen(),
+            locale: Locale('ar'),
+              translations: MyLocal(),
+            home: SplashScreen(),
           ),
         );
       },

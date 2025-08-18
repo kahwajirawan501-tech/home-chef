@@ -143,7 +143,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Hey Halal, Good Afternoon!", style: TextStyle(color: HexColor("#1E1D1D"))),
+                          Text("Your journey to the delicious bite begins here".tr, style: TextStyle(color: HexColor("#1E1D1D"))),
                           SizedBox(height: 16.h,),
                           GestureDetector(
                               onTap: () {

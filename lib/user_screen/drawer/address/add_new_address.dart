@@ -40,10 +40,15 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) async {
     if (state == AppLifecycleState.resumed) {
-      // عند العودة من الإعدادات، نحاول مجددًا
-      DrawerCubit.get(context).getCurrentLocation(context);
+      await Future.delayed(const Duration(milliseconds: 400));
+      final enabled = await Geolocator.isLocationServiceEnabled();
+      if (enabled) {
+        DrawerCubit.get(context).getCurrentLocation(context);
+      }
+      // إذا ما زالت غير مفعلة → ما تفتح الديالوج مرة ثانية هنا
     }
   }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
@@ -195,9 +200,9 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                                           _selectedIndex = index;
                                                         });
                                                       },
-                                                      child: _labelChip(lable[index],context, isSelected: _selectedIndex == index),
+                                                      child: _labelChip(typeKeys[index],context, isSelected: _selectedIndex == index),
                                                     ),
-                                                    itemCount: lable.length,
+                                                    itemCount: typeKeys.length,
                                                   ),
                                                 ),
                                                 SizedBox(height: 24.h),
@@ -229,8 +234,9 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                                         lat: DrawerCubit.get(context).selectedLocation!.latitude,
                                                         lng:DrawerCubit.get(context). selectedLocation!.longitude,
                                                         appartment:appartment.text,
-                                                        labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text  );}
-                                                }, text: "Save location"),
+                                                        labelAs:typeKeys[_selectedIndex]
+                                                    );}
+                                                }, text: "Save location".tr),
                                               ],
                                             ),
                                           ),
@@ -274,21 +280,21 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Address", style: AppTextStyles.textFieldStyle),
+                            Text("Address".tr, style: AppTextStyles.textFieldStyle),
                             SizedBox(height: 16.h),
                             defaultTextFieldLog(
                               controller: address,
                               enabled: false,
                               type: TextInputType.text,
                               hint: DrawerCubit.get(context).selectedLocation == null
-                                  ? "جاري تحديد الموقع..."
+                                  ? "Locating...".tr
                                   : "${DrawerCubit.get(context).selectedLocation!.latitude}, ${DrawerCubit.get(context).selectedLocation!.longitude}",
                               validate: (String? value) {
 
                               },
                             ),
                             SizedBox(height: 16.h),
-                            Text("Appartment", style: AppTextStyles.textFieldStyle),
+                            Text("Appartment".tr, style: AppTextStyles.textFieldStyle),
                             SizedBox(height: 16.h),
                             defaultTextFieldLog(
                               controller: appartment,
@@ -296,13 +302,13 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                               hint: "dam",
                               validate: (String? value) {
                                 if (value!.isEmpty) {
-                                  return "Appartment must not be empty";
+                                  return "Appartment must not be empty".tr;
                                 }
                                 return null;
                               },
                             ),
                             SizedBox(height: 16.h),
-                            Text("Label as", style: AppTextStyles.textFieldStyle),
+                            Text("Label as".tr, style: AppTextStyles.textFieldStyle),
                             SizedBox(height: 16.h),
                             SizedBox(
                               height: 40.h,
@@ -315,9 +321,9 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                       _selectedIndex = index;
                                     });
                                   },
-                                  child: _labelChip(lable[index],context, isSelected: _selectedIndex == index),
+                                  child: _labelChip(typeLabel(typeKeys[index]),context, isSelected: _selectedIndex == index),
                                 ),
-                                itemCount: lable.length,
+                                itemCount: typeKeys.length,
                               ),
                             ),
                             SizedBox(height: 24.h),
@@ -326,7 +332,7 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text("New Lable ", style: AppTextStyles.textFieldStyle),
+                                  Text("New Lable ".tr, style: AppTextStyles.textFieldStyle),
                                   SizedBox(height: 16.h),
                                   defaultTextFieldLog(
                                     controller: other,
@@ -334,7 +340,7 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                     hint: "lable",
                                     validate: (String? value) {
                                       if (value!.isEmpty) {
-                                        return "Lable must not be empty";
+                                        return "Lable must not be empty".tr;
                                       }
                                       return null;
                                     },
@@ -349,7 +355,8 @@ class _AddNewAddressState extends State<AddNewAddress>with WidgetsBindingObserve
                                   lat: DrawerCubit.get(context).selectedLocation!.latitude,
                                   lng:DrawerCubit.get(context). selectedLocation!.longitude,
                                   appartment:appartment.text,
-                                  labelAs:_selectedIndex==0?"home":_selectedIndex==1?"work":other.text  );}
+                                  labelAs: typeKeys[_selectedIndex]
+                              );}
                             }, text: "Save location".tr),
                           ],
                         ),

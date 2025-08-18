@@ -5,19 +5,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/cart/my_cart.dart';
 import 'package:home_chef/user_screen/chef_view/chef_detail.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/component/categories_component.dart';
+import 'package:home_chef/user_screen/component/item_food_search_component.dart';
 import 'package:home_chef/user_screen/component/suggestedChefComponent.dart';
 import 'package:home_chef/user_screen/filter/filter_screen.dart';
 import 'package:home_chef/user_screen/search/SearchHistoryManager.dart';
 import 'package:home_chef/user_screen/search/cubit/cubit.dart';
 import 'package:home_chef/user_screen/search/cubit/states.dart';
-import 'package:home_chef/user_screen/search/recent_keywordsModel.dart';
 import 'package:home_chef/user_screen/search/searchItemD.dart';
+import 'package:home_chef/user_screen/search/utils.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -28,35 +30,43 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   TextEditingController _searchController = TextEditingController();
+  int _selectedIndexType = 0;
 
-  List<String> recentKeywords = [];
+  List<Map<String, String>> recentSearches = [];
   int _selectedIndex = -1;
   @override
   void initState() {
     super.initState();
+
     loadRecentKeywords();
+    SearchCubit.get(context).getChefsSuggested();
   }
   void loadRecentKeywords() async {
-    final keywords = await SearchHistoryManager.getKeywords();
+    final searches = await SearchHistoryManager.getSearches();
     setState(() {
-      recentKeywords = keywords;
+      recentSearches = searches;
     });
   }
+
 
   void handleSearch(String keyword) async {
     final trimmed = keyword.trim();
     if (trimmed.isEmpty) return;
 
-    // قم بتنفيذ البحث
-    SearchCubit.get(context).getSearch(searchText: trimmed);
+    final currentTypeKey = typeKeys[_selectedIndexType]; // 'meal' أو 'chef'
 
-    // أضف الكلمة إلى سجل البحث
-    await SearchHistoryManager.addKeyword(trimmed);
+    // تنفيذ البحث
+    SearchCubit.get(context).getSearch(
+      searchText: trimmed,
+      type: currentTypeKey,
+    );
 
-    // إعادة تحميل القائمة
+    // إضافة للسجل
+    await SearchHistoryManager.addSearch(trimmed, currentTypeKey);
+
+    // تحديث القائمة
     loadRecentKeywords();
 
-    // اختيار جديد
     setState(() {
       _selectedIndex = -1;
     });
@@ -93,30 +103,10 @@ if(state is SuggestedChefErrorState ){
                     Navigator.pop(context);
                   },):Text("")
               ),
-              // childActionsLeftPortrait:cart() ,
-              // childActionsLeftLandscape:cart(onPressed: () {
-              //   navigateTo(context: context,widget: MyCart());
-              // },width: 50.w,height: 50.h),,
 
-              childActionsRightPortrait: filter(onTap: () {
 
-                showDialog(
-                  barrierColor: HexColor("#646982").withOpacity(0.7),
-                  // <-- لون الخلفية الشفافة
 
-                  context: context,
-                  builder: (context) => const FilterScreen(),
-                );            },),//filter
-              childActionsRightLandscape:filter(onTap: () {
-
-                showDialog(
-                  barrierColor: HexColor("#646982").withOpacity(0.7),
-                  // <-- لون الخلفية الشفافة
-
-                  context: context,
-                  builder: (context) => const FilterScreen(),
-                );            },height: 50.h,width: 50.h),
-              visibleRight: true),
+              visibleRight: false),
 
 
           body: Padding(
@@ -126,17 +116,41 @@ if(state is SuggestedChefErrorState ){
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                textFieldSearch(
+                 SizedBox(
+                    height: 26.h,
+
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      separatorBuilder: (context, index) => SizedBox(width: 8.w,),
+                        itemCount: typeKeys.length,
+                        itemBuilder: (context, index) => GestureDetector(
+                          onTap: () {
+                            setState(() => _selectedIndexType = index);
+                          },
+                          child: _typeSearch(
+                            typeLabel(typeKeys[index]), // ← عرض مترجم فقط
+                            context,
+                            isSelected: _selectedIndexType == index,
+                          ),
+                        ),
+
+                    ),
+                  ),
+                  SizedBox(height: 16.h,),
+
+                  textFieldSearch(
                 isClose: true,
                 enabled: true,
                 controller: _searchController,
                 onSubmitted: (keyword) {
                   final trimmed = keyword.trim();
+                  final currentTypeKey = typeKeys[_selectedIndexType];
                   if (trimmed.isNotEmpty) {
                     handleSearch(trimmed);
+
                     navigateTo(
                       context: context,
-                      widget: SearchScreenItemD(searchKeyword: trimmed,),
+                      widget: SearchScreenItemD(searchKeyword: trimmed,type:currentTypeKey ),
                     );
                     _searchController.clear();
                   }
@@ -145,87 +159,105 @@ if(state is SuggestedChefErrorState ){
                   _searchController.clear(); // فقط احذف النص عند الضغط على زر الإغلاق
                 },
                 onChanged: (value) {
-                  SearchCubit.get(context).getSearch(searchText: value);
+                  final currentTypeKey = typeKeys[_selectedIndexType];
+
+                  SearchCubit.get(context).getSearch(searchText: value,type:currentTypeKey);
                 },
               ),
 
 
                   SizedBox(height: 16.h,),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("Recent Keywords".tr, style: AppTextStyles.categoriesTextStyle),
-                    ],
-                  ),
-                  SizedBox(height: 16.h,),
-                  SizedBox(
-                    height: orientation==Orientation.portrait? 41.h:60.h,
-                    child:recentKeywords.isNotEmpty? ListView.separated (
-                      scrollDirection: Axis.horizontal,
-                      separatorBuilder: (context, index) => SizedBox(width: 8.w,),
-                      itemBuilder:(context, index) {
-                        final keyword = recentKeywords[index];
 
-                        return GestureDetector(
+                  if (recentSearches.isNotEmpty) ...[
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("The previous research".tr, style: AppTextStyles.categoriesTextStyle),
+
+                      ],
+                    ),
+                    SizedBox(height: 16.h,),
+
+                    SizedBox(
+                      height: orientation == Orientation.portrait ? 41.h : 60.h,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        separatorBuilder: (_, __) => SizedBox(width: 8.w),
+                        itemCount: recentSearches.length,
+                        itemBuilder: (context, index) {
+                          final item = recentSearches[index];
+                          final keyword = item['keyword'] ?? '';
+                          final typeKey = item['type'] ?? kMeal; // مخزّن خام
+
+                          return GestureDetector(
                             onTap: () {
                               _searchController.text = keyword;
-                              handleSearch(keyword);
-
-                              navigateTo(
-                                context: context,
-                                widget: SearchScreenItemD(searchKeyword: keyword,),
-                              );
-
                               setState(() {
+                                _selectedIndexType =  typeKeys.indexOf(typeKey);
                                 _selectedIndex = index;
                               });
+                              handleSearch(keyword);
+                              navigateTo(
+                                context: context,
+                                widget: SearchScreenItemD(searchKeyword: keyword,type:typeKey ,),
+                              );
                             },
+                            child: category(
+                              label: keyword, // عرض الكلمة فقط
+                              context: context,
+                              isSelected: _selectedIndex == index,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 16.h,),
 
-                            child: category(label: recentKeywords[index], context: context,isSelected: _selectedIndex == index));
-                      },
-                      itemCount:  recentKeywords.length,
-                    ):Center(child: Text("not found".tr,style:AppTextStyles.textFieldStyle,)),
-                  ),
-                  SizedBox(height: 16.h,),
+                  ]
+
+                  ,
+                  if(CacheHelper.getData(key: "accessToken")!=null)...[
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("Suggested  chef", style: AppTextStyles.categoriesTextStyle),
+                      Text("Suggested meals".tr, style: AppTextStyles.categoriesTextStyle),
 
                     ],
                   ),
                   SizedBox(height: 16.h,),
-                  //  if (orientation == Orientation.portrait)
                   Column(
                     children: [
                       ConditionalBuilder(
                           condition:  state is !SuggestedChefLoadingState,
-                          builder:(context) =>SearchCubit.get(context).suggestedChefModel.isNotEmpty? ListView.separated(
+                          builder:(context) =>SearchCubit.get(context).suggestedMealsModel.isNotEmpty? ListView.separated(
                               shrinkWrap: true,
                               physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
                               itemBuilder: (context, index) =>SizedBox(height: 8.h,),
-                              separatorBuilder: (context, index) => chefCardRow(chef:SearchCubit.get(context).suggestedChefModel[index],context: context,onTap:  () {
-                                navigateTo(widget:
-                                ChefDetails(
-                                  fullName: SearchCubit.get(context).suggestedChefModel[index].fullName,
-                                  profileImage:SearchCubit.get(context).suggestedChefModel[index].profileImage ,
-                                  address:SearchCubit.get(context).suggestedChefModel[index].address ,
-                                  categories:SearchCubit.get(context).suggestedChefModel[index].categories,
-                                  description:SearchCubit.get(context).suggestedChefModel[index].description ,
-                                  depositThreshold: SearchCubit.get(context).suggestedChefModel[index].depositThreshold,
-                                  depositPercentage:SearchCubit.get(context).suggestedChefModel[index].depositPercentage ,
-                                ),context: context);
-                              }),
-                              itemCount:SearchCubit.get(context).suggestedChefModel.length+1): Center(child: Padding(
+                              separatorBuilder: (context, index) =>
+                                  popularItemSearchFood(
+                                      food: SearchCubit.get(context).suggestedMealsModel[index]
+                                      ,context: context,
+                                      orientation: orientation,
+                                      chefName: SearchCubit.get(context).suggestedMealsModel[index].chefId!.fullName,
+                                      chefAverageRating:SearchCubit.get(context).suggestedMealsModel[index].chefId!.averageChefRating,
+
+                                      fromScreen: "SearchScreen"
+                                  ),
+                              itemCount:SearchCubit.get(context).suggestedMealsModel.length+1): Center(child: Padding(
                             padding:  EdgeInsets.symmetric(horizontal:16.w,vertical: 16.h),
                             child: Text("not found".tr,style:AppTextStyles.textFieldStyle,),
                           )),
-                          fallback: (context) => Center(child: CircularProgressIndicator(color: AppColor.primaryColor,),)
+                          fallback: (context) => Padding(
+                            padding:  EdgeInsets. symmetric(vertical:34.h),
+                            child: Center(child: CircularProgressIndicator(color: AppColor.primaryColor,),),
+                          )
                       ),
                     ],
                   ),
+                  ]
+
 
 
                 ],
@@ -235,4 +267,24 @@ if(state is SuggestedChefErrorState ){
       ),
     );
   }
+  Widget _typeSearch(String label, context, {bool isSelected = false}) {
+    return Container(
+     padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 4.h),
+      decoration: BoxDecoration(
+        color: isSelected ? AppColor.primaryColor : Colors.white,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: HexColor("#D9D9D9")),
+      ),
+      alignment: Alignment.center, // يجعل النص في منتصف الكونتينر عموديًا وأفقيًا
+      child: Text(
+        label,
+        style: AppTextStyles.bodyTextStyle.copyWith(
+          fontSize: 12,
+          color: isSelected ? AppColor.backgroundColor : AppColor.textColor1,
+        ),
+      ),
+    );
+
+}
+
 }

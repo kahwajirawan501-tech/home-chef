@@ -64,7 +64,7 @@ Widget chefCardRow({
                       children: [
 
                         Icon(Icons.star_border_outlined, size: 14.spMin, color: AppColor.primaryColor),
-                        Text("56",overflow: TextOverflow.ellipsis,
+                        Text(chef.averageRating.toString(),overflow: TextOverflow.ellipsis,
                           maxLines: 1, style: AppTextStyles.textFieldStyle,), // استخدام "range" من الـ Map
 
                       ],

@@ -7,6 +7,7 @@ import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/cart/showDialog.dart';
+import 'package:home_chef/user_screen/cart/utils.dart';
 import 'package:home_chef/user_screen/component/Dropdown_Address.dart';
 import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 
@@ -28,14 +29,7 @@ class _ContinueState extends State<Continue> {
   var hour=TextEditingController();
   AddressModel? selectedAddress;
 
-  List<String>deliveryType=[
-    "with_delivery",
-    "without_delivery"
-  ];
-  List<String>stateType=[
-    "direct",
-    "Scheduled"
-  ];
+
 
   int _selectedIndexDelivery=-1;
   int _selectedIndexState=-1;
@@ -95,8 +89,8 @@ class _ContinueState extends State<Continue> {
                             _selectedIndexDelivery = index; // تحديد العنصر عند الضغط عليه
                           });
                         },
-                        child: _deliveryTypeChip(deliveryType[index], context,isSelected: _selectedIndexDelivery == index)) ,
-                    itemCount: deliveryType.length,
+                        child: _deliveryTypeChip(typeLabel(typeKeys[index]), context,isSelected: _selectedIndexDelivery == index)) ,
+                    itemCount: typeKeys.length,
                   ),
                 ),
                 SizedBox(height: 16.h,),
@@ -115,8 +109,8 @@ class _ContinueState extends State<Continue> {
                             _selectedIndexState = index; // تحديد العنصر عند الضغط عليه
                           });
                         },
-                        child: _deliveryTypeChip(stateType[index], context,isSelected: _selectedIndexState == index)) ,
-                    itemCount: stateType.length,
+                        child: _deliveryTypeChip(typeLabelState(typeKeysState[index]), context,isSelected: _selectedIndexState == index)) ,
+                    itemCount: typeKeysState.length,
                   ),
                 ),
 
@@ -252,7 +246,7 @@ class _ContinueState extends State<Continue> {
                           date: date.text,
                           time: hour.text,
                           address: selectedAddress!.id.toString() ,
-                          deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                          deliveryMethod:typeKeys[_selectedIndexDelivery],
                         );}
 
                       if(_selectedIndexState==1&&
@@ -262,7 +256,7 @@ class _ContinueState extends State<Continue> {
                           type: "scheduled",
                           date: date.text,
                           time: hour.text,
-                          deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                          deliveryMethod:typeKeys[_selectedIndexDelivery],
                         );}
 
 
@@ -280,7 +274,7 @@ class _ContinueState extends State<Continue> {
                               type: "scheduled",
                               date: date.text,
                               time: hour.text,
-                              deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                              deliveryMethod:typeKeys[_selectedIndexDelivery],
                             );
                             Navigator.of(context).pop();
 
@@ -303,7 +297,7 @@ class _ContinueState extends State<Continue> {
                               time: hour.text,
                               address:selectedAddress!.id.toString(),
 
-                              deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                              deliveryMethod:typeKeys[_selectedIndexDelivery],
                             );
                             Navigator.of(context).pop();
 
@@ -318,13 +312,13 @@ class _ContinueState extends State<Continue> {
                         CartCubit.get(context).postOrderDirect(
                           type: "direct",
                           address: selectedAddress!.id.toString(),
-                          deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                          deliveryMethod:typeKeys[_selectedIndexDelivery],
                         );
                       }
                       if(_selectedIndexState==0&&_selectedIndexDelivery==1){
                         CartCubit.get(context).postOrderDirectWithoutDelivery(
                           type: "direct",
-                          deliveryMethod:_selectedIndexDelivery==0?"with_delivery":"without_delivery",
+                          deliveryMethod:typeKeys[_selectedIndexDelivery],
                         );
                       }
                     }

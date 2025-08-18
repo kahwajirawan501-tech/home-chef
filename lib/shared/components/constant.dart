@@ -1,6 +1,6 @@
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 
-String api="http://192.168.43.143:3000";
+String api="http://192.168.43.142:3000";
 
 String? bioUser="";
 String? phoneNumberUser="";
