@@ -1,11 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:home_chef/chef/profile/cubit.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/food_details/foodDetails.dart';
+import '../../shared/components/constant.dart';
 import '../Model/MealModel.dart';
+import '../profile/EditMealScreen.dart';
+import '../profile/MealDetailsScreen.dart';
 
 Widget popularItemSearchFood({
   required MealModel food,
@@ -13,9 +18,17 @@ Widget popularItemSearchFood({
   required orientation,
 }) {
   return InkWell(
-    onTap: () {},
+    onTap: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => MealDetailsScreen(meal: food),
+        ),
+      );
+    },
+
     child: Container(
-      margin: EdgeInsets.only(top: 30.h),
+      margin: EdgeInsets.only(top: 16.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16.r),
@@ -34,90 +47,114 @@ Widget popularItemSearchFood({
           right: 8.w,
           bottom: 8.h,
         ),
-        child: Row(
+        child:Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // حاوية تضبط الصورة بالنص عاموديًا
-            Center(
-              child: Container(
-                width: orientation == Orientation.portrait ? 100.w : 65.w,
-                height: orientation == Orientation.portrait ? 100.h : 110.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0xFFE0E0E0),
-                      blurRadius: 6.r,
-                      offset: Offset(0, 3),
+            // الصورة بعرض ثابت
+            SizedBox(
+              width: orientation == Orientation.portrait ? 100.w : 65.w,
+              height: orientation == Orientation.portrait ? 100.h : 110.h,
+              child: ClipOval(
+                child: food.photos.isNotEmpty
+                    ? Image.network('$api${food.photos.first}', fit: BoxFit.cover)
+                    : Image.asset("assets/images/Image.png", fit: BoxFit.cover),
+              ),
+            ),
+
+            SizedBox(width: 12.w),
+
+            // النصوص تاخد الباقي
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // الاسم مع ellipsis لتجنّب القص
+                    Text(
+                      food.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.categoriesTextStyle.copyWith(
+                        color: AppColor.textColorSearch,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 10.h),
+
+                    Text(
+                      food.direct ? 'direct' : 'schedule',
+                      style: AppTextStyles.bodyTextStyle,
+                    ),
+
+                    SizedBox(height: 10.h),
+
+                    // السعر + الأزرار
+                    Row(
+                      children: [
+                        Text('\$${food.price}', style: AppTextStyles.bodyTextStyle),
+                        const Spacer(), // يدفع الأزرار لليمين
+
+                        // زر التعديل
+                        CircleAvatar(
+                          backgroundColor: AppColor.primaryColor,
+                          radius: 16.r,
+                          child: IconButton(
+                            padding: EdgeInsets.zero,
+                            icon: Icon(Icons.edit, color: Colors.white, size: 16.sp),
+                            onPressed: () async {
+                              final changed = await Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => EditMealScreen(meal: food)),
+                              );
+                              if (changed == true) {
+                                context.read<HomeChefProfileCubit>().getMealsByCategory(food.categoryId);
+                              }
+
+                            },
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+
+                        // زر الحذف (الأيقونة وسط الدائرة)
+                        CircleAvatar(
+                          backgroundColor: AppColor.primaryColor,
+                          radius: 16.r,
+                          child: IconButton(
+                            padding: EdgeInsets.zero,
+                            icon: Icon(Icons.delete_outline_outlined,
+                                color: Colors.white, size: 16.sp),
+                            onPressed: () async {
+                              final confirm = await showDialog<bool>(
+                                context: context,
+                                builder: (_) => AlertDialog(
+                                  title: const Text('تأكيد الحذف'),
+                                  content: const Text('هل تريد حذف هذه الوجبة؟'),
+                                  actions: [
+                                    TextButton(
+                                        onPressed: () => Navigator.pop(context, false),
+                                        child: const Text('إلغاء')),
+                                    TextButton(
+                                        onPressed: () => Navigator.pop(context, true),
+                                        child: const Text('حذف')),
+                                  ],
+                                ),
+                              );
+                              if (confirm == true) {
+                                context.read<HomeChefProfileCubit>().deleteMeal(food.id);
+                              }
+                            },
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                child: ClipOval(
-                  child: food.photos.isNotEmpty
-                      ? Image.network(
-                    'http://192.168.1.104:3000${food.photos.first}', //
-                    fit: BoxFit.cover,
-                  )
-                      : Image.asset(
-                    "assets/images/Image.png",
-                    fit: BoxFit.cover,
-                  ),
-
-                ),
-              ),
-            ),
-
-            SizedBox(width: 60.w),
-
-            // النصوص
-            Padding(
-              padding: const EdgeInsets.only(top: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${food.name} ',
-                    style: AppTextStyles.categoriesTextStyle.copyWith(
-                      color: AppColor.textColorSearch,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: 10.h),
-                  Row(
-                    children: [
-                      Text(
-                        "Direct",
-                        style: AppTextStyles.bodyTextStyle,
-                      ),
-                      SizedBox(width: 16,),
-                      Text(
-                        " Not Direct",
-                        style: AppTextStyles.bodyTextStyle,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 10.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('${food.price} \$' , style: AppTextStyles.bodyTextStyle),
-                      SizedBox(width: 60.w,),
-                      CircleAvatar(
-                        backgroundColor: AppColor.primaryColor,
-                        radius: 10.r,
-                        child: Icon(
-                          Icons.edit,
-                          color: Colors.white,
-                          size: 14.spMin,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
               ),
             ),
           ],
-        ),
+        )
+
       ),
     ),
   );

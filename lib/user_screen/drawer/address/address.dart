@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:home_chef/chef/Home/cubit.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
@@ -93,8 +94,9 @@ class _MyAddressState extends State<MyAddress> {
               ),
 
             ),
-            bottomNavigationBar:(CacheHelper.getData(key: "role")=="delivery" &&
-                DrawerCubit.get(context).address.length==0)
+            bottomNavigationBar:((CacheHelper.getData(key: "role")
+                =="delivery") &&
+                (DrawerCubit.get(context).address.length==0))
           ?   Padding(
               padding: const EdgeInsets.all(16.0),
               child: button(onPressed: () {
@@ -102,7 +104,16 @@ class _MyAddressState extends State<MyAddress> {
                 navigateTo(widget: AddNewAddress(),context: context);
 
               }, text: "Add new address".tr),
-            ):(CacheHelper.getData(key: "role")=="user")?Padding(
+            ):((CacheHelper.getData(key: "role")=="chef") &&
+                (HomeChefSalesCubit.get(context).address.length==0))?Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: button(onPressed: () {
+
+                navigateTo(widget: AddNewAddress(),context: context);
+
+              }, text: "Add new address".tr),
+            ):
+            (CacheHelper.getData(key: "role")=="user")?Padding(
               padding: const EdgeInsets.all(16.0),
               child: button(onPressed: () {
 

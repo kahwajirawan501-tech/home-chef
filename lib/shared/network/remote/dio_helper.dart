@@ -4,7 +4,7 @@ class DioHelper{
   static init(){
     dio=Dio(
         BaseOptions(
-          baseUrl: 'http://192.168.43.142:3000/',//url project
+          baseUrl: 'https://api.home-chef.codaddy.tech/',//url project
 
           receiveDataWhenStatusError: true,
 

@@ -6,8 +6,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
-import 'package:home_chef/chef/Login/cubit_login/cubit.dart';
-import 'package:home_chef/chef/Login/login_screen.dart';
+import 'package:home_chef/chef/Home/cubitReview.dart';
+
+import 'package:home_chef/chef/chef_deposit/cubit/cubit.dart';
 import 'package:home_chef/chef/item/cubit.dart';
 import 'package:home_chef/chef/order/cubit.dart';
 import 'package:home_chef/chef/profile/cubit.dart';
@@ -23,6 +24,7 @@ import 'package:home_chef/splash_screen/cubit/cubit.dart';
 import 'package:home_chef/splash_screen/splashScreen.dart';
 import 'package:home_chef/user_screen/cart/cubit/cubit.dart';
 import 'package:home_chef/user_screen/chef_view/cubit/cubit.dart';
+import 'package:home_chef/user_screen/drawer/categories/cubit.dart';
 import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/drawer/setting/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/cubit/cubit.dart';
@@ -98,12 +100,15 @@ class MyApp extends StatelessWidget {
             BlocProvider(create: (context) => CartCubit()),
             BlocProvider(create: (context) => SettingCubit()),
             BlocProvider(create: (context) => DepositReceiversCubit()),
-            BlocProvider(create: (context) => LoginChefCubit()),
-            BlocProvider(create: (context) => HomeChefSalesCubit()),
+            BlocProvider(create: (context) => HomeChefSalesCubit()..getAddressForUserBYId()),
             BlocProvider(create: (context) => HomeChefProfileCubit()),
             BlocProvider(create: (context) => OrderCubit()),
             BlocProvider(create: (context) => HomeChefAddItemCubit()),
 
+            BlocProvider(create: (context) => CategoryCubit()),
+            BlocProvider(create: (context) => ChefReviewsCubit()),
+
+            BlocProvider(create: (context) => DepositCubit()),
 
 
             BlocProvider(
@@ -121,6 +126,8 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             //  fallbackLocale: Locale('en', 'US'),
             locale: Locale('ar'),
+
+
               translations: MyLocal(),
             home: SplashScreen(),
           ),

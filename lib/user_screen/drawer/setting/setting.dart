@@ -113,55 +113,55 @@ class _SettingState extends State<Setting> {
                         ),
                       ),),//Notification
                     const SizedBox(height: 12,),
-                    Box(
-                      borderRadius: BorderRadius.circular(12),
-                      height: 60,
-                      widget:Padding(
-                        padding: const EdgeInsets.all( 12),
-                        child: Row(
-                          children: [
-                            Image.asset("assets/images/Subtract.png"),
-                            const SizedBox(width: 12,),
-                            Text("Dark mode".tr,style: AppTextStyles.textFieldStyle,),
-                            Spacer(),
-                            Transform.scale(
-                              scale: 0.7,
-                              child: Switch(
-                                materialTapTargetSize: MaterialTapTargetSize.padded, // تغيير حجم العرض
-
-                                value: isDartModeSwitched,
-                                onChanged: (value) {
-                                  setState(() {
-                                    isDartModeSwitched = value;
-                                  });
-                                },
-
-                                thumbColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
-                                  if (!isDartModeSwitched) {
-                                    return AppColor.textColor2; // لون الدائرة في حالة الإيقاف
-                                  }
-                                  return AppColor.primaryColor;; // لون الدائرة في حالة التشغيل
-                                }),
-                                //overlayColor: MaterialStateProperty.all(Colors.transparent), // إزالة الخط الغامق
-                                trackColor:MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
-                                  if (!isDartModeSwitched) {
-                                    return AppColor.boxColors; // لون لحشو في حالة الإيقاف
-                                  }
-                                  return Colors.white; // لون لحشو في حالة التشغيل
-                                }),//لون الداخل
-                                trackOutlineColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
-                                  if (!isDartModeSwitched) {
-                                    return AppColor.textColor2; // لون لخط في حالة الإيقاف
-                                  }
-                                  return  AppColor.primaryColor; // لون لخط في حالة التشغيل
-                                }),
-                              ),
-                            ),
-
-                          ],
-                        ),
-                      ),),
-                    const SizedBox(height: 12,),
+                    // Box(
+                    //   borderRadius: BorderRadius.circular(12),
+                    //   height: 60,
+                    //   widget:Padding(
+                    //     padding: const EdgeInsets.all( 12),
+                    //     child: Row(
+                    //       children: [
+                    //         Image.asset("assets/images/Subtract.png"),
+                    //         const SizedBox(width: 12,),
+                    //         Text("Dark mode".tr,style: AppTextStyles.textFieldStyle,),
+                    //         Spacer(),
+                    //         Transform.scale(
+                    //           scale: 0.7,
+                    //           child: Switch(
+                    //             materialTapTargetSize: MaterialTapTargetSize.padded, // تغيير حجم العرض
+                    //
+                    //             value: isDartModeSwitched,
+                    //             onChanged: (value) {
+                    //               setState(() {
+                    //                 isDartModeSwitched = value;
+                    //               });
+                    //             },
+                    //
+                    //             thumbColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
+                    //               if (!isDartModeSwitched) {
+                    //                 return AppColor.textColor2; // لون الدائرة في حالة الإيقاف
+                    //               }
+                    //               return AppColor.primaryColor;; // لون الدائرة في حالة التشغيل
+                    //             }),
+                    //             //overlayColor: MaterialStateProperty.all(Colors.transparent), // إزالة الخط الغامق
+                    //             trackColor:MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
+                    //               if (!isDartModeSwitched) {
+                    //                 return AppColor.boxColors; // لون لحشو في حالة الإيقاف
+                    //               }
+                    //               return Colors.white; // لون لحشو في حالة التشغيل
+                    //             }),//لون الداخل
+                    //             trackOutlineColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
+                    //               if (!isDartModeSwitched) {
+                    //                 return AppColor.textColor2; // لون لخط في حالة الإيقاف
+                    //               }
+                    //               return  AppColor.primaryColor; // لون لخط في حالة التشغيل
+                    //             }),
+                    //           ),
+                    //         ),
+                    //
+                    //       ],
+                    //     ),
+                    //   ),),
+                    // const SizedBox(height: 12,),
 
                     Box(
                       borderRadius: BorderRadius.circular(12),

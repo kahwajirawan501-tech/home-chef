@@ -50,3 +50,13 @@ class NotificationSplashFailure extends SplashStates {
    String error;
   NotificationSplashFailure(this.error);
 }
+class LogoutLoadingState extends SplashStates {
+
+}
+class LogoutSucssessfullStateStates extends SplashStates {
+
+}
+class LogoutErrorStateStates extends SplashStates {
+
+  LogoutErrorStateStates();
+}

@@ -9,6 +9,8 @@ import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/component/appbar_component.dart';
 
+import '../../shared/components/constant.dart';
+
 class OrderDetails extends StatefulWidget {
   final String orderId;
 
@@ -56,7 +58,7 @@ class _OrderDetailsState extends State<OrderDetails> {
 
         final profileImagePath = order.user?.profileImage;
         final profileImageUrl = (profileImagePath != null && profileImagePath.isNotEmpty)
-            ? "http://192.168.1.104:3000$profileImagePath"
+            ? "$api$profileImagePath"
             : null;
 
         return Scaffold(
@@ -112,7 +114,7 @@ class _OrderDetailsState extends State<OrderDetails> {
                         : null;
 
                     final mealImageUrl = (photoPath != null && photoPath.isNotEmpty)
-                        ? "http://192.168.1.104:3000$photoPath"
+                        ? "$api$photoPath"
                         : null;
 
                     return Padding(

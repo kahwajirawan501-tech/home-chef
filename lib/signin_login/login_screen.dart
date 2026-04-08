@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:home_chef/Model/LoginModel.dart';
+import 'package:home_chef/chef/Home/CustomBottomNav.dart';
+import 'package:home_chef/chef/Home/HomeScreen.dart';
 import 'package:home_chef/delivery/home_delivery.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
@@ -61,7 +63,17 @@ class _LoginScreenState extends State<LoginScreen> {
                   context,
                   MaterialPageRoute(builder: (context) => DeliveryHomeScreen()),
                 );
-              }else{
+
+              }
+              else if(CacheHelper.getData(key: "role")=="chef"){
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => CustomBottomNav()),
+
+                );
+
+              }
+              else{
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => HomeScreen1()),
@@ -215,23 +227,23 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ),
                                   ],
                                 ),
-                                Align(
-                                  alignment: AlignmentDirectional(0.0, 0.0),
-                                  child: TextButton(
-                                    onPressed: () {
-
-                                    },
-                                    child:  Text("Or".tr,
-                                      style: AppTextStyles.bodyTextStyle.copyWith(color: AppColor.textColor2,fontWeight: FontWeight.normal),),
-                                  ),
-                                ),
-                                 SizedBox(height: 16.h),
-
-                                buttonGoogle(
-
-                                    onPressed: () {
-
-                                    }),
+                                // Align(
+                                //   alignment: AlignmentDirectional(0.0, 0.0),
+                                //   child: TextButton(
+                                //     onPressed: () {
+                                //
+                                //     },
+                                //     child:  Text("Or".tr,
+                                //       style: AppTextStyles.bodyTextStyle.copyWith(color: AppColor.textColor2,fontWeight: FontWeight.normal),),
+                                //   ),
+                                // ),
+                                //  SizedBox(height: 16.h),
+                                //
+                                // buttonGoogle(
+                                //
+                                //     onPressed: () {
+                                //
+                                //     }),
                               ],
                             ),
                           ),

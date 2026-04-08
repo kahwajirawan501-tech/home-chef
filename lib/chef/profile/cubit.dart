@@ -113,10 +113,10 @@ class HomeChefProfileCubit extends Cubit<HomeChefProfileStates> {
     required String bio,
     required String phoneNumber,
     required String addressId,
-     List<String>? categories,
-     List<DepositReceiver>? depositReceivers,
-     int? depositThreshold,
-     bool? available,
+    List<String>? categories,
+    List<DepositReceiver>? depositReceivers,
+    int? depositThreshold,
+    bool? available,
     File? image,
     required List<Map<String, Object>> addresses,
 
@@ -147,7 +147,9 @@ class HomeChefProfileCubit extends Cubit<HomeChefProfileStates> {
       if (image != null) {
         dataMap["profileImage"] = await dio.MultipartFile.fromFile(
           image.path,
-          filename: image.path.split('/').last,
+          filename: image.path
+              .split('/')
+              .last,
         );
       }
 
@@ -170,7 +172,100 @@ class HomeChefProfileCubit extends Cubit<HomeChefProfileStates> {
     }
   }
 
+/////////////////////////////////////////////////////////////////////
+  Future<void> deleteMeal(String mealId) async {
+    emit(HomeChefDeleteMealLoadingState(mealId));
+    try {
+      final token = CacheHelper.getData(key: 'accessToken');
+      await DioHelper.deletePost(
+        url: 'meals/$mealId',
+        token: token,
+      );
 
+      // لو عندك قائمة Meals داخل الكيوبيت، فيك تحذف محليًا هون:
+      // meals.removeWhere((m) => m.id == mealId);
 
+      emit(HomeChefDeleteMealSuccessState(mealId));
+    } catch (e) {
+      emit(HomeChefDeleteMealErrorState(mealId, e.toString()));
+    }
+  }
+//////////////////////////////////////////////////////////////////
+  Future<void> updateMeal({
+    required String mealId,
+    required Map<String, dynamic> body, // الحقول المعدلة
+  }) async {
+    emit(HomeChefUpdateMealLoadingState(mealId));
+    try {
+      final token = CacheHelper.getData(key: 'accessToken');
+      await DioHelper.putData(
+        url: 'meals/$mealId',
+        data: body,
+        token: token,
+      );
+
+      // اختياري: حدث القائمة المحلية
+      final idx = meals.indexWhere((m) => m.id == mealId);
+      if (idx != -1) {
+        // دمج سريع لو بدك
+        final old = meals[idx];
+        meals[idx] = MealModel(
+          id: old.id,
+          categoryId: body['categoryId'] ?? old.categoryId,
+          chefId: old.chefId,
+          name: body['name'] ?? old.name,
+          photos: (body['photos'] as List?)?.cast<String>() ?? old.photos,
+          price: body['price'] ?? old.price,
+          pickUp: body['pickUp'] ?? old.pickUp,
+          delivery: body['delivery'] ?? old.delivery,
+          direct: body['direct'] ?? old.direct,
+          notDirect: body['notdirect'] ?? old.notDirect,
+          ingredients: body['ingredients'] ?? old.ingredients,
+          details: body['details'] ?? old.details,
+          createdAt: old.createdAt,
+          updatedAt: DateTime.now(),
+        );
+      }
+
+      emit(HomeChefUpdateMealSuccessState(mealId));
+    } catch (e) {
+      emit(HomeChefUpdateMealErrorState(mealId, e.toString()));
+    }
+  }
+////////////////////////////////////////////////////////
+  Future<List<String>> uploadImages(List<File> files) async {
+    try {
+      final token = CacheHelper.getData(key: 'accessToken');
+
+      final formData = dio.FormData();
+      for (final file in files) {
+        formData.files.add(MapEntry(
+          'files',
+          await dio.MultipartFile.fromFile(
+            file.path,
+            filename: file.path.split('/').last, // اسم الملف
+          ),
+        ));
+      }
+
+      final response = await DioHelper.postData(
+        url: 'upload/meals',   // نفس الـ endpoint عندك
+        data: formData,
+        token: token,
+      );
+
+      // السيرفر يرجّع List<Map> فيها 'path'
+      if (response.data is List) {
+        return List<String>.from(
+          (response.data as List).map((item) => item['path']),
+        );
+      }
+
+      return [];
+    } catch (e) {
+      print('❌ uploadImages error: $e');
+      return [];
+    }
+  }
 
 }

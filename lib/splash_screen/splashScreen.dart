@@ -3,6 +3,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:home_chef/chef/Home/CustomBottomNav.dart';
+import 'package:home_chef/chef/Home/HomeScreen.dart';
 import 'package:home_chef/delivery/home_delivery.dart';
 import 'package:home_chef/onbording_screen/Onboarding_01_screen.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
@@ -61,6 +63,12 @@ class _SplashScreenState extends State<SplashScreen> {
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (context) => DeliveryHomeScreen()),
+              );
+            }   else if(CacheHelper.getData(key: "role")=="chef"){
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) =>CustomBottomNav()),
+
               );
             }
           }

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:home_chef/chef/Home/CustomBottomNav.dart';
+import 'package:home_chef/chef/Home/HomeScreen.dart';
+import 'package:home_chef/delivery/home_delivery.dart';
 import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
@@ -42,9 +45,32 @@ class _VerificationState extends State<Verification> {
             CacheHelper.saveData(key: 'fullName', value: state.signInModel.user!.fullName);
             SplashCubit.get(context).getInformationUserById(idChef:state.signInModel.user!.id.toString(), role: state.signInModel.user!.role.toString());
 
-            navigateAndFinish(
-                context: context, widget:HomeScreen1 ());
+            if(CacheHelper.getData(key: "role")=="user"){
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => HomeScreen1()),
+              );
+            }
+            else if(CacheHelper.getData(key: "role")=="delivery"){
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => DeliveryHomeScreen()),
+              );
 
+            }
+            else if(CacheHelper.getData(key: "role")=="chef"){
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) =>CustomBottomNav()),
+              );
+
+            }
+            else{
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => HomeScreen1()),
+              );
+            }
 
         }
         if (state is SignINConformationErrorState) {

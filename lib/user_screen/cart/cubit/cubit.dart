@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:home_chef/Model/CartMealModel.dart';
 import 'package:home_chef/Model/OrderDepositModel.dart';
+import 'package:home_chef/Model/Review.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/user_screen/cart/cubit/states.dart';
@@ -358,7 +359,7 @@ class CartCubit extends Cubit<CartStates> {
   Future<void> putImageForDeposit(String images,String idOrder) async {
     emit(PutImageForDepositLoadStateStates());
     print("PutImageForDepositLoadStateStates");
-
+    print(images);
     await  DioHelper.putData(
       url: '/order/${idOrder}/deposit-receipt',
       data: {
@@ -366,21 +367,58 @@ class CartCubit extends Cubit<CartStates> {
       },
       token: CacheHelper.getData(key: "accessToken"),
     ).then((value) {
-
       print("PutImageForDepositSuccessState");
       emit(PutImageForDepositSuccessState());
     }).catchError((error) {
-      print(error.toString());
-      print("PutImageForDepositOrderErrorState");
       String message = 'Unexpected error occurred';
 
-      if (error.response != null && error.response?.data != null) {
-        message = error.response?.data['message'] ?? message;
+      if (error is DioException) {
+        if (error.response != null) {
+          final data = error.response?.data;
+
+          // إذا data Map
+          if (data is Map && data.containsKey('message')) {
+            message = data['message'];
+          }
+          // إذا data String
+          else if (data is String) {
+            message = data;
+          } else {
+            message = "Server returned status code ${error.response?.statusCode}";
+          }
+        }
       }
 
-      emit(PutImageForDepositOrderErrorState(message));
-    });
+      print(error.toString());
+      print("PutImageForDepositOrderErrorState: $message");
+      emit(PutImageForDepositOrderErrorState(message));  });
   }
 
+  List<Reviews>review=[];
+  Future<void> getReviewForMeal({required String idMeals}) async {
+    emit(GetReviewMealLoadingState());
+    print("GetReviewMealLoadingState");
+
+    await DioHelper.getData(
+      url: '/review/meal/$idMeals',
+    ).then((value) {
+      print("reviews");
+      print(value.data);
+
+      // التأكد من أن 'reviews' تحتوي على البيانات بشكل صحيح
+      review = List<Reviews>.from(
+          value.data['reviews'].map((item) => Reviews.fromJson(item))
+      );  // استخدام 'reviews' هنا بدلاً من 'review'
+
+      // طباعة المراجعات
+      print("Loaded reviews length: ${review.length}");
+
+
+      print("GetReviewMealSuccessState");
+      emit(GetReviewMealSuccessState());
+    }).catchError((error) {
+      emit(GetReviewMealErrorState(error));
+    });
+  }
 
 }

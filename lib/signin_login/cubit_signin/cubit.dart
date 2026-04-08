@@ -21,7 +21,6 @@ class SignInCubit extends Cubit<SignINStates> {
     emit(ChangePassWordVisibilityState());
   }
   IconData suffixRep = Icons.visibility_off_outlined;
-  late SignInModel signInModel;
   Future<void> postSinIn({
     required String fullName,
     required String email,
@@ -57,7 +56,7 @@ class SignInCubit extends Cubit<SignINStates> {
     });
   }
 
-
+  late SignInModel signInModel;
   Future<void> postSinInConformation({
     required String email,
     required String code,
@@ -72,21 +71,21 @@ class SignInCubit extends Cubit<SignINStates> {
         url: '/auth/signup_confiramtion',
         data:{
           "email" :email,
-          "password" : code,
+          "code" : code,
           'fcmToken':token        }
 
     ).then((value) {
       print("data SinIn");
       print(value.data);
-
+      signInModel = SignInModel.fromJson(value.data);
       print("SignINConformationSuccessState");
       emit(SignINConformationSuccessState(signInModel,value.statusCode!));
     }).catchError((error) {
       String message = 'Unexpected error occurred';
-
-      if (error.response != null && error.response?.data != null) {
-        message = error.response?.data['message'] ?? message;
-      }         print("SignINConformationErrorState");
+     print(error.toString());
+      // if (error.response != null && error.response?.data != null) {
+      //   message = error.response?.data['message'] ?? message;
+      // }         print("SignINConformationErrorState");
       emit(SignINConformationErrorState(message));
     });
   }

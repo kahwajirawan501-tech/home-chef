@@ -36,17 +36,25 @@ Widget chefCardRow({
               SizedBox(
                 width: 70,
                 height: 70,
-                child: ClipRRect(
+                child:ClipRRect(
                   borderRadius: BorderRadius.all(Radius.circular(50)),
-                  child: Image(
-                    image:chef.profileImage != null &&  chef.profileImage != ""?
-                    NetworkImage("$api${chef.profileImage}")
-                    :
-                    AssetImage(
-                        "assets/images/Image.png", ),// صورة بديلة),
+                  child: chef.profileImage != null && chef.profileImage != ""
+                      ? Image.network(
+                    "$api${chef.profileImage}",
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Image.asset(
+                        "assets/images/Image.png",
+                        fit: BoxFit.cover,
+                      );
+                    },
+                  )
+                      : Image.asset(
+                    "assets/images/Image.png",
                     fit: BoxFit.cover,
                   ),
-                ),
+                )
+
               ),
               SizedBox(width: 8.w),
               Expanded(

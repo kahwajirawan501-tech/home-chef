@@ -18,8 +18,7 @@ class EditeDepositReceivers extends StatefulWidget {
  final String fullName;
  final String method;
  final String phoneNumber;
- final String idDeposit;
-  const EditeDepositReceivers({super.key, required this.fullName, required this.method, required this.phoneNumber, required this.idDeposit});
+  const EditeDepositReceivers({super.key, required this.fullName, required this.method, required this.phoneNumber});
 
   @override
   State<EditeDepositReceivers> createState() => _EditeDepositReceiversState();
@@ -57,7 +56,7 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
 
 
         else if(state is UpdateDeleteDepositReceiversErrorState){
-          showToast(text:"The account has not been updated successfully.".tr, state: ToastStates.EROOR);
+          showToast(text:"Deposit Receivers was not updated successfully.", state: ToastStates.EROOR);
 
         }
       },
@@ -71,7 +70,7 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Edit Deposit Receivers".tr,style: AppTextStyles.searchTextStyle,),
+                    Text("Edit Deposit Receivers",style: AppTextStyles.searchTextStyle,),
 
                   ],
                 ), context: context,
@@ -159,7 +158,6 @@ class _EditeDepositReceiversState extends State<EditeDepositReceivers> {
               child: button(
                   onPressed: () {
                     DepositReceiversCubit.get(context).updateDepositReceivers(
-                      idDeposit: widget.idDeposit,
     fullName: fullName.text,
     method: method.text,
     phoneNumber: phoneNumber.text

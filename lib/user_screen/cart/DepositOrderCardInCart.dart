@@ -48,7 +48,6 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
         if(state is PostImageAsFileForDepositSuccessState){
         CartCubit.get(context).putImageForDeposit(CartCubit.get(context).image,
             CartCubit.get(context).idOrderDeposit);
-        CartCubit.get(context).getDepositOrderForPaymentReceiptRaised();
         }
         else if(state is PostImageAsFileForDepositOrderErrorState){
           showToast(text: state.error, state: ToastStates.EROOR);
@@ -56,7 +55,7 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
 
         if(state is PutImageForDepositSuccessState){
           showToast(text:"Deposit has been updated successfully.".tr, state: ToastStates.SUCCESS);
-       //   Navigator.pop(context);
+          CartCubit.get(context).getDepositOrderForPaymentReceiptRaised();
 
 
         }
@@ -91,6 +90,14 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                         height: 120.h,
                         width: 110.w,
                         fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Image.asset(
+                              "assets/images/Image.png",
+                              width: 80,
+                              height: 80,
+                              fit: BoxFit.cover,
+                            );
+                          }
                       )
                           : Image.asset(
                         "assets/images/Image.png",
@@ -142,12 +149,12 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                onPressed: () {
 
                },
-                icon: Icon(Icons.do_not_disturb_rounded, color:Colors.green , size: 20.sp),
+                icon: Icon(Icons.do_not_disturb_rounded, color:Colors.green , size: 20.spMin),
                 label:  Text(
                   '${"Reason for rejection:".tr}${order.rejectionReason} ${"Please resend the receipt".tr} ',
                   style: TextStyle(
                     color:  Colors.green,
-                    fontSize: 14.sp,
+                    fontSize: 14.spMin,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -203,7 +210,7 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                                             SizedBox(height: 20.h),
 
                                             Text(
-                                              "You can transfer to one of the following accounts:",
+                                              "You can transfer to one of the following accounts:".tr,
                                               style: AppTextStyles.buttonTextStyle.copyWith(
                                                 color: AppColor.hintColor3,
                                                 fontWeight: FontWeight.normal,
@@ -239,7 +246,7 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                                                               receiver.method!,
                                                               style: AppTextStyles.buttonTextStyle.copyWith(
                                                                 color: AppColor.hintColor3.withOpacity(0.7),
-                                                                fontSize: 12.sp,
+                                                                fontSize: 12.spMin,
                                                               ),
                                                             ),
                                                             SizedBox(width: 4.w,),
@@ -247,7 +254,7 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                                                               receiver.contactNumber!,
                                                               style: AppTextStyles.buttonTextStyle.copyWith(
                                                                 color: AppColor.hintColor3.withOpacity(0.7),
-                                                                fontSize: 12.sp,
+                                                                fontSize: 12.spMin,
                                                               ),
                                                             ),
                                                           ],
@@ -264,7 +271,7 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
 
                                             SizedBox(height: 16.h),
 
-                                            Text("Please upload the receipt:", style: AppTextStyles.buttonTextStyle.copyWith
+                                            Text("Please upload the receipt:".tr, style: AppTextStyles.buttonTextStyle.copyWith
                                               (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                                             SizedBox(height: 16.h),
                                             GestureDetector(
@@ -295,10 +302,12 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                                             SizedBox(height: 16.h,),
                                             Padding(
                                                 padding: const EdgeInsets.symmetric( horizontal: 16),
-                                                child: button(onPressed: () {
+                                                child: button(
+                                                    onPressed: () {
                                             CartCubit.get(context).postImageAsFileForDeposit(image!,order.sId!);
+                                            Navigator.pop(context);
                                                 }, text:
-                                                "Upload")),
+                                                "Upload".tr)),
 
                                           ],
                                         ),
@@ -313,12 +322,12 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
 
                     );
                   },
-                  icon: Icon(Icons.upload_file, color: AppColor.primaryColor, size: 20.sp),
+                  icon: Icon(Icons.upload_file, color: AppColor.primaryColor, size: 20.spMin),
                   label: Text(
                     "We are waiting for the deposit of the amount to complete the order.".tr,
                     style: TextStyle(
                       color: AppColor.primaryColor,
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -333,12 +342,12 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                   onPressed: () {
 
                   },
-                  icon: Icon(Icons.file_download_done_outlined, color: AppColor.primaryColor, size: 20.sp),
+                  icon: Icon(Icons.file_download_done_outlined, color: AppColor.primaryColor, size: 20.spMin),
                   label: Text(
                     "The deposit has been received and is under review.".tr,
                     style: TextStyle(
                       color: AppColor.primaryColor,
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -353,12 +362,12 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                   onPressed: () {
 
                   },
-                  icon: Icon(Icons.approval_outlined, color: AppColor.primaryColor, size: 20.sp),
+                  icon: Icon(Icons.approval_outlined, color: AppColor.primaryColor, size: 20.spMin),
                   label: Text(
                     "Your request is awaiting the chef's approval.".tr,
                     style: TextStyle(
                       color: AppColor.primaryColor,
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -373,12 +382,12 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                   onPressed: () {
 
                   },
-                  icon: Icon(Icons.approval_outlined, color: AppColor.primaryColor, size: 20.sp),
+                  icon: Icon(Icons.approval_outlined, color: AppColor.primaryColor, size: 20.spMin),
                   label: Text(
                     "Your request is pending, waiting for direct acceptance.".tr,
                     style: TextStyle(
                       color: AppColor.primaryColor,
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -393,12 +402,12 @@ class _DepositOrderCardState extends State<DepositOrderCard> {
                   onPressed: () {
 
                   },
-                  icon: Icon(Icons.approval_outlined, color: AppColor.primaryColor, size: 20.sp),
+                  icon: Icon(Icons.approval_outlined, color: AppColor.primaryColor, size: 20.spMin),
                   label: Text(
                     "Your request is scheduled and is awaiting approval.".tr,
                     style: TextStyle(
                       color: AppColor.primaryColor,
-                      fontSize: 14.sp,
+                      fontSize: 14.spMin,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

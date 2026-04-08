@@ -116,7 +116,7 @@ class MyLocal implements Translations {
       "No categories available":"لا توجد فئات متاحة",
       "Select Address":"اختر العنوان",
       "gender":"الجنس",
-      "You can get it now.":"يمكنك الحصول عليها الان",
+      "get it now":"أطلبها الان",
       "Track Order":"تتبع الطلب",
       //AddNewAddress
       "The address has been added successfully.":"لقد تم إضافة العنوان بنجاح",
@@ -279,10 +279,45 @@ class MyLocal implements Translations {
       "Please activate the location service from the device settings.":"يرجى تفعيل خدمة الموقع من إعدادات الجهاز",
      "Cancel" :"إلغاء",
       "Update":"تحديث",
-
+"You must add a delivery location first.":"يجب إضافة موقع للتوصيل أولاً",
+      "You cannot directly order this order because one of the meals is only available through recommendations.If you want to place a direct order, please order the meal separately.":
+  "لا يمكنك طلب الطلبية هذه بشكل مباشر لوجود إحدى الوجبات حالتها فقط تواصي إذا كنت تريد ان تطلب مباشر اطل وجبة المباشر بطلبية لوحدها",
+     "Review": "تعليقات",
+      "< Hide Reviews":"< خفاء التعليقات ",
+      "< See Reviews":"< عرض التعليقات ",
+      "No reviews yet":"لا يوجد تعليقات بعد",
+      "You can transfer to one of the following accounts:":"يمكنك التحويل إلى إحدى الحسابات التالية:",
+      "Please upload the receipt:":"يرجى رفع الإيصال:",
+      "Upload":"تحميل",
+      "The amount you should be terrified of is :":"المبلغ الذي يجب ان ترعبن به هو :",
+  "Add deposit":"إضافة إيداع",
+      "Add new Deposit":"إضافة أيداع",
+      "Category":"مدير الفئة",
+      "Deposit funds":"إضافة رعبون",
+      "Delivery price :":"سعر التوصيل",
     },
 
     "en": {
+      "Delivery price :":"Delivery price :",
+
+      "Deposit funds":"Deposit funds",
+      "Upload": "Upload",
+  "Add new Deposit":"Add new Deposit",
+      "Category":"Category",
+
+  "Add deposit":"Add deposit",
+
+      "Please upload the receipt:":"Please upload the receipt:",
+      "The amount you should be terrified of is :":"The amount you should be terrified of is :",
+
+      "< Hide Reviews":"< Hide Reviews",
+      "< See Reviews":"< See Reviews",
+      "No reviews yet": "No reviews yet",
+      "Review": "Review",
+"You can transfer to one of the following accounts:":"You can transfer to one of the following accounts:",
+      "You cannot directly order this order because one of the meals is only available through recommendations. If you want to place a direct order, please order the meal separately.":"You cannot directly order this order because one of the meals is only available through recommendations. If you want to place a direct order, please order the meal separately.",
+
+  "You must add a delivery location first.":"You must add a delivery location first.",
       "Update":"Update",
       "Cancel":"Cancel",
       "Please activate the location service from the device settings.":"Please activate the location service from the device settings.",
@@ -478,7 +513,7 @@ class MyLocal implements Translations {
       "No categories available":"No categories available",
        "Select Address":"Select Address",
       "gender":"gender",
-      "You can get it now.":"You can get it now.",
+      "get it now":"get it now",
       "Track Order":"Track Order",
       //AddNewAddress
       "The address has been added successfully.":"The address has been added successfully.",

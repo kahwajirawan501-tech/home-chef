@@ -39,3 +39,40 @@ Widget defaultCheckbox({
     ),
   ),
 );
+///////////////////////////
+Widget customCheckbox({
+  required bool value,
+  required Function(bool?) onChanged,
+  required String label,
+}) {
+  return Row(
+    children: [
+      Checkbox(
+        fillColor: MaterialStateProperty.resolveWith<Color?>(
+              (states) => HexColor("#FDFDFD"),
+        ),
+        activeColor: Colors.white,
+        checkColor: AppColor.primaryColor,
+        side: MaterialStateBorderSide.resolveWith((states) {
+          return BorderSide(
+            color: states.contains(MaterialState.selected)
+                ? AppColor.primaryColor
+                : HexColor("#E8EAED"),
+            width: 1,
+          );
+        }),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        value: value,
+        onChanged: onChanged,
+      ),
+      Text(
+        label,
+        style: TextStyle(
+          fontSize: 13,
+          color: HexColor("#9C9BA6"),
+          fontWeight: FontWeight.w400,
+        ),
+      ),
+    ],
+  );
+}

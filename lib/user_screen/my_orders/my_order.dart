@@ -104,14 +104,28 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> with SingleTickerProvid
               ConditionalBuilder(
                   condition: state is! GetOrderGoingLoadStateStates,
                   builder:(context) => DrawerCubit.get(context).orderGoing.isNotEmpty?
-                  buildMYOrdersList(DrawerCubit.get(context).orderGoing,context ,isOngoing: true):
+
+                  RefreshIndicator(
+                      color: AppColor.primaryColor,
+                      onRefresh: () async {
+                        // استدعاء الدالة عند السحب للأسفل
+                        await  DrawerCubit.get(context).getOrderGoing();
+                        ;
+                      },    child: buildMYOrdersList(DrawerCubit.get(context).orderGoing,context ,isOngoing: true)):
                   Center(child: Text(" not order ".tr),)
                   , fallback:(context) =>
                   Center(child: CircularProgressIndicator(color: AppColor.primaryColor,),)),
               ConditionalBuilder(
                   condition: state is! GetOrderHistoryLoadStateStates,
                   builder:(context) => DrawerCubit.get(context).historyOrder.isNotEmpty?
-                  buildMyHistoryList(DrawerCubit.get(context).historyOrder,context ):
+
+                  RefreshIndicator(
+    color: AppColor.primaryColor,
+    onRefresh: () async {
+    // استدعاء الدالة عند السحب للأسفل
+    await  DrawerCubit.get(context).getHistory();
+    ; },
+                      child: buildMyHistoryList(DrawerCubit.get(context).historyOrder,context )):
                   Center(child: Text(" not order ".tr),)
                   , fallback:(context) =>
                   Center(child: CircularProgressIndicator(color: AppColor.primaryColor,),)),

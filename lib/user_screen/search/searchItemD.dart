@@ -1,3 +1,4 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -180,34 +181,35 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
                           ],
                         ),
                         SizedBox(height: 16.h),
-
-                        if (meals.isEmpty)
-                          Padding(
-                            padding: EdgeInsets.symmetric(vertical: 24.h),
-                            child: Center(
-                              child: Text("No meals match your filters".tr),
+                        ConditionalBuilder(
+                            condition: state is !SearchChefOrDishesLoadingState,
+                            builder: (context) =>meals.isNotEmpty? ListView.separated(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: meals.length,
+                              itemBuilder:
+                                  (context, index) => popularItemSearchFood(
+                                food: meals[index],
+                                context: context,
+                                orientation: orientation,
+                                chefName: null,
+                                fromScreen: "SearchScreenItemD",
+                                chefAverageRating:
+                                meals[index]
+                                    .chefId
+                                    ?.averageChefRating, // null-safe
+                              ),
+                              separatorBuilder:
+                                  (context, index) => SizedBox(height: 8.h),
+                            ):Padding(
+                              padding: EdgeInsets.symmetric(vertical: 24.h),
+                              child: Center(
+                                child: Text("No meals match your filters".tr),
+                              ),
                             ),
-                          )
-                        else
-                          ListView.separated(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: meals.length,
-                            itemBuilder:
-                                (context, index) => popularItemSearchFood(
-                                  food: meals[index],
-                                  context: context,
-                                  orientation: orientation,
-                                  chefName: null,
-                                  fromScreen: "SearchScreenItemD",
-                                  chefAverageRating:
-                                      meals[index]
-                                          .chefId
-                                          ?.averageChefRating, // null-safe
-                                ),
-                            separatorBuilder:
-                                (context, index) => SizedBox(height: 8.h),
-                          ),
+                            fallback: (context) => SizedBox(),
+                        ),
+
 
                         SizedBox(height: 16.h),
                       ],
@@ -224,64 +226,65 @@ class _SearchScreenItemDState extends State<SearchScreenItemD> {
                           ],
                         ),
                         SizedBox(height: 16.h),
-
-                        if (chefs.isEmpty)
-                          Padding(
-                            padding: EdgeInsets.symmetric(vertical: 24.h),
-                            child: Center(
-                              child: Text("No chefs match your filters".tr),
-                            ),
-                          )
-                        else
-                          ListView.separated(
+                        ConditionalBuilder(
+                          condition: state is !SearchChefOrDishesLoadingState,
+                          builder: (context) =>chefs.isNotEmpty?   ListView.separated(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: chefs.length,
                             itemBuilder:
                                 (context, index) => chefCardRow(
-                                  chef: chefs[index],
-                                  context: context,
-                                  onTap: () {
-                                    final addrList = chefs[index].addresses;
-                                    final hasAddr =
-                                        addrList != null &&
+                              chef: chefs[index],
+                              context: context,
+                              onTap: () {
+                                final addrList = chefs[index].addresses;
+                                final hasAddr =
+                                    addrList != null &&
                                         addrList.isNotEmpty &&
                                         addrList[0].lat != null &&
                                         addrList[0].lng != null;
 
-                                    if (!hasAddr) {
-                                      showToast(
-                                        text: "Address not available".tr,
-                                        state: ToastStates.WARNING,
-                                      );
-                                      return;
-                                    }
+                                if (!hasAddr) {
+                                  showToast(
+                                    text: "Address not available".tr,
+                                    state: ToastStates.WARNING,
+                                  );
+                                  return;
+                                }
 
-                                    navigateTo(
-                                      widget: ChefDetails(
-                                        fullName: chefs[index].fullName,
-                                        profileImage: chefs[index].profileImage,
-                                        address: LatLng(
-                                          addrList[0].lat!,
-                                          addrList[0].lng!,
-                                        ),
-                                        categories: chefs[index].categories,
-                                        description: chefs[index].description,
-                                        depositThreshold:
-                                            chefs[index].depositThreshold,
-                                        depositPercentage:
-                                            chefs[index].depositPercentage,
-                                        averageRating:
-                                            chefs[index].averageRating,
-                                        idChef: chefs[index].sId,
-                                      ),
-                                      context: context,
-                                    );
-                                  },
-                                ),
+                                navigateTo(
+                                  widget: ChefDetails(
+                                    fullName: chefs[index].fullName,
+                                    profileImage: chefs[index].profileImage,
+                                    address: LatLng(
+                                      addrList[0].lat!,
+                                      addrList[0].lng!,
+                                    ),
+                                    categories: chefs[index].categories,
+                                    description: chefs[index].description,
+                                    depositThreshold:
+                                    chefs[index].depositThreshold,
+                                    depositPercentage:
+                                    chefs[index].depositPercentage,
+                                    averageRating:
+                                    chefs[index].averageRating,
+                                    idChef: chefs[index].sId,
+                                  ),
+                                  context: context,
+                                );
+                              },
+                            ),
                             separatorBuilder:
                                 (context, index) => SizedBox(height: 8.h),
+                          ):Padding(
+                            padding: EdgeInsets.symmetric(vertical: 24.h),
+                            child: Center(
+                              child: Text("No chefs match your filters".tr),
+                            ),
                           ),
+                          fallback: (context) => SizedBox(),
+                        ),
+
 
                         SizedBox(height: 16.h),
                       ],

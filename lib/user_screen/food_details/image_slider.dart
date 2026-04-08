@@ -43,7 +43,14 @@ class _ImageSliderState extends State<ImageSlider> {
                 return widget.imagePaths!.isEmpty?Image.asset(
                   "assets/images/Image.png",
                   fit: BoxFit.cover,
-                ):Image.network("$api${widget.imagePaths![index]}",  fit: BoxFit.cover,);
+                ):Image.network("$api${widget.imagePaths![index]}",  fit: BoxFit.cover, errorBuilder: (context, error, stackTrace) {
+                  return Image.asset(
+                    "assets/images/Image.png",
+                    width: 80,
+                    height: 80,
+                    fit: BoxFit.cover,
+                  );
+                },);
               },
             ),
           ),

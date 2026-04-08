@@ -44,54 +44,74 @@ if(state is DepositForOkyOrderErrorState){
   showToast(text: state.error, state: ToastStates.SUCCESS);
 }
       } ,
-      builder:(context, state) => Stack(
-        children: [
-          Scaffold(
-            backgroundColor:AppColor.backgroundColorBlack,
-            appBar:
-            appbar(
-              color: AppColor.backgroundColorBlack,
-              orientation: orientation,
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("Cart".tr,style: AppTextStyles.searchTextStyle.copyWith(color:Colors.white),),
-                ],
-              ), context: context,
-              leadingWidget: Builder(
+      builder:(context, state) => WillPopScope(
 
-                  builder: (context) =>Directionality.of(context) == TextDirection.rtl?backIconsRight(onPressed: () {
-                    navigateAndFinish(context: context,widget: HomeScreen1());
+      onWillPop: () async {
 
-                  },color:AppColor.textColor2.withOpacity(0.5),colorIcon: Colors.white
-                    ,):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
-                    navigateAndFinish(context: context,widget: HomeScreen1());
-                  },color:AppColor.textColor2.withOpacity(0.5),colorIcon: Colors.white):Text("")
-              ),
+          // الانتقال إلى السلة بدل الرجوع
+          navigateTo(context: context,widget: HomeScreen1());
+          CartCubit.get(context).cartList.clear();
+          return false; // لا ترجع، لأننا انتقلنا يدويًا
 
-              visibleRight:false,),
-            body:
-            ConditionalBuilder(
-              condition:state is! DepositForOkyOrderLoadingState ,
-                builder:(context) => CartCubit.get(context).
-                cartListDepositThreshold.isNotEmpty? buildDepositOrdersList(
-                    ordersItem:CartCubit.get(context).cartListDepositThreshold  ,isEdite: false):
-        Center(child: Text("No request has been added to the wallet.".tr,style:AppTextStyles.buttonTextStyle,)) ,
-                fallback: (context) =>SizedBox() ,
-            )
+        },
+        child: Stack(
+          children: [
+            Scaffold(
+              backgroundColor:AppColor.backgroundColorBlack,
+              appBar:
+              appbar(
+                color: AppColor.backgroundColorBlack,
+                orientation: orientation,
+                title: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("Cart".tr,style: AppTextStyles.searchTextStyle.copyWith(color:Colors.white),),
+                  ],
+                ), context: context,
+                leadingWidget: Builder(
+
+                    builder: (context) =>Directionality.of(context) == TextDirection.rtl?backIconsRight(onPressed: () {
+                      navigateAndFinish(context: context,widget: HomeScreen1());
+
+                    },color:AppColor.textColor2.withOpacity(0.5),colorIcon: Colors.white
+                      ,):Directionality.of(context) == TextDirection.ltr?backIconsLeft(onPressed: () {
+                      navigateAndFinish(context: context,widget: HomeScreen1());
+                    },color:AppColor.textColor2.withOpacity(0.5),colorIcon: Colors.white):Text("")
+                ),
+
+                visibleRight:false,),
+              body:
+              ConditionalBuilder(
+                condition:state is! DepositForOkyOrderLoadingState ,
+                  builder:(context) => CartCubit.get(context).
+                  cartListDepositThreshold.isNotEmpty?
+                  RefreshIndicator(
+                    color: AppColor.primaryColor,
+                    onRefresh: () async {
+                      // استدعاء الدالة عند السحب للأسفل
+                      await CartCubit.get(context)
+                          .getDepositOrderForPaymentReceiptRaised();
+                    },
+                    child: buildDepositOrdersList(
+                        ordersItem:CartCubit.get(context).cartListDepositThreshold  ,isEdite: false),
+                  ):
+          Center(child: Text("No request has been added to the wallet.".tr,style:AppTextStyles.buttonTextStyle,)) ,
+                  fallback: (context) =>SizedBox() ,
+              )
 
 
 
 
-          ),
-          if (state is DepositForOkyOrderLoadingState||state is PutImageForDepositLoadStateStates||state is PostImageAsFileForDepositLoadStateStates)
-            Container(
-              color: Colors.black.withOpacity(0.3),
-              child: Center(
-                child: CircularProgressIndicator(color: AppColor.primaryColor,),
-              ),
             ),
-        ],
+            if (state is DepositForOkyOrderLoadingState||state is PutImageForDepositLoadStateStates||state is PostImageAsFileForDepositLoadStateStates)
+              Container(
+                color: Colors.black.withOpacity(0.3),
+                child: Center(
+                  child: CircularProgressIndicator(color: AppColor.primaryColor,),
+                ),
+              ),
+          ],
+        ),
       ) ,
     );
   }

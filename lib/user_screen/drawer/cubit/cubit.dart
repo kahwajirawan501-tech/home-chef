@@ -20,6 +20,8 @@ import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
+import 'package:home_chef/splash_screen/cubit/cubit.dart';
+import 'package:home_chef/splash_screen/splashScreen.dart';
 import 'package:home_chef/user_screen/drawer/cubit/states.dart';
 import 'package:home_chef/user_screen/home/cubit/states.dart';
 import 'package:path/path.dart' ;
@@ -187,6 +189,7 @@ class DrawerCubit extends Cubit<DrawerStates> {
   }else{
     roleUrl='/user';
   }
+print(roleUrl);
 
     await  DioHelper.putData(
       url:roleUrl,
@@ -397,6 +400,7 @@ print(CacheHelper.getData(key: "accessToken"));
       });
     }
   }
+
 
 
 

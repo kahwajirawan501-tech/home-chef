@@ -123,16 +123,35 @@ class _FooddetailsState extends State<ChefDetails> {
                           child: SizedBox(
                             width: 150.w,
                             height: 150.h,
+
+
                             child: CircleAvatar(
-                              radius: 20.r
-                              ,
-                              backgroundImage:
-                              widget.profileImage != null &&  widget.profileImage != ""?
-                              NetworkImage("$api${widget.profileImage}")
-                                  :
-                              AssetImage(
-                                "assets/images/Image.png", ),// صورة بديلة),
-                            ),
+                              radius: 20.r,
+                              backgroundColor: Colors.grey[200],
+                              child: ClipOval(
+                                child: widget.profileImage != null && widget.profileImage != ""
+                                    ? Image.network(
+                                  "$api${widget.profileImage}",
+                                  fit: BoxFit.cover,
+                                  
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Image.asset(
+                                      "assets/images/Image.png",
+                                      fit: BoxFit.cover,
+                                      width: 40.r,
+                                      height: 40.r,
+                                    );
+                                  },
+                                )
+                                    : Image.asset(
+                                  "assets/images/Image.png",
+                                  fit: BoxFit.cover,
+                                  width: 40.r,
+                                  height: 40.r,
+                                ),
+                              ),
+                            )
+
                           ),
                         ),
 
@@ -228,7 +247,7 @@ class _FooddetailsState extends State<ChefDetails> {
                     ),
                   SizedBox(height: 16.h,),
                   SizedBox(
-                    height: 40.h,
+                    height: 45.h,
         
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,

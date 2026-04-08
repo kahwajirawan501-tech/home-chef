@@ -30,13 +30,17 @@ class _ContinueState extends State<Continue> {
   AddressModel? selectedAddress;
 
 
-
+  TimeOfDay? selectedTime;
   int _selectedIndexDelivery=-1;
   int _selectedIndexState=-1;
   var formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
+    final drawerCubit = DrawerCubit.get(context);
+    bool hasNotDirect = CartCubit.get(context)
+        .cartList
+        .any((meal) => meal.notdirect == true);
 
     return Dialog(
       shape: RoundedRectangleBorder(
@@ -75,19 +79,26 @@ class _ContinueState extends State<Continue> {
                     ),
 
                   ],),
-
                 SizedBox(height: 16.h,),
+
                 SizedBox(
-                  height: 40.h,
+                  height: 45.h,
 
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     separatorBuilder: (context, index) => SizedBox(width: 8.w,),
                     itemBuilder: (context, index) =>GestureDetector(
                         onTap: () {
-                          setState(() {
-                            _selectedIndexDelivery = index; // تحديد العنصر عند الضغط عليه
-                          });
+                          if (index == 0 && drawerCubit.address.isEmpty) {
+                            // عرض رسالة للمستخدم بأنه لازم يضيف عنوان
+                            showToast(text: "You must add a delivery location first.ً".tr, state: ToastStates.SUCCESS);
+                          }
+                          else{
+                            setState(() {
+                              _selectedIndexDelivery = index; // تحديد العنصر عند الضغط عليه
+                            });
+                          }
+
                         },
                         child: _deliveryTypeChip(typeLabel(typeKeys[index]), context,isSelected: _selectedIndexDelivery == index)) ,
                     itemCount: typeKeys.length,
@@ -98,22 +109,27 @@ class _ContinueState extends State<Continue> {
                   (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
                 SizedBox(height: 16.h,),
                 SizedBox(
-                  height: 40.h,
+                  height: 45.h,
 
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     separatorBuilder: (context, index) => SizedBox(width: 8.w,),
                     itemBuilder: (context, index) =>GestureDetector(
                         onTap: () {
-                          setState(() {
-                            _selectedIndexState = index; // تحديد العنصر عند الضغط عليه
-                          });
+                          if(index==0&&hasNotDirect==true){
+                            showToast(text: "You cannot directly order this order because one of the meals is only available through recommendations.If you want to place a direct order, please order the meal separately.ً".tr, state: ToastStates.SUCCESS);
+
+                          }
+                          else{
+                            setState(() {
+                              _selectedIndexState = index; // تحديد العنصر عند الضغط عليه
+                            });
+                          }
                         },
                         child: _deliveryTypeChip(typeLabelState(typeKeysState[index]), context,isSelected: _selectedIndexState == index)) ,
                     itemCount: typeKeysState.length,
                   ),
                 ),
-
                 SizedBox(height: 16.h,),
                 Visibility(
                   visible: _selectedIndexState==1,
@@ -172,45 +188,89 @@ class _ContinueState extends State<Continue> {
 
                       SizedBox(width: 8.w,),
                       Expanded(
-                        child: defaultTextFieldLog(
-                          controller: hour,
-                          type: TextInputType.emailAddress,
-                          hint: "Hour".tr,
-                          validate: (String? value) {
-                            if (value!.isEmpty) {
-                              return "hour must not be empty".tr;
-                            }
+                        child: GestureDetector(
+                          onTap: () async {
+                            final TimeOfDay? picked = await showTimePicker(
+                              context: context,
+                              initialTime: TimeOfDay.now(),
+                              builder: (BuildContext context, Widget? child) {
+                                return Theme(
+                                  data: Theme.of(context).copyWith(
+                                    colorScheme: ColorScheme.light(
+                                      primary: AppColor.primaryColor,        // لون الأزرار ودوائر التحديد (برتقالي)
+                                      onPrimary: Colors.white,           // لون النص على الدائرة
+                                      onSurface: AppColor.textColor1,
+                                      secondary: AppColor.primaryColor,  // لون النص العام
+                                    ),
+                                    dialogBackgroundColor: AppColor.backgroundColor, // خلفية نافذة الساعة
+                                    timePickerTheme: TimePickerThemeData(
+                                      backgroundColor: Colors.white,
+                                      hourMinuteColor: Colors.grey.shade200,
+                                      hourMinuteTextColor: Colors.black87,
+                                      dialHandColor: Color(0xFFFF6A00),
+                                      dialBackgroundColor: Colors.grey.shade100,
+                                      entryModeIconColor: Color(0xFFFF6A00),
 
-                            return null;
-                          },
+                                    ),
+                                  ),
+                                  child: child!,
+                                );
+                              },
+                            );
+
+                            if (picked != null) {
+                              setState(() {
+                                selectedTime = picked;
+                                hour.text = picked.format(context);
+                              });
+                            }
+                          }
+                          ,
+                          child: AbsorbPointer( // يمنع الكتابة اليدوية
+                            child: defaultTextFieldLog(
+                              controller: hour,
+                              type: TextInputType.none,
+                              hint: "Hour".tr,
+                              validate: (String? value) {
+                                if (value == null || value.isEmpty) {
+                                  return "hour must not be empty".tr;
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(height: 16.h,),
+                Visibility(
+                  visible: (_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("Delivery Address".tr, style: AppTextStyles.buttonTextStyle.copyWith(color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
 
-
-                  ],),
-
-                SizedBox(height: 16.h,),
-                dropdownAddress(
-                  items: DrawerCubit.get(context).address,
-                  selectedValue: selectedAddress,
-                  onChanged: (value) {
-                    setState(() {
-                      selectedAddress = value;
-                      print('Selected id: ${value?.id}');
-                    });
-                  },
+                    ],),
+                ),
+                Visibility(
+                    visible: (_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty),
+                    child: SizedBox(height: 16.h,)),
+                Visibility(
+                  visible: (_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty),
+                  child: dropdownAddress(
+                    items: DrawerCubit.get(context).address,
+                    selectedValue: selectedAddress,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedAddress = value;
+                      });
+                    },
+                  ),
                 ),
                 SizedBox(height: 16.h,),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -240,7 +300,7 @@ class _ContinueState extends State<Continue> {
 
                       if(_selectedIndexState==1&&
                           (widget.depositThreshold! >= CartCubit.get(context).returnTotalPriceForAllMeals())
-                          &&_selectedIndexDelivery==0){//     تواصي مع دلفري
+                          &&(_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty)){//     تواصي مع دلفري
                         CartCubit.get(context).postOrderScheduled(
                           type: "scheduled",
                           date: date.text,
@@ -286,7 +346,7 @@ class _ContinueState extends State<Continue> {
                       //تواصي مع رعبون مع دلفري
                       if(_selectedIndexState==1&&
                           (widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())
-                          &&_selectedIndexDelivery==0){//حجز
+                          &&(_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty)){//حجز
                         showDepositModal(context
                           ,
                           CartCubit.get(context).returnTotalPriceForAllMeals(),widget.depositThreshold!,
@@ -308,7 +368,7 @@ class _ContinueState extends State<Continue> {
 
 
 
-                      if(_selectedIndexState==0&&_selectedIndexDelivery==0){
+                      if(_selectedIndexState==0&&(_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty)){
                         CartCubit.get(context).postOrderDirect(
                           type: "direct",
                           address: selectedAddress!.id.toString(),
@@ -322,11 +382,11 @@ class _ContinueState extends State<Continue> {
                         );
                       }
                     }
+                    Navigator.pop(context);
                   }, text:
                   ((widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())&&
                       _selectedIndexState==1)? "Continue".tr:"Order".tr),
                 )
-
 
               ],
             ),

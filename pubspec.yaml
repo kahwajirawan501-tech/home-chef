@@ -59,6 +59,7 @@ dependencies:
   firebase_messaging:
   flutter_local_notifications:
   hive:
+  google_sign_in:
   hive_flutter:
   path_provider:
   location:

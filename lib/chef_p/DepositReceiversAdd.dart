@@ -45,7 +45,7 @@ class _AddDepositReceiversScreenState extends State<AddDepositReceiversScreen> {
 
 
         else if(state is AddDepositReceiversErrorState){
-          showToast(text:"The account was not added successfully.".tr, state: ToastStates.EROOR);
+          showToast(text:"Deposit Receivers was not Add successfully.", state: ToastStates.EROOR);
 
         }
       },
@@ -59,7 +59,7 @@ class _AddDepositReceiversScreenState extends State<AddDepositReceiversScreen> {
                 title: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Add Deposit Receivers".tr,style: AppTextStyles.searchTextStyle,),
+                    Text("Add Deposit Receivers",style: AppTextStyles.searchTextStyle,),
 
                   ],
                 ), context: context,

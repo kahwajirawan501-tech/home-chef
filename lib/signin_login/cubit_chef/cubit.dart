@@ -82,12 +82,24 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
     if (phoneNumber.isNotEmpty) data['phoneNumber'] = phoneNumber;
     if (email.isNotEmpty) data['email'] = email;
     if (address.isNotEmpty) data['address'] = address;
-    if (gender.isNotEmpty) data['gender'] = gender;
-    if (experience.isNotEmpty) data['experience'] = experience;
-    if (categories.isNotEmpty) data['categories'] = categories;
-    data['age'] = int.parse(age);
-    if (fileCv.isNotEmpty) data['cv'] = fileCv;
 
+    if (gender.isNotEmpty) {
+      // تحويل القيمة المدخلة إلى القيمة المتوقعة
+      if (gender == 'أنثى') {
+        data['gender'] = 'female';
+      } else if (gender == 'ذكر') {
+        data['gender'] = 'male';
+      }
+    }
+
+    if (experience.isNotEmpty) data['experience'] = experience;
+    if (categories.isNotEmpty) {
+      data['categories'] = categories;  // تحويل القائمة إلى سلسلة نصية مفصولة بفواصل
+    }
+    data['age'] = int.parse(age);
+
+    if (fileCv.isNotEmpty) data['cv'] = fileCv;
+print(data);
 
     await  DioHelper.postData(
       url: '/chef/submit-app',
@@ -100,11 +112,11 @@ class ChefCubit extends Cubit<ChefSubmitStates> {
       emit(ChefSubmitSuccessState());
     }).catchError((error) {
       String message = 'Unexpected error occurred';
-
-      if (error.response != null && error.response?.data != null) {
-        message = error.response?.data['message'] ?? message;
-      }      print("ChefSubmitErrorState");
       print(error.toString());
+
+      // if (error.response != null && error.response?.data != null) {
+      //   message = error.response?.data['message'] ?? message;
+      // }      print("ChefSubmitErrorState");
       emit(ChefSubmitErrorState(message));
     });
   }

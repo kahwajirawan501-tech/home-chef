@@ -52,10 +52,15 @@ void showDepositModal(BuildContext context, int total, int deposit,   VoidCallba
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("The value of the required down payment:".tr, style: AppTextStyles.textFieldStyle),
-                  Text("${"from the request".tr}$depositPercentage % ", style: AppTextStyles.textFieldStyle.copyWith(color: AppColor.primaryColor, fontWeight: FontWeight.bold)),
+                  Text("$depositPercentage % ${"from the request".tr}", style: AppTextStyles.textFieldStyle.copyWith(color: AppColor.primaryColor, fontWeight: FontWeight.bold)),
                 ],
               ),
               SizedBox(height: 10.h),
+              Text(
+                "${"The amount you should be terrified of is :".tr} ${(depositPercentage/100)*total}",
+                textAlign: TextAlign.center,
+                style: AppTextStyles.textFieldStyle,
+              ),
               Text(
                 "Your request will be sent to the chef for approval, and then please upload a picture of the payment receipt.".tr,
                 textAlign: TextAlign.center,

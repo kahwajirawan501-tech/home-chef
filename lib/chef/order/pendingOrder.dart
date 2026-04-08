@@ -7,6 +7,7 @@ import 'package:home_chef/chef/order/orderDetails.dart';
 import 'package:home_chef/chef/order/state.dart';
 import 'package:intl/intl.dart';
 import '../../shared/components/components.dart';
+import '../../shared/components/constant.dart';
 import '../../shared/styles/colors.dart';
 import '../../shared/styles/styles.dart';
 import '../../user_screen/component/appbar_component.dart';
@@ -28,7 +29,6 @@ class PendingOrder extends StatelessWidget {
       listener: (context, state) {
         if (state is OrderSuccessState) {
           if (state.statusCode == 200) {
-            print(cubit.orders[0].id);
           } else if (state.statusCode == 401) {
             showToast(
               text: "The user credentials were incorrect.",
@@ -53,7 +53,19 @@ class PendingOrder extends StatelessWidget {
           ),
           body: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: ListView.separated(
+            child: state is OrderLoadingState
+                ? const Center(child: CircularProgressIndicator())
+                : cubit.orders.isEmpty
+                ? Center(
+              child: Text(
+                "لا يوجد طلبات معلقة",
+                style: AppTextStyles.categoriesTextStyle.copyWith(
+                  fontSize: 16.sp,
+                  color: Colors.grey,
+                ),
+              ),
+            )
+                : ListView.separated(
               itemCount: cubit.orders.length,
               separatorBuilder: (context, index) => SizedBox(height: 16.h),
               itemBuilder: (context, index) {
@@ -64,6 +76,7 @@ class PendingOrder extends StatelessWidget {
                 );
               },
             ),
+
           ),
         );
       },
@@ -124,7 +137,7 @@ class PendingOrder extends StatelessWidget {
                 child: order.user != null &&
                     order.user!.profileImage!.isNotEmpty
                     ? Image.network(
-                  'http://192.168.1.104:3000${order.user!.profileImage}',
+                  '$api${order.user!.profileImage}',
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) =>
                       Image.asset("assets/images/Image.png",

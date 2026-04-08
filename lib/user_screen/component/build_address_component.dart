@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/styles/colors.dart';
 import 'package:home_chef/shared/styles/styles.dart';
 import 'package:home_chef/user_screen/drawer/address/edit_address.dart';
@@ -35,11 +36,14 @@ Widget buildMenuItemAddress({ required AddressModel address,required context
           },
             child: Image.asset("assets/images/editicon.png",)),
         SizedBox(width: 10,),
-        GestureDetector(
-            onTap:  () {
-              DrawerCubit.get(context).deleteAddress(addressId: address.id);
-            },
-            child: Image.asset("assets/images/deleteicon.png",)),
+        Visibility(
+          visible: CacheHelper.getData(key: "role")!="chef",
+          child: GestureDetector(
+              onTap:  () {
+                DrawerCubit.get(context).deleteAddress(addressId: address.id);
+              },
+              child: Image.asset("assets/images/deleteicon.png",)),
+        ),
 
 
       ],

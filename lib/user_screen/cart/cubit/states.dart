@@ -75,3 +75,13 @@ class PutImageForDepositOrderErrorState extends CartStates {
 
   PutImageForDepositOrderErrorState(this.error);
 }
+
+class GetReviewMealLoadingState extends CartStates {}
+class GetReviewMealSuccessState extends CartStates {
+
+}
+class GetReviewMealErrorState extends CartStates {
+  var error;
+
+  GetReviewMealErrorState(this.error);
+}

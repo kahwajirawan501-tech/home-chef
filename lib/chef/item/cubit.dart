@@ -148,5 +148,24 @@ class HomeChefAddItemCubit extends Cubit<HomeChefAddItemStates> {
       return [];
     }
   }
+  //////////////////////////////////////////////////
+  void resetForm() {
+    // صفّر الصور لـ 5 خانات فاضية
+    images = List<File?>.filled(5, null, growable: false);
+
+    // صفّر السويتشات/الشيكبوكسات
+    isCheckedPickUp = false;
+    isCheckedDelivery = false;
+    isDirectSale = false;
+
+    // بلّغ الواجهة إنو تم reset
+    emit(HomeChefAddItemResetState(
+      images: List<File?>.from(images),
+      isCheckedPickUp: isCheckedPickUp,
+      isCheckedDelivery: isCheckedDelivery,
+      isDirectSale: isDirectSale,
+    ));
+  }
+
 
 }

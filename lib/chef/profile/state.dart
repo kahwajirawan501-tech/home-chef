@@ -68,3 +68,35 @@ class HomeChefEditProfileErrorState extends HomeChefProfileStates {
 
   HomeChefEditProfileErrorState(this.error);
 }
+///////////////////////////////////////////////////////////////////////
+class HomeChefDeleteMealLoadingState extends HomeChefProfileStates {
+  final String mealId;
+  HomeChefDeleteMealLoadingState(this.mealId);
+}
+
+class HomeChefDeleteMealSuccessState extends HomeChefProfileStates {
+  final String mealId;
+  HomeChefDeleteMealSuccessState(this.mealId);
+}
+
+class HomeChefDeleteMealErrorState extends HomeChefProfileStates {
+  final String mealId;
+  final String error;
+  HomeChefDeleteMealErrorState(this.mealId, this.error);
+}
+////////////////////////////////////
+class HomeChefUpdateMealLoadingState extends HomeChefProfileStates {
+  final String mealId;
+  HomeChefUpdateMealLoadingState(this.mealId);
+}
+
+class HomeChefUpdateMealSuccessState extends HomeChefProfileStates {
+  final String mealId;
+  HomeChefUpdateMealSuccessState(this.mealId);
+}
+
+class HomeChefUpdateMealErrorState extends HomeChefProfileStates {
+  final String mealId;
+  final String error;
+  HomeChefUpdateMealErrorState(this.mealId, this.error);
+}

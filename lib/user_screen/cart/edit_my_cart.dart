@@ -130,7 +130,14 @@ class _EditeMyCartState extends State<EditeMyCart> {
               ClipRRect(borderRadius: BorderRadius.circular(16.r),
                 child:
                 order.photos!.isNotEmpty&&  order.photos![0].isNotEmpty ?
-                Image.network("$api${order.photos![0]}",fit:BoxFit.cover ,height: 120.h,width: 110.w):
+                Image.network("$api${order.photos![0]}",fit:BoxFit.cover ,height: 120.h,width: 110.w, errorBuilder: (context, error, stackTrace) {
+                  return Image.asset(
+                    "assets/images/Image.png",
+                    width: 80,
+                    height: 80,
+                    fit: BoxFit.cover,
+                  );
+                },):
                 Image.asset("assets/images/Image.png",fit:BoxFit.cover ,height: 120.h,width: 110.w,),
 
               ),

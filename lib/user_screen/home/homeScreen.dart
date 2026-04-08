@@ -20,6 +20,7 @@ import 'package:home_chef/user_screen/component/appbar_component.dart';
 import 'package:home_chef/user_screen/component/categories_component.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:home_chef/user_screen/component/chef_row_component.dart';
+import 'package:home_chef/user_screen/drawer/cubit/cubit.dart';
 import 'package:home_chef/user_screen/drawer/drawer.dart';
 import 'package:home_chef/user_screen/home/cubit/cubit.dart';
 import 'package:home_chef/user_screen/home/cubit/states.dart';
@@ -46,6 +47,9 @@ class _HomeScreen1State extends State<HomeScreen1> {
     if (categories.isNotEmpty) {
       idCategories = categories[0].sId.toString();
       SplashCubit.get(context).getChefsByCategories(idCategories: idCategories);
+    }
+    if(CacheHelper.getData(key:"role")=="user"){
+      DrawerCubit.get(context).getAddressForUserBYId();
     }
   }
 
@@ -192,7 +196,7 @@ class _HomeScreen1State extends State<HomeScreen1> {
                           SizedBox(height: 8.h,),
                           ConditionalBuilder(
                               condition:  state is !GetChefByCategoriesLoadingState,
-                              builder:(context) => ListView.separated(
+                              builder:(context) =>SplashCubit.get(context).chefByCategories.isNotEmpty? ListView.separated(
                                   shrinkWrap: true,
                                   physics: NeverScrollableScrollPhysics(), // منع التمرير الداخلي
                                   itemBuilder: (context, index) =>SizedBox(height: 8.h,),
@@ -211,14 +215,16 @@ class _HomeScreen1State extends State<HomeScreen1> {
                                       idChef:SplashCubit.get(context).chefByCategories[index].sId ,
                                     ),context: context);
                                   }),
-                                  itemCount:SplashCubit.get(context).chefByCategories.length+1) ,
-                              fallback: (context) => Center(child: CircularProgressIndicator(color: AppColor.primaryColor,),)
+                                  itemCount:SplashCubit.get(context).chefByCategories.length+1): Center(child: Padding(
+                                padding:  EdgeInsets.symmetric(horizontal:16.w,vertical: 16.h),
+                                child: Text("not found".tr,style:AppTextStyles.textFieldStyle,),
+                              ),) ,
+                              fallback: (context) => Padding(
+                                padding:  EdgeInsets.symmetric(vertical: 24.h),
+                                child: Center(child: CircularProgressIndicator(color: AppColor.primaryColor,),),
+                              )
                           ),
-                          if (SplashCubit.get(context).chefByCategories.isEmpty)
-                            Center(child: Padding(
-                              padding:  EdgeInsets.symmetric(horizontal:16.w,vertical: 16.h),
-                              child: Text("not found".tr,style:AppTextStyles.textFieldStyle,),
-                            ),),
+
 
 
                         ],

@@ -22,6 +22,7 @@ class NotificationService {
 
 
       _handleForegroundNotification(message);
+
     });
 
 

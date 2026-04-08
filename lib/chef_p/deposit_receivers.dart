@@ -36,15 +36,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
     return BlocConsumer<DepositReceiversCubit, DepositReceiversStates>(
 
       listener: (context, state) {
-        if(state is DeleteDepositReceiversSuccessState){
-          DepositReceiversCubit.get(context).getDepositReceivers();
-        }
 
-
-        else if(state is DeleteDepositReceiversErrorState){
-          showToast(text:"The account was not deleted successfully.".tr, state: ToastStates.EROOR);
-
-        }
       },
       builder: (context, state) => Stack(children: [
         Scaffold(
@@ -53,7 +45,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Deposit Receivers".tr,style: AppTextStyles.searchTextStyle,),
+                  Text("Deposit Receivers",style: AppTextStyles.searchTextStyle,),
                 ],
               ), context: context,
               leadingWidget: Builder(
@@ -84,7 +76,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
                                         title:"Full Name".tr,onTap: () {},
                                         subtitle:DepositReceiversCubit.get(context).deposit[index].fullName!,
                                         isSubtitle: true,isTrailing: false,),
-                                    buildMenuItem(image: "assets/images/user.png",title:  "Method".tr,onTap:  () {}
+                                    buildMenuItem(image: "assets/images/user.png",title:  "Method",onTap:  () {}
                                         ,subtitle:DepositReceiversCubit.get(context).deposit[index].method!
                                         ,isSubtitle: true,isTrailing: false),
                                     buildMenuItem(image: "assets/images/phone.png",title:  "Phone Number".tr,onTap:() {}
@@ -102,8 +94,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
    navigateTo(context: context,widget: EditeDepositReceivers
   (fullName: DepositReceiversCubit.get(context).deposit[index].fullName!,
     method: DepositReceiversCubit.get(context).deposit[index].method!,
-    phoneNumber: DepositReceiversCubit.get(context).deposit[index].contactNumber!,
-   idDeposit: DepositReceiversCubit.get(context).deposit[index].sId!,)
+    phoneNumber: DepositReceiversCubit.get(context).deposit[index].contactNumber!)
 );
                                   },
                                   child: Image.asset("assets/images/editicon.png", width: 24.w),
@@ -111,7 +102,7 @@ class _DepositReceiversScreenState extends State<DepositReceiversScreen> {
                                 SizedBox(width: 8),
                                 GestureDetector(
                                   onTap: () {
-                                    DepositReceiversCubit.get(context).DeleteDepositReceivers(idDeposit:DepositReceiversCubit.get(context).deposit[index].sId!);
+                                    DepositReceiversCubit.get(context).DeleteDepositReceivers(idDeposit:"");
                                   },
                                   child: Image.asset("assets/images/deleteicon.png", width: 24.w),
                                 ),

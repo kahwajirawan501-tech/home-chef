@@ -44,6 +44,11 @@ class _MyCartState extends State<MyCart> {
   @override
   Widget build(BuildContext context) {
     Orientation orientation = MediaQuery.of(context).orientation;
+    final drawerCubit = DrawerCubit.get(context);
+
+    bool hasNotDirect = CartCubit.get(context)
+        .cartList
+        .any((meal) => meal.notdirect == true);
 
     return BlocConsumer<CartCubit,CartStates>(
       listener:(context, state) {
@@ -119,7 +124,10 @@ class _MyCartState extends State<MyCart> {
                       // <-- لون الخلفية الشفافة
 
                       context: context,
-                      builder: (context) => Continue(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage,),
+                      builder: (context) => Padding(
+                        padding:  EdgeInsets.symmetric(horizontal: 32.0.w),
+                        child: Continue(depositThreshold: widget.depositThreshold,depositPercentage: widget.depositPercentage,),
+                      ),
                     );              },
                   child: Text("Continue".tr,style:
                   AppTextStyles.bodyTextStyle.copyWith(color: AppColor.primaryColor,
@@ -179,9 +187,17 @@ class _MyCartState extends State<MyCart> {
                                       separatorBuilder: (context, index) => SizedBox(width: 8.w,),
                                       itemBuilder: (context, index) =>GestureDetector(
                                           onTap: () {
-                                            setState(() {
-                                              _selectedIndexDelivery = index; // تحديد العنصر عند الضغط عليه
-                                            });
+                                            if (index == 0 && drawerCubit.address.isEmpty) {
+                                              // عرض رسالة للمستخدم بأنه لازم يضيف عنوان
+                                              showToast(text: "You must add a delivery location first.ً".tr, state: ToastStates.SUCCESS);
+                                            }
+
+                                            else{
+                                              setState(() {
+                                                _selectedIndexDelivery = index; // تحديد العنصر عند الضغط عليه
+                                              });
+                                            }
+
                                           },
                                           child: _deliveryTypeChip(typeLabel(typeKeys[index]), context,isSelected: _selectedIndexDelivery == index)) ,
                                       itemCount: typeKeys.length,
@@ -199,15 +215,20 @@ class _MyCartState extends State<MyCart> {
                                       separatorBuilder: (context, index) => SizedBox(width: 8.w,),
                                       itemBuilder: (context, index) =>GestureDetector(
                                           onTap: () {
-                                            setState(() {
-                                              _selectedIndexState = index; // تحديد العنصر عند الضغط عليه
-                                            });
+                                            if(index==0&&hasNotDirect==true){
+                                              showToast(text:"You cannot directly order this order because one of the meals is only available through recommendations.If you want to place a direct order, please order the meal separately.".tr, state: ToastStates.SUCCESS);
+
+                                            }
+                                           else{
+                                              setState(() {
+                                                _selectedIndexState = index; // تحديد العنصر عند الضغط عليه
+                                              });
+                                            }
                                           },
                                           child: _deliveryTypeChip(typeLabelState(typeKeysState[index]), context,isSelected: _selectedIndexState == index)) ,
                                       itemCount: typeKeysState.length,
                                     ),
                                   ),
-
                                   SizedBox(height: 16.h,),
                                   Visibility(
                                     visible: _selectedIndexState==1,
@@ -244,6 +265,7 @@ class _MyCartState extends State<MyCart> {
                                                 initialDate: DateTime.now(),
                                                 firstDate: DateTime.now(), // لا يسمح بالتاريخ قبل اليوم
                                                 lastDate: DateTime(2100),
+
                                               );
 
                                               if (pickedDate != null) {
@@ -271,6 +293,7 @@ class _MyCartState extends State<MyCart> {
                                               final TimeOfDay? picked = await showTimePicker(
                                                 context: context,
                                                 initialTime: TimeOfDay.now(),
+
                                                 builder: (BuildContext context, Widget? child) {
                                                   return Theme(
                                                     data: Theme.of(context).copyWith(
@@ -294,6 +317,7 @@ class _MyCartState extends State<MyCart> {
                                                     child: child!,
                                                   );
                                                 },
+
                                               );
 
                                               if (picked != null) {
@@ -323,9 +347,8 @@ class _MyCartState extends State<MyCart> {
                                     ),
                                   ),
                                   SizedBox(height: 16.h,),
-
                                   Visibility(
-                                    visible: _selectedIndexDelivery==0,
+                                    visible: (_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
@@ -334,11 +357,11 @@ class _MyCartState extends State<MyCart> {
 
                                       ],),
                                   ),
-
                                   Visibility(
-                                      visible: _selectedIndexDelivery==0,                                      child: SizedBox(height: 16.h,)),
+                                      visible: (_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty),
+                                      child: SizedBox(height: 16.h,)),
                                   Visibility(
-                                    visible: _selectedIndexDelivery==0,
+                                    visible: (_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty),
                                     child: dropdownAddress(
                                 items: DrawerCubit.get(context).address,
                                 selectedValue: selectedAddress,
@@ -350,7 +373,6 @@ class _MyCartState extends State<MyCart> {
                               ),
                             ),
                                   SizedBox(height: 16.h,),
-
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
@@ -361,6 +383,21 @@ class _MyCartState extends State<MyCart> {
                                           color: AppColor.textColorSearch,fontWeight: FontWeight.normal),),
 
                                     ],),
+
+                                  Visibility(
+                                    visible:_selectedIndexDelivery==0 ,
+                                    child:
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Text("Delivery price :".tr, style: AppTextStyles.buttonTextStyle.copyWith
+                                        (color: AppColor.hintColor3,fontWeight: FontWeight.normal)),
+                                      SizedBox(width: 4.w,),
+                                      Text("15000",style: AppTextStyles.headingLargeStyle.copyWith(
+                                          color: AppColor.textColorSearch,fontWeight: FontWeight.normal),),
+
+                                    ],),
+                                  ),
                                   SizedBox(height: 16.h,),
                                   Padding(
                                     padding: const EdgeInsets.symmetric( horizontal: 16),
@@ -380,7 +417,7 @@ class _MyCartState extends State<MyCart> {
 
                                         if(_selectedIndexState==1&&
                                (widget.depositThreshold! >= CartCubit.get(context).returnTotalPriceForAllMeals())
-                                            &&_selectedIndexDelivery==0){//     تواصي مع دلفري
+                                            &&(_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty)){//     تواصي مع دلفري
                               CartCubit.get(context).postOrderScheduled(
                                   type: "scheduled",
                                   date: date.text,
@@ -426,7 +463,7 @@ class _MyCartState extends State<MyCart> {
                                         //تواصي مع رعبون مع دلفري
                                         if(_selectedIndexState==1&&
                                             (widget.depositThreshold! < CartCubit.get(context).returnTotalPriceForAllMeals())
-                                            &&_selectedIndexDelivery==0){//حجز
+                                            &&(_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty)){//حجز
                                           showDepositModal(context
                                             ,
                                             CartCubit.get(context).returnTotalPriceForAllMeals(),widget.depositThreshold!,
@@ -448,7 +485,7 @@ class _MyCartState extends State<MyCart> {
 
 
 
-                                         if(_selectedIndexState==0&&_selectedIndexDelivery==0){
+                                         if(_selectedIndexState==0&&(_selectedIndexDelivery==0&&DrawerCubit.get(context).address.isNotEmpty)){
                                           CartCubit.get(context).postOrderDirect(
                                             type: "direct",
                                             address: selectedAddress!.id.toString(),

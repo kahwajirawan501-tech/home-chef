@@ -68,8 +68,14 @@ class ChefByCategoriesModel {
     }
     depositThreshold=json['depositThreshold'];
     depositPercentage=json['depositPercentage'];
-    averageRating=json["averageRating"];
 
+    averageRating = json['averageRating'] != null
+        ? (json['averageRating'] is int
+        ? (json['averageRating'] as int).toDouble()
+        : (json['averageRating'] is double
+        ? json['averageRating']
+        : double.tryParse(json['averageRating'].toString())))
+        : 0.0;
   }
 
 }

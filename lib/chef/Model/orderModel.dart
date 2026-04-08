@@ -49,10 +49,14 @@ class OrderModel {
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     return OrderModel(
       id: json['_id'] ?? '',
-      userId: json['userId'] ?? json['user']?['_id'] ?? '',
+      userId: json['userId'] is String
+          ? json['userId']
+          : (json['user']?['_id'] ?? ''),
       deliveryPersonId: json['deliveryPersonId'],
       items: List<Map<String, dynamic>>.from(json['items'] ?? []),
-      addressId: json['addressId'] ?? json['address']?['_id'] ?? '',
+      addressId: json['addressId'] is String
+          ? json['addressId']
+          : (json['address']?['_id'] ?? ''),
       status: json['status'] ?? '',
       type: json['type'] ?? '',
       deliveryMethod: json['deliveryMethod'] ?? '',

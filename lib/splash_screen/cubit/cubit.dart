@@ -6,12 +6,14 @@ import 'package:home_chef/Model/chefModel.dart';
 import 'package:home_chef/Model/chef_by_categories_Model.dart' show ChefByCategoriesModel;
 import 'package:home_chef/Model/deliveryModel.dart';
 import 'package:home_chef/Model/user_Model.dart';
+import 'package:home_chef/shared/components/components.dart';
 import 'package:home_chef/shared/components/constant.dart';
 import 'package:home_chef/shared/network/local/cache_helper.dart';
 import 'package:home_chef/shared/network/remote/dio_helper.dart';
 import 'package:home_chef/signin_login/cubit_chef/states.dart';
 import 'package:home_chef/signin_login/cubit_login/states.dart';
 import 'package:home_chef/splash_screen/cubit/states.dart';
+import 'package:home_chef/splash_screen/splashScreen.dart';
 
 class SplashCubit extends Cubit<SplashStates> {
   SplashCubit() : super(SplashInitialStateStates());
@@ -90,6 +92,7 @@ class SplashCubit extends Cubit<SplashStates> {
         imageProfile = chefModel!.profileImage ?? '';
         phoneNumberUser = chefModel!.phoneNumber ?? '';
         bioUser = chefModel!.description ?? '';
+        chefId=chefModel!.sId;
       //  depositThreshold=chefModel!.depositThreshold?? 0;
       } else if (role == "user") {
         userModel = UserModel.fromJson(value.data);
@@ -140,6 +143,7 @@ class SplashCubit extends Cubit<SplashStates> {
       print("GetChefByCategoriesSuccessState");
       emit(GetChefByCategoriesSuccessState());
     }).catchError((error) {
+      print(error.toString());
       String message = 'Unexpected error occurred';
 
       if (error.response != null && error.response?.data != null) {
@@ -148,6 +152,36 @@ class SplashCubit extends Cubit<SplashStates> {
       print("GetChefByCategoriesErrorState");
       emit(GetChefByCategoriesErrorState(message));
     });
+  }
+  void logOut(BuildContext context) async {
+    emit(LogoutLoadingState());
+
+    try {
+      // مسح بيانات الكاش
+      await CacheHelper.removeData(key: 'accessToken');
+      await CacheHelper.removeData(key: 'refreshToken');
+      await CacheHelper.removeData(key: 'id');
+      await CacheHelper.removeData(key: 'role');
+      await CacheHelper.removeData(key: 'email');
+      await CacheHelper.removeData(key: 'fullName');
+
+      // إعادة تعيين المتغيرات المحلية
+      bioUser = "";
+      phoneNumberUser = "";
+      imageProfile = null;
+
+      accessToken = "";
+      refreshToken = "";
+      chefId = "";
+
+      // التنقل لصفحة SplashScreen بعد المسح
+      navigateAndFinish(widget: SplashScreen(), context: context);
+
+      emit(LogoutSucssessfullStateStates());
+    } catch (error) {
+      print("Logout Error: $error");
+      emit(LogoutErrorStateStates());
+    }
   }
 
 }

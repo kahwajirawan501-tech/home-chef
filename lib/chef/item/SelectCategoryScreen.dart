@@ -4,6 +4,7 @@ import 'package:home_chef/chef/item/addNewItem.dart';
 import 'package:home_chef/chef/item/cubit.dart';
 import 'package:home_chef/chef/item/state.dart';
 import 'package:home_chef/shared/components/components.dart';
+import 'package:home_chef/shared/styles/colors.dart';
 
 class SelectCategoryScreen extends StatelessWidget {
   final String chefId;
@@ -22,8 +23,14 @@ class SelectCategoryScreen extends StatelessWidget {
       }
     });
     return Scaffold(
+      backgroundColor: Colors.white,
+
       appBar: AppBar(
-        title: Text("Select Category to add new item"),
+        surfaceTintColor: Colors.white,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        backgroundColor: Colors.white,
+        title: Text("أختر الفئة لإضافة وجبة جديدة"),
       ),
       body: BlocBuilder<HomeChefAddItemCubit, HomeChefAddItemStates>(
         builder: (context, state) {
@@ -33,28 +40,35 @@ class SelectCategoryScreen extends StatelessWidget {
             return Center(child: Text("No categories found."));
           }
 
-          return ListView.separated(
-            padding: EdgeInsets.all(16),
-            itemCount: cubit.categories.length,
-            separatorBuilder: (_, __) => SizedBox(height: 10),
-            itemBuilder: (context, index) {
-              final category = cubit.categories[index];
-              return ListTile(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  side: BorderSide(color: Colors.grey.shade300),
-                ),
-                title: Center(child: Text(category.name)),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => AddNewItem(categoryId: category.id),
-                    ),
-                  );
-                },
-              );
+          return RefreshIndicator(
+            color: AppColor.primaryColor,
+            onRefresh: () async{
+
+              HomeChefAddItemCubit.get(context).getCategoriesByChef(chefId);
             },
+            child: ListView.separated(
+              padding: EdgeInsets.all(16),
+              itemCount: cubit.categories.length,
+              separatorBuilder: (_, __) => SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final category = cubit.categories[index];
+                return ListTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  title: Center(child: Text(category.name)),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => AddNewItem(categoryId: category.id),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
           );
         },
       ),

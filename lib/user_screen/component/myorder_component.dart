@@ -92,7 +92,16 @@ profileImage=order.deliveryPerson!.profileImage;
                         api+item.meal!.photos![0],
                         width: 60, // ضع الحجم المناسب للصورة
                         height: 60,
+
                         fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Image.asset(
+                            "assets/images/Image.png",
+                            fit: BoxFit.cover,
+                            width: 60, // ضع الحجم المناسب للصورة
+                            height: 60,
+                          );
+                        },
                       )
                           : Image.asset(
                         imageCopy,
